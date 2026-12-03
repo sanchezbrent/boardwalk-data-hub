@@ -43,6 +43,12 @@ assert.deepEqual(checks.required_status_checks.map((c) => c.context).sort(), [
 assert(checks.required_status_checks.every((c) => c.integration_id === 15368));
 assert(rules.rules.some((r) => r.type === "code_scanning"));
 const pkg = JSON.parse(read("package.json"));
+assert.equal(pkg.private, true, "This project is not a registry package");
+const tagRules = JSON.parse(read(".github/settings/tags.ruleset.json"));
+assert(
+  tagRules.rules.some((rule) => rule.type === "update"),
+  "Release tags must not move",
+);
 for (const version of Object.values(pkg.devDependencies))
   assert(/^\d+\.\d+\.\d+$/.test(version), "Dependencies must be exact");
 for (const file of [

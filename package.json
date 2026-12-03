@@ -46,7 +46,6 @@
     "check": "npm run typecheck && npm test && npm run check:examples && npm run check:policy && npm run format:check",
     "demo": "npm run build && node scripts/demo-server.mjs",
     "inventory": "npm run build && node scripts/inventory.mjs",
-    "prepack": "npm run build",
     "test:browser": "playwright test",
     "pack:check": "node scripts/pack-check.mjs",
     "check:examples": "tsc -p tsconfig.examples.json",
@@ -61,5 +60,6 @@
     "react": "18.3.1",
     "@types/react": "18.3.27",
     "prettier": "3.10.1"
-  }
+  },
+  "private": true
 }

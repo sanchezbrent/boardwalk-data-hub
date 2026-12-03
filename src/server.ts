@@ -1,4 +1,4 @@
-import { parseDataHubElectricityInput } from "./electricity.js";
+import { parseDataHubElectricityInput, plainText } from "./electricity.js";
 import type { Capability } from "./contract.js";
 import type { Revision, Command, Action, WorkspaceSnapshot } from "./types.js";
 export type { Revision, Command, Action, WorkspaceSnapshot } from "./types.js";
@@ -72,14 +72,13 @@ function parseCommand(value: unknown): Command {
     Number(c.expectedVersion) < 0
   )
     deny("Invalid command.", 400);
-  if (
-    keys.includes("evidence") &&
-    (typeof c.evidence !== "string" ||
-      !c.evidence.trim() ||
-      c.evidence.length > 2000 ||
-      /[<>\u0000-\u001f\u007f]/.test(c.evidence))
-  )
-    deny("Record bounded plain-text review evidence.", 400);
+  if (keys.includes("evidence")) {
+    try {
+      c.evidence = plainText(c.evidence, 2000, "evidence", true);
+    } catch {
+      deny("Record bounded plain-text review evidence.", 400);
+    }
+  }
   return c as unknown as Command;
 }
 const required = {
@@ -88,6 +87,41 @@ const required = {
   validate: "data-hub.validate",
   approve: "data-hub.approve",
 } as const;
+/** Editorial dates follow Boardwalk staff's New Jersey day, including DST. */
+function editorialDate(ctx: TrustedContext): string {
+  if (
+    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(ctx.now) ||
+    !Number.isFinite(Date.parse(ctx.now)) ||
+    new Date(ctx.now).toISOString() !== ctx.now
+  )
+    deny("Invalid server time.", 500);
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date(ctx.now));
+  const part = (type: string) => parts.find((p) => p.type === type)!.value;
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+function checkedInput(value: unknown, status: number) {
+  try {
+    return parseDataHubElectricityInput(value);
+  } catch (error) {
+    deny(error instanceof Error ? error.message : "Invalid input.", status);
+  }
+}
+/** Both offered actions and mutations use these review prerequisites. */
+function reviewProblem(before: Revision, today: string): string | null {
+  try {
+    parseDataHubElectricityInput(before.input, { requireClearedReuse: true });
+  } catch (error) {
+    return error instanceof Error ? error.message : "Invalid stored input.";
+  }
+  return before.input.nextReviewOn < today
+    ? "The source review is overdue."
+    : null;
+}
 export interface AuditEvent {
   action: Action;
   actorId: string;
@@ -108,23 +142,18 @@ export async function transition(
   const ctx = structuredClone(context);
   const command = parseCommand(structuredClone(raw));
   guard(ctx, required[command.action]);
-  if (
-    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(ctx.now) ||
-    !Number.isFinite(Date.parse(ctx.now)) ||
-    new Date(ctx.now).toISOString() !== ctx.now
-  )
-    deny("Invalid server time.", 500);
+  const today = editorialDate(ctx);
   if (command.expectedVersion !== (before?.version ?? 0))
     deny("This revision changed. Reload before continuing.", 409);
-  if (before && before.digest !== (await inputDigest(before.input)))
-    deny("Stored revision integrity check failed.", 409);
+  if (before) {
+    const input = checkedInput(before.input, 409);
+    if (before.digest !== (await inputDigest(input)))
+      deny("Stored revision integrity check failed.", 409);
+  }
   let next: Revision;
   if (command.action === "save") {
-    const input = parseDataHubElectricityInput(command.input);
-    if (
-      input.verifiedOn > ctx.now.slice(0, 10) ||
-      input.reuse.checkedOn > ctx.now.slice(0, 10)
-    )
+    const input = checkedInput(command.input, 400);
+    if (input.verifiedOn > today || input.reuse.checkedOn > today)
       deny("Verification cannot be in the future.", 400);
     next = {
       version: (before?.version ?? 0) + 1,
@@ -147,9 +176,8 @@ export async function transition(
     if (!before) deny("Save a draft first.", 409);
     next = structuredClone(before);
     next.version++;
-    parseDataHubElectricityInput(next.input, { requireClearedReuse: true });
-    if (next.input.nextReviewOn < ctx.now.slice(0, 10))
-      deny("The source review is overdue.", 409);
+    const problem = reviewProblem(next, today);
+    if (problem) deny(problem, 409);
     if (command.action === "submit") {
       if (next.state !== "draft" || next.authorId !== ctx.actorId)
         deny("Only the draft author can submit it.", 409);
@@ -197,13 +225,18 @@ export function snapshot(
   ctx: TrustedContext,
 ): WorkspaceSnapshot {
   guard(ctx, "data-hub.read");
+  const reviewable = before && !reviewProblem(before, editorialDate(ctx));
   const actions: Action[] = [];
   if (ctx.capabilities.includes("data-hub.edit")) {
     actions.push("save");
-    if (before?.state === "draft" && before.authorId === ctx.actorId)
+    if (
+      reviewable &&
+      before?.state === "draft" &&
+      before.authorId === ctx.actorId
+    )
       actions.push("submit");
   }
-  if (before && !before.contributorIds.includes(ctx.actorId)) {
+  if (before && reviewable && !before.contributorIds.includes(ctx.actorId)) {
     if (
       ctx.capabilities.includes("data-hub.validate") &&
       before.state === "review"
@@ -212,6 +245,7 @@ export function snapshot(
     if (
       ctx.capabilities.includes("data-hub.approve") &&
       before.state === "validated" &&
+      before.validation?.digest === before.digest &&
       before.validation?.actorId !== ctx.actorId
     )
       actions.push("approve");

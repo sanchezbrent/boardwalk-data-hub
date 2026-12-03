@@ -15,9 +15,17 @@ const server = createServer(async (req, res) => {
     "Content-Security-Policy",
     "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
   );
+  let decoded;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    res.writeHead(400);
+    res.end("Use a valid URL path.");
+    return;
+  }
   const path = resolve(
     root,
-    `.${pathname === "/" ? "/examples/demo/index.html" : decodeURIComponent(pathname)}`,
+    `.${pathname === "/" ? "/examples/demo/index.html" : decoded}`,
   );
   if (
     !path.startsWith(root + sep) ||

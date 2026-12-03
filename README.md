@@ -25,6 +25,12 @@ request validation, switch to the independent validator and record evidence,
 then switch to the editorial approver and approve the exact revision. Reloading
 clears state. It cannot affect Boardwalk or public data.
 
+Refused actions preserve unsaved fields and independent-review evidence.
+Multiline notes accept LF and normalize CRLF; control and bidi override
+characters are refused. Source review deadlines use the America/New_York date,
+while audit timestamps remain UTC. The package is private; `pack:check` builds
+fresh output for inspection without registry publication.
+
 Only the demo supplies synthetic starting values. An actual host must supply a
 reviewed import before a first draft can be created. The production UI never
 silently seeds a draft with the synthetic fixture.

@@ -80,7 +80,10 @@ for (const [name, mutate] of [
   test(`rejects ${name}`, () => {
     const m = structuredClone(manifest);
     mutate(m);
-    assert.throws(() => checkManifest(m, 1));
+    assert.throws(
+      () => checkManifest(m, 1),
+      /^Error: Incompatible plugin manifest\.$/,
+    );
   });
 test("unallowlisted package never mounts", () => {
   assert.throws(
