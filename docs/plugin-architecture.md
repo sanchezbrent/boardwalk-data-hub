@@ -1,6 +1,9 @@
 # Decision: a small host, reviewed plugins
 
-Status: proposed host architecture; locally implemented protocol pilot, API v1.
+Status: historical November prototype, API v1. Its host-installation proposal is
+superseded by Boardwalk's dated plugin contract. See the current
+[electricity plugin guide](electricity-plugin.md). The code described below is
+retained for local testing and is excluded from the data-only host artifact.
 
 The Data Hub owns its domain schemas, editor, diff/review semantics and candidate
 preparation. Boardwalk owns identity, admission, installation policy, grants,

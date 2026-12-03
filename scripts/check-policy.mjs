@@ -15,10 +15,39 @@ for (const name of readdirSync(
     text.includes("persist-credentials: false"),
     `Checkout credentials persisted: ${name}`,
   );
-  assert(
-    text.includes("pull_request:") && text.includes("merge_group:"),
-    `Missing PR/queue event: ${name}`,
-  );
+  if (name === "data.yml") {
+    assert(
+      text.includes("workflow_dispatch:"),
+      "Feed publication must be manual",
+    );
+    assert(
+      !/pull_request:|merge_group:|push:|schedule:/.test(text),
+      "Unexpected publication trigger",
+    );
+    assert(
+      text.includes("vars.DATA_HUB_PUBLISH_ENABLED == 'true'"),
+      "Feed publication must default off",
+    );
+    assert(
+      text.includes(
+        "github.ref == format('refs/heads/{0}', github.event.repository.default_branch)",
+      ),
+      "Feed publication must use the default branch",
+    );
+    assert(
+      text.includes("cancel-in-progress: false"),
+      "Do not cancel a feed write halfway through",
+    );
+    assert(
+      text.includes("id-token: write") && text.includes("contents: write"),
+      "Feed publication needs its scoped job rights",
+    );
+  } else {
+    assert(
+      text.includes("pull_request:") && text.includes("merge_group:"),
+      `Missing PR/queue event: ${name}`,
+    );
+  }
 }
 const rules = JSON.parse(read(".github/settings/main.ruleset.json"));
 assert.equal(rules.enforcement, "active");

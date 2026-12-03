@@ -40,10 +40,13 @@
   "scripts": {
     "clean": "node scripts/clean.mjs",
     "build": "npm run clean && tsc -p tsconfig.json",
+    "build:plugin": "node scripts/build-plugin.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test --experimental-test-coverage tests/*.test.mjs",
     "check:policy": "node scripts/check-policy.mjs",
-    "check": "npm run typecheck && npm test && npm run check:examples && npm run check:policy && npm run format:check",
+    "check": "npm run typecheck && npm test && npm run check:examples && npm run check:plugin && npm run build:plugin && npm run check:policy && npm run format:check",
+    "check:plugin": "node scripts/check-plugin.mjs",
+    "check:release": "node scripts/check-release.mjs",
     "demo": "npm run build && node scripts/demo-server.mjs",
     "inventory": "npm run build && node scripts/inventory.mjs",
     "prepack": "npm run build",
@@ -54,12 +57,14 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "typescript": "5.9.3",
-    "@types/node": "22.19.1",
-    "@playwright/test": "1.65.1",
     "@axe-core/playwright": "4.14.0",
-    "react": "18.3.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.19.1",
     "@types/react": "18.3.27",
-    "prettier": "3.10.1"
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "prettier": "3.10.1",
+    "react": "18.3.1",
+    "typescript": "5.9.3"
   }
 }
