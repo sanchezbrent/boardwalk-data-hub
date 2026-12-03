@@ -20,6 +20,13 @@ test("publishing policy checks actual YAML fields instead of comments", () => {
 });
 for (const [name, mutate, message] of [
   [
+    "automatic cache default",
+    (c) => {
+      delete c.jobs.publish.steps[1].with["package-manager-cache"];
+    },
+    /Automatic package caching/,
+  ],
+  [
     "unconditional job",
     (c) => {
       c.jobs.publish.if = "true";

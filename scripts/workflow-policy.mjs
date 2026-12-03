@@ -78,6 +78,12 @@ export function checkWorkflow(name, text) {
         !step.uses?.startsWith("actions/cache@") && !step.with?.cache,
         "No shared cache in the privileged publish job",
       );
+      if (step.uses?.startsWith("actions/setup-node@"))
+        assert.equal(
+          step.with?.["package-manager-cache"],
+          false,
+          "Automatic package caching must be disabled",
+        );
     }
   } else {
     assert(
