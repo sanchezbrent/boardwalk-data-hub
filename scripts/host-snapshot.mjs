@@ -4,6 +4,9 @@ import { pathToFileURL } from "node:url";
 
 const ROOT = new URL("../", import.meta.url);
 const REPOSITORY = "https://github.com/CenterCoopMedia/njpbs";
+// Review this code pin together with snapshot.json; file contents never select
+// a revision for an outbound request.
+const PINNED_COMMIT = "4632a3a5fd6129ba284b7c26498e20db0666f1a9";
 const SOURCES = {
   "plugins.ts": "packages/content-core/src/plugins.ts",
   "datasets.ts": "packages/content-core/src/datasets.ts",
@@ -20,7 +23,7 @@ export async function checkHostSnapshot(root = ROOT) {
   );
   if (
     snapshot.repository !== REPOSITORY ||
-    !/^[a-f0-9]{40}$/.test(snapshot.commit) ||
+    snapshot.commit !== PINNED_COMMIT ||
     !Array.isArray(snapshot.files) ||
     snapshot.files.length !== Object.keys(SOURCES).length
   )
@@ -88,7 +91,7 @@ export async function checkHostDrift({
         throw new Error("An upstream contract file exceeds 1 MiB.");
       return digest(new Uint8Array(bytes));
     };
-    if ((await read(snapshot.commit)) !== expected)
+    if ((await read(PINNED_COMMIT)) !== expected)
       throw new Error(`Pinned upstream source differs: ${file}`);
     if ((await read(latest.sha)) !== expected) differences.push(file);
   }

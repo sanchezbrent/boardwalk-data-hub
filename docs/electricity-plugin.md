@@ -45,7 +45,8 @@ the publishing protocol without sending requests to GitHub or Boardwalk.
 `vendor/boardwalk/snapshot.json` identifies the exact upstream commit and SHA-256
 digest of each unmodified validation source. These are test/build dependencies,
 not a shared plugin SDK. To update them, review a newer host commit, replace the
-listed files byte for byte, update their digests, and run the complete checks.
+listed files byte for byte, update their digests and the reviewed code pin in
+`scripts/host-snapshot.mjs`, and run the complete checks.
 The exact author guide is vendored and checked alongside the code. The
 `Host contract drift` workflow runs daily, on PRs and manually; it verifies every
 file at the pinned upstream commit and compares it with one resolved main commit.

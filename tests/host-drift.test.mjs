@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
+import { fixture } from "./helpers/plugin-fixture.mjs";
 import {
   checkHostDrift,
   checkHostSnapshot,
@@ -70,5 +71,21 @@ test("a mismatch at the exact pinned upstream commit refuses the check", async (
       token: "example-read-only-job-token",
     }),
     /Pinned upstream source differs/,
+  );
+});
+test("snapshot metadata cannot select a different outbound revision", async (t) => {
+  const { root: temporaryRoot } = await fixture(t);
+  const metadata = structuredClone(snapshot);
+  metadata.commit = "e".repeat(40);
+  await writeFile(
+    new URL("vendor/boardwalk/snapshot.json", temporaryRoot),
+    JSON.stringify(metadata),
+  );
+  await assert.rejects(
+    checkHostDrift({
+      root: temporaryRoot,
+      fetchImpl: () => assert.fail("Unreviewed metadata must make no request"),
+    }),
+    /canonical repository, exact commit/,
   );
 });
