@@ -45,8 +45,13 @@ the publishing protocol without sending requests to GitHub or Boardwalk.
 `vendor/boardwalk/snapshot.json` identifies the exact upstream commit and SHA-256
 digest of each unmodified validation source. These are test/build dependencies,
 not a shared plugin SDK. To update them, review a newer host commit, replace the
-listed files byte for byte, update their digests and the guide reference, and run
-the complete checks. No automatic upstream update occurs during CI or a build.
+listed files byte for byte, update their digests, and run the complete checks.
+The exact author guide is vendored and checked alongside the code. The
+`Host contract drift` workflow runs daily, on PRs and manually; it verifies every
+file at the pinned upstream commit and compares it with one resolved main commit.
+Any difference fails that check and requires deliberate review. It never changes
+the pin automatically, and the build itself stays offline. Run
+`npm run check:host` for the separate network check.
 The schema is adapted from that guide. Synthetic values retain EIA identifiers
 because those exact identifiers are required by the host's electricity check;
 they are not a claim that the sample numbers were reported by EIA.
@@ -73,7 +78,10 @@ at an exact commit and connects its electricity key to a Boardwalk dataset. The
 Hub Page must have a published Data figure block bound to that dataset using
 Latest approved release. The first valid feed waits for staff approval.
 
-The host assigns the repository variables `NUDGE_URL` and `NUDGE_AUDIENCE`. Set
+Set `NUDGE_URL` to `https://api.njpbs.org/cmsPluginNudge` and
+`NUDGE_AUDIENCE` to `boardwalk-plugin-nudge`, the exact values in the host guide.
+The publisher refuses any other destination or audience before requesting a
+token or making a network request. Set
 `DATA_HUB_PUBLISH_ENABLED` to `true` only as part of that coordinated rollout.
 This source change neither sets those variables nor installs or enables the
 plugin. No Boardwalk credential is stored in this repository.
@@ -91,12 +99,17 @@ or advances `boardwalk-data` with only manifest feed files. The first commit has
 no parent, so the source repository is not copied onto that branch. Later writes
 are non-forced and fail on a concurrent update. An unchanged release reuses its
 original commit, allowing a failed notification to be retried without another
-data revision. An earlier reporting period requires the staff correction path.
+data revision. An earlier reporting period or any changed data for an existing
+month requires the staff correction path. Previously published data are read
+only for identity, time ordering and comparison, so a tighter new schema does
+not block a valid later month. New releases always pass the current full checks.
 
 After the commit succeeds, the workflow obtains a short-lived GitHub OIDC token
 and sends the exact feed commit to Boardwalk. It follows no redirect, accepts
 only HTTP 202, and retries transient failures with the same commit. Tokens are
-never printed. A refused notification fails the run and retains the feed for a
+never printed. A 429 rate limit fails immediately and reports the host's
+`Retry-After` delay rather than retrying within that window. A refused
+notification fails the run and retains the feed for a
 retry or the host's recovery sweep.
 
 An accepted notification means Boardwalk accepted a request to check the feed.
@@ -115,3 +128,9 @@ hosted checks are not live proof.
 Staff screens wait for the host's frame-navigation race test. Embeds, automatic
 code-version activation, the other 17 figures and the private politics-guide
 channel have their own later acceptance boundaries.
+
+The checked-in feed ruleset protects `boardwalk-data` against deletion and forced
+updates while allowing the workflow's normal fast-forward writes. Version tags
+also reject every update after creation. Both protections have no bypass actors.
+The privileged publishing job restores no shared dependency cache. Workflow
+policy checks parse YAML fields, so commented-out guards cannot pass them.

@@ -26,6 +26,7 @@ jobs:
       - run: npm run check
       - run: npm audit --audit-level=high
       - run: npm run pack:check
+      - run: npm run build:plugin
       - name: Package the data-only host artifact
         run: tar --format=ustar --sort=name --mtime='UTC 1970-01-01' --owner=0 --group=0 --numeric-owner -czf plugin.tgz -C dist/plugin .
       - run: python3 -m unittest discover -s tests -p '*_test.py'

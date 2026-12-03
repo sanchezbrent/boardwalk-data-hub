@@ -28,7 +28,6 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .node-version
-          cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run check:plugin
       - name: Validate release, commit feed, and notify Boardwalk

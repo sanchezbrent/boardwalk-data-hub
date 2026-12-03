@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/CenterCoopMedia/njpbs",
-  "commit": "a9490639c6c3aa4bcadba1223e52305149e66f8f",
+  "commit": "2ce9436218197216b3a6d0a7f44b817b8a92217b",
   "files": [
     {
       "file": "plugins.ts",
@@ -21,10 +21,11 @@
       "file": "LICENSE",
       "source": "LICENSE",
       "sha256": "c51fd271c35d4a87a79b8c20a7044fa8876f848f1cf733db818e18616f69fc37"
+    },
+    {
+      "file": "author-guide.md",
+      "source": "docs/plugins/author-guide.md",
+      "sha256": "cf11d3be3f70e060f453c4f3c1fe7c49effaaae113c3c4ae615775c52e402309"
     }
-  ],
-  "guide": {
-    "path": "docs/plugins/author-guide.md",
-    "sha256": "cc7583629add1cbe72412d8ef4644244a95c4555ce29761559ac66c2b9ce049f"
-  }
+  ]
 }

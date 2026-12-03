@@ -1,54 +1,11 @@
+import { checkWorkflow } from "./workflow-policy.mjs";
 import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 for (const name of readdirSync(
   new URL("../.github/workflows", import.meta.url),
-)) {
-  const text = read(`.github/workflows/${name}`);
-  assert(
-    !/pull_request_target|secrets\.|self-hosted|npm publish/.test(text),
-    `Unsafe workflow trigger or authority: ${name}`,
-  );
-  for (const [, ref] of text.matchAll(/uses:\s+([^\s#]+)/g))
-    assert(/@[a-f0-9]{40}$/.test(ref), `Unpinned action ${ref}`);
-  assert(
-    text.includes("persist-credentials: false"),
-    `Checkout credentials persisted: ${name}`,
-  );
-  if (name === "data.yml") {
-    assert(
-      text.includes("workflow_dispatch:"),
-      "Feed publication must be manual",
-    );
-    assert(
-      !/pull_request:|merge_group:|push:|schedule:/.test(text),
-      "Unexpected publication trigger",
-    );
-    assert(
-      text.includes("vars.DATA_HUB_PUBLISH_ENABLED == 'true'"),
-      "Feed publication must default off",
-    );
-    assert(
-      text.includes(
-        "github.ref == format('refs/heads/{0}', github.event.repository.default_branch)",
-      ),
-      "Feed publication must use the default branch",
-    );
-    assert(
-      text.includes("cancel-in-progress: false"),
-      "Do not cancel a feed write halfway through",
-    );
-    assert(
-      text.includes("id-token: write") && text.includes("contents: write"),
-      "Feed publication needs its scoped job rights",
-    );
-  } else {
-    assert(
-      text.includes("pull_request:") && text.includes("merge_group:"),
-      `Missing PR/queue event: ${name}`,
-    );
-  }
-}
+))
+  checkWorkflow(name, read(`.github/workflows/${name}`));
 const rules = JSON.parse(read(".github/settings/main.ruleset.json"));
 assert.equal(rules.enforcement, "active");
 assert.deepEqual(rules.bypass_actors, []);
@@ -71,6 +28,16 @@ assert.deepEqual(checks.required_status_checks.map((c) => c.context).sort(), [
 ]);
 assert(checks.required_status_checks.every((c) => c.integration_id === 15368));
 assert(rules.rules.some((r) => r.type === "code_scanning"));
+const dataRules = JSON.parse(read(".github/settings/data.ruleset.json"));
+assert.equal(dataRules.enforcement, "active");
+assert.deepEqual(dataRules.bypass_actors, []);
+assert.deepEqual(dataRules.conditions.ref_name.include, [
+  "refs/heads/boardwalk-data",
+]);
+assert.deepEqual(dataRules.rules.map((rule) => rule.type).sort(), [
+  "deletion",
+  "non_fast_forward",
+]);
 const pkg = JSON.parse(read("package.json"));
 for (const version of Object.values(pkg.devDependencies))
   assert(/^\d+\.\d+\.\d+$/.test(version), "Dependencies must be exact");

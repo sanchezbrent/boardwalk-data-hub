@@ -117,7 +117,7 @@ def main(argv=None):
         time.sleep(10)
     receipts=[]
     existing=api(f'repos/{repo}/rulesets')
-    for filename in ['main.ruleset.json','tags.ruleset.json']:
+    for filename in ['main.ruleset.json','tags.ruleset.json','data.ruleset.json']:
         wanted=settings(filename)
         matching=[r for r in existing if r['name']==wanted['name']]
         require(len(matching)<=1,'Duplicate rulesets need manual review.')

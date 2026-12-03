@@ -1,5 +1,6 @@
 import { readFile, realpath } from "node:fs/promises";
-import { createHash } from "node:crypto";
+import { checkHostSnapshot } from "./host-snapshot.mjs";
+export { checkHostSnapshot } from "./host-snapshot.mjs";
 import { resolve, relative, isAbsolute } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
@@ -15,22 +16,6 @@ import {
 export const ROOT = new URL("../", import.meta.url);
 export const PLUGIN_ID = "data-hub";
 export const DATASET_KEY = "electricity-price";
-
-export async function checkHostSnapshot(root = ROOT) {
-  const snapshot = JSON.parse(
-    await readFile(new URL("vendor/boardwalk/snapshot.json", root), "utf8"),
-  );
-  if (!/^[a-f0-9]{40}$/.test(snapshot.commit))
-    throw new Error("The host snapshot needs an exact source commit.");
-  for (const file of snapshot.files) {
-    const bytes = await readFile(
-      new URL(`vendor/boardwalk/${file.file}`, root),
-    );
-    if (createHash("sha256").update(bytes).digest("hex") !== file.sha256)
-      throw new Error(`Host snapshot changed: ${file.file}`);
-  }
-  return snapshot;
-}
 
 export async function loadContract(root = ROOT) {
   await checkHostSnapshot(root);
@@ -70,6 +55,7 @@ function walk(value, visit, key = "") {
 
 export function validateFeed(raw, contract, lastGeneratedAt) {
   const feed = readPluginFeed(raw, contract.manifest, lastGeneratedAt);
+  feed.data.reuse.note = feed.data.reuse.note.normalize("NFC");
   if (!contract.validate(feed.data)) {
     const error = contract.validate.errors[0];
     throw new Error(

@@ -7,3 +7,4 @@ __pycache__/
 sbom.cdx.json
 vendor/boardwalk/*.ts
 vendor/boardwalk/LICENSE
+vendor/boardwalk/*.md

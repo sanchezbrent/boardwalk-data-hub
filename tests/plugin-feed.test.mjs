@@ -18,6 +18,14 @@ const sample = JSON.parse(
 );
 const contract = await loadContract();
 const raw = (value) => JSON.stringify(value);
+test("public credit normalizes to NFC before the strict schema check", () => {
+  const feed = structuredClone(sample);
+  feed.data.reuse.note = "Cafe\u0301 source";
+  assert.equal(
+    validateFeed(raw(feed), contract).data.reuse.note,
+    "Café source",
+  );
+});
 
 test("the initial manifest requests only a public electricity connection", () => {
   assert.equal(contract.manifest.hostApi, "2026-12");

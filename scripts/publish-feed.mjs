@@ -7,10 +7,14 @@ import {
   readRelease,
   createFeed,
 } from "./plugin-data.mjs";
+import { validatePluginNudge } from "../vendor/boardwalk/plugins.ts";
 import {
-  readPluginFeed,
-  validatePluginNudge,
-} from "../vendor/boardwalk/plugins.ts";
+  HOST_NUDGE_URL,
+  HOST_NUDGE_AUDIENCE,
+  readPreviousFeed,
+  responseJson,
+  rateLimitMessage,
+} from "./feed-protocol.mjs";
 
 const BRANCH = "boardwalk-data";
 const sha = (value) =>
@@ -52,9 +56,14 @@ export async function publishFeed({
     throw new Error(
       "Run publication in GitHub Actions with its job credentials.",
     );
-  if (!env.NUDGE_AUDIENCE)
-    throw new Error("Configure the host's nudge audience.");
-  const nudgeUrl = new URL(env.NUDGE_URL);
+  if (
+    env.NUDGE_URL !== HOST_NUDGE_URL ||
+    env.NUDGE_AUDIENCE !== HOST_NUDGE_AUDIENCE
+  )
+    throw new Error(
+      "Configure the exact Boardwalk nudge URL and audience from the host guide.",
+    );
+  const nudgeUrl = new URL(HOST_NUDGE_URL);
   const oidcUrl = new URL(env.ACTIONS_ID_TOKEN_REQUEST_URL);
   for (const url of [nudgeUrl, oidcUrl]) {
     if (url.protocol !== "https:" || url.username || url.password || url.hash)
@@ -62,7 +71,7 @@ export async function publishFeed({
         "Workflow endpoints must be credential-free HTTPS addresses.",
       );
   }
-  oidcUrl.searchParams.set("audience", env.NUDGE_AUDIENCE);
+  oidcUrl.searchParams.set("audience", HOST_NUDGE_AUDIENCE);
   const contract = await loadContract(root);
   const release = await readRelease(fileURLToPath(root), env.RELEASE_PATH);
   // Invalid local input cannot create a public commit or request an identity token.
@@ -72,24 +81,31 @@ export async function publishFeed({
     path,
     { method = "GET", body, allowMissing = false } = {},
   ) {
-    const response = await fetchImpl(`${prefix}${path}`, {
-      method,
-      headers: {
-        Authorization: `Bearer ${env.GH_TOKEN}`,
-        Accept: "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "Content-Type": "application/json",
-      },
-      ...(body ? { body: JSON.stringify(body) } : {}),
-      redirect: "error",
-      signal: AbortSignal.timeout(15_000),
-    });
+    let response;
+    try {
+      response = await fetchImpl(`${prefix}${path}`, {
+        method,
+        headers: {
+          Authorization: `Bearer ${env.GH_TOKEN}`,
+          Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28",
+          "Content-Type": "application/json",
+        },
+        ...(body ? { body: JSON.stringify(body) } : {}),
+        redirect: "error",
+        signal: AbortSignal.timeout(15_000),
+      });
+    } catch {
+      throw new Error(
+        "GitHub request failed. The branch update was not retried.",
+      );
+    }
     if (allowMissing && response.status === 404) return null;
     if (!response.ok)
       throw new Error(
         `GitHub ${method} failed (${response.status}). No branch update was retried.`,
       );
-    return response.json();
+    return responseJson(response, "GitHub");
   }
 
   const source = await api(
@@ -135,15 +151,19 @@ export async function publishFeed({
       const blob = await api(`/git/blobs/${file.sha}`);
       if (blob.encoding !== "base64")
         throw new Error("GitHub returned an unsupported feed encoding.");
-      const previousFeed = readPluginFeed(
+      const previousFeed = readPreviousFeed(
         Buffer.from(blob.content, "base64"),
-        contract.manifest,
       );
       unchanged = stable(previousFeed.data) === stable(feed.data);
       if (feed.data.period.start < previousFeed.data.period.start)
         throw new Error(
           "An earlier reporting period needs the staff correction path.",
         );
+      if (!unchanged)
+        if (feed.data.period.start === previousFeed.data.period.start)
+          throw new Error(
+            "A changed value or note for an existing reporting month needs the staff correction path.",
+          );
       if (!unchanged)
         feed = createFeed(
           release,
@@ -206,16 +226,25 @@ export async function publishFeed({
     commit,
   };
   validatePluginNudge(body);
-  const identity = await fetchImpl(oidcUrl.href, {
-    headers: { Authorization: `Bearer ${env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` },
-    redirect: "error",
-    signal: AbortSignal.timeout(10_000),
-  });
+  let identity;
+  try {
+    identity = await fetchImpl(oidcUrl.href, {
+      headers: {
+        Authorization: `Bearer ${env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}`,
+      },
+      redirect: "error",
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch {
+    throw new Error(
+      "GitHub identity request failed. The feed commit is retained.",
+    );
+  }
   if (!identity.ok)
     throw new Error(
       `GitHub identity request failed (${identity.status}). The feed commit is retained.`,
     );
-  const { value: token } = await identity.json();
+  const { value: token } = await responseJson(identity, "GitHub identity");
   if (typeof token !== "string" || !token)
     throw new Error("GitHub did not return an identity token.");
 
@@ -239,8 +268,8 @@ export async function publishFeed({
         );
     }
     if (response?.status === 202) return { commit, unchanged, accepted: true };
-    const retry =
-      !response || response.status === 429 || response.status >= 500;
+    if (response?.status === 429) throw new Error(rateLimitMessage(response));
+    const retry = !response || response.status >= 500;
     if (!retry || attempt === 3)
       throw new Error(
         `Boardwalk nudge refused (${response.status}). The feed commit is retained; no publication success is claimed.`,

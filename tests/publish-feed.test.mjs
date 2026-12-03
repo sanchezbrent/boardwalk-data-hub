@@ -2,6 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, writeFile, symlink } from "node:fs/promises";
 import { ROOT } from "../scripts/plugin-data.mjs";
+import { createHash } from "node:crypto";
+import {
+  HOST_NUDGE_URL,
+  HOST_NUDGE_AUDIENCE,
+  readPreviousFeed,
+} from "../scripts/feed-protocol.mjs";
 import { publishFeed } from "../scripts/publish-feed.mjs";
 import { fixture } from "./helpers/plugin-fixture.mjs";
 
@@ -19,8 +25,8 @@ const env = {
   ACTIONS_ID_TOKEN_REQUEST_TOKEN: "example-identity-request-token",
   ACTIONS_ID_TOKEN_REQUEST_URL:
     "https://identity.example.org/token?request=example",
-  NUDGE_URL: "https://boardwalk.example.org/nudge",
-  NUDGE_AUDIENCE: "example-boardwalk-nudge",
+  NUDGE_URL: HOST_NUDGE_URL,
+  NUDGE_AUDIENCE: HOST_NUDGE_AUDIENCE,
 };
 const before = "a".repeat(40),
   after = "c".repeat(40);
@@ -33,10 +39,12 @@ function service({
   extraFile = false,
   conflict = false,
   staleSource = false,
+  previousFeed = sample,
+  retryAfter = "3600",
 } = {}) {
   const calls = [];
   let head = existing ? before : null;
-  let content = JSON.stringify(sample);
+  let content = JSON.stringify(previousFeed);
   let pending;
   const fetchImpl = async (address, options = {}) => {
     const url = new URL(address),
@@ -58,7 +66,7 @@ function service({
       assert.equal(options.redirect, "error");
       return result({ value: "example-short-lived-oidc-token" });
     }
-    if (url.hostname === "boardwalk.example.org") {
+    if (url.href === HOST_NUDGE_URL) {
       assert.equal(
         options.headers.Authorization,
         "Bearer example-short-lived-oidc-token",
@@ -71,7 +79,10 @@ function service({
       assert.equal(options.redirect, "manual");
       const status = statuses.length > 1 ? statuses.shift() : statuses[0];
       if (status instanceof Error) throw status;
-      return result({ accepted: status === 202 }, status);
+      return new Response(JSON.stringify({ accepted: status === 202 }), {
+        status,
+        headers: { "retry-after": retryAfter },
+      });
     }
     assert.equal(url.hostname, "api.github.com");
     assert.equal(options.headers.Authorization, `Bearer ${env.GH_TOKEN}`);
@@ -128,6 +139,26 @@ function service({
   return { fetchImpl, calls, content: () => content };
 }
 
+function nextMonth() {
+  const data = structuredClone(sample.data);
+  data.period = {
+    start: "2026-10-01",
+    end: "2026-10-31",
+    label: "October 2026",
+  };
+  data.points[0].period = "2025-10-01";
+  data.points[1].period = "2026-10-01";
+  for (const [index, item] of data.comparators.entries()) {
+    const year = index === 0 ? "2026" : "2025";
+    item.period = {
+      start: `${year}-10-01`,
+      end: `${year}-10-31`,
+      label: `October ${year}`,
+    };
+  }
+  return data;
+}
+
 async function setup(t, serviceOptions) {
   const { root } = await fixture(t);
   await writeFile(new URL(env.RELEASE_PATH, root), JSON.stringify(sample.data));
@@ -182,7 +213,7 @@ test("an unchanged release resends the original commit without creating a revisi
 
 test("a changed release uses the previous parent and a non-forced branch update", async (t) => {
   const { root, remote, options } = await setup(t, { existing: true });
-  const release = structuredClone(sample.data);
+  const release = nextMonth();
   release.value = release.points[1].value = 23.5;
   await writeFile(new URL(env.RELEASE_PATH, root), JSON.stringify(release));
   await publishFeed(options);
@@ -207,9 +238,9 @@ test("a failed nudge retains the commit and a later run retries without another 
   assert.equal(writes(remote).length, count);
 });
 
-test("retries transient failures and rate limits using the same feed commit", async (t) => {
+test("retries transient failures using the same feed commit", async (t) => {
   const { remote, options } = await setup(t, {
-    statuses: [new Error("timeout"), 429, 202],
+    statuses: [new Error("timeout"), 503, 202],
   });
   const pauses = [];
   await publishFeed({ ...options, wait: async (ms) => pauses.push(ms) });
@@ -229,9 +260,7 @@ for (const status of [200, 302, 400, 401, 403, 409])
       new RegExp(`refused \\(${status}\\)`),
     );
     assert.equal(
-      remote.calls.filter(
-        (call) => call.url.hostname === "boardwalk.example.org",
-      ).length,
+      remote.calls.filter((call) => call.url.href === HOST_NUDGE_URL).length,
       1,
     );
   });
@@ -312,4 +341,117 @@ test("release input cannot escape through a symlink", async (t) => {
     /inside releases/,
   );
   assert.equal(remote.calls.length, 0);
+});
+test("changed values in the same reporting month require staff correction", async (t) => {
+  const { root, remote, options } = await setup(t, { existing: true });
+  const data = structuredClone(sample.data);
+  data.value = data.points[1].value = 23.5;
+  await writeFile(new URL(env.RELEASE_PATH, root), JSON.stringify(data));
+  await assert.rejects(
+    publishFeed(options),
+    /existing reporting month.*staff correction/,
+  );
+  assert.equal(writes(remote).length, 0);
+});
+test("a prior schema's extra field does not block a valid new reporting month", async (t) => {
+  const previousFeed = structuredClone(sample);
+  previousFeed.data.retiredField = "An old schema allowed this.";
+  const { root, remote, options } = await setup(t, {
+    existing: true,
+    previousFeed,
+  });
+  await writeFile(new URL(env.RELEASE_PATH, root), JSON.stringify(nextMonth()));
+  await publishFeed(options);
+  assert.equal(JSON.parse(remote.content()).data.retiredField, undefined);
+  assert.equal(JSON.parse(remote.content()).data.period.start, "2026-10-01");
+});
+test("429 reports the host delay without retrying or creating another commit", async (t) => {
+  const { remote, options } = await setup(t, { statuses: [429, 202] });
+  const waits = [];
+  await assert.rejects(
+    publishFeed({ ...options, wait: async (ms) => waits.push(ms) }),
+    /429.*3600 seconds/,
+  );
+  assert.deepEqual(waits, []);
+  assert.equal(
+    remote.calls.filter((call) => call.url.href === HOST_NUDGE_URL).length,
+    1,
+  );
+});
+test("wrong nudge URL or audience is refused before any network request", async (t) => {
+  const { remote, options } = await setup(t);
+  for (const changes of [
+    { NUDGE_URL: "https://example.org/collect" },
+    { NUDGE_URL: HOST_NUDGE_URL + "?redirect=elsewhere" },
+    { NUDGE_AUDIENCE: "another-audience" },
+  ])
+    await assert.rejects(
+      publishFeed({ ...options, env: { ...env, ...changes } }),
+      /exact Boardwalk/,
+    );
+  assert.equal(remote.calls.length, 0);
+});
+test("published blob formatting is pinned independently", async (t) => {
+  const { remote, options } = await setup(t);
+  await publishFeed(options);
+  assert.equal(
+    createHash("sha256").update(remote.content()).digest("hex"),
+    "edde5ee2c926c431a0f1ba19f0b181b0ed27060cabbc0d41e4a77e0cef4f6a51",
+  );
+  assert.ok(
+    remote.content().endsWith("\n") && !remote.content().endsWith("\n\n"),
+  );
+});
+for (const phase of [
+  "github",
+  "identity",
+  "nudge",
+  "github-json",
+  "identity-json",
+])
+  test(`credentials do not appear in ${phase} failures`, async (t) => {
+    const { remote, options } = await setup(t);
+    const secrets = [
+      env.GH_TOKEN,
+      env.ACTIONS_ID_TOKEN_REQUEST_TOKEN,
+      "example-short-lived-oidc-token",
+    ];
+    const fail = secrets.join(" ");
+    const fetchImpl = async (url, config) => {
+      const host = new URL(url).hostname;
+      if (
+        (phase === "github" && host === "api.github.com") ||
+        (phase === "identity" && host === "identity.example.org") ||
+        (phase === "nudge" && url === HOST_NUDGE_URL)
+      )
+        throw new Error(fail);
+      if (
+        (phase === "github-json" && host === "api.github.com") ||
+        (phase === "identity-json" && host === "identity.example.org")
+      )
+        return new Response(fail, { status: 200 });
+      return remote.fetchImpl(url, config);
+    };
+    await assert.rejects(publishFeed({ ...options, fetchImpl }), (error) => {
+      assert.ok(secrets.every((secret) => !error.message.includes(secret)));
+      return /failed|unreadable|could not be delivered/.test(error.message);
+    });
+  });
+test("previous-feed metadata stays bounded and bound to this connection", () => {
+  const earlier = structuredClone(sample);
+  earlier.data.extra = true;
+  assert.equal(
+    readPreviousFeed(Buffer.from(JSON.stringify(earlier))).data.extra,
+    true,
+  );
+  earlier.plugin = "other-plugin";
+  assert.throws(
+    () => readPreviousFeed(Buffer.from(JSON.stringify(earlier))),
+    /expected identity/,
+  );
+  assert.throws(() => readPreviousFeed(new Uint8Array([0xff])), /UTF-8/);
+  assert.throws(
+    () => readPreviousFeed(new Uint8Array(200 * 1024 + 1)),
+    /200 KiB/,
+  );
 });
