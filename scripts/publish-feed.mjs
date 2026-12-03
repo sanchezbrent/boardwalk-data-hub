@@ -1,5 +1,12 @@
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { ROOT, loadContract, readRelease, createFeed } from "./plugin-data.mjs";
+import {
+  ROOT,
+  PLUGIN_ID,
+  DATASET_KEY,
+  loadContract,
+  readRelease,
+  createFeed,
+} from "./plugin-data.mjs";
 import {
   readPluginFeed,
   validatePluginNudge,
@@ -194,8 +201,8 @@ export async function publishFeed({
   }
 
   const body = {
-    plugin: contract.manifest.id,
-    dataset: contract.dataset.key,
+    plugin: PLUGIN_ID,
+    dataset: DATASET_KEY,
     commit,
   };
   validatePluginNudge(body);

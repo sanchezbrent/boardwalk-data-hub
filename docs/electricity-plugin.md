@@ -6,6 +6,10 @@ staff screen, embed or host secret. Boardwalk owns the connection approval,
 publication, audit trail and public drawing. The earlier editor demo is retained
 as a local prototype and is excluded from the host artifact.
 
+This adapter binds permanently to plugin `data-hub` and dataset
+`electricity-price`. Its notification sends those fixed identifiers and the
+GitHub commit hash; it sends no release content to the notification endpoint.
+
 The governing contract is the current
 [Boardwalk author guide](https://github.com/CenterCoopMedia/njpbs/blob/main/docs/plugins/author-guide.md),
 with the first production milestone in

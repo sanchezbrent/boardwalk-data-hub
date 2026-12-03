@@ -13,6 +13,8 @@ import {
 } from "../vendor/boardwalk/data-hub-electricity.ts";
 
 export const ROOT = new URL("../", import.meta.url);
+export const PLUGIN_ID = "data-hub";
+export const DATASET_KEY = "electricity-price";
 
 export async function checkHostSnapshot(root = ROOT) {
   const snapshot = JSON.parse(
@@ -35,9 +37,9 @@ export async function loadContract(root = ROOT) {
   const manifest = readPluginManifest(
     await readFile(new URL("boardwalk-plugin.json", root)),
   );
-  const dataset = manifest.datasets.find(
-    (item) => item.key === "electricity-price",
-  );
+  if (manifest.id !== PLUGIN_ID)
+    throw new Error("This repository's permanent plugin id is data-hub.");
+  const dataset = manifest.datasets.find((item) => item.key === DATASET_KEY);
   if (!dataset || dataset.kind !== "dataset-release")
     throw new Error(
       "The electricity dataset must use Boardwalk's dataset-release kind.",

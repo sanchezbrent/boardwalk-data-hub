@@ -237,6 +237,14 @@ test("rejects private manifest data and unpinned schemas", async (t) => {
   await assert.rejects(loadContract(root), /inside the schema/);
 });
 
+test("the manifest cannot change this repository's permanent plugin identity", async (t) => {
+  const { root } = await fixture(t);
+  const manifest = structuredClone(contract.manifest);
+  manifest.id = "another-plugin";
+  await writeFile(new URL("boardwalk-plugin.json", root), raw(manifest));
+  await assert.rejects(loadContract(root), /permanent plugin id/);
+});
+
 test("detects edits to the byte-for-byte host validator snapshot", async (t) => {
   const { root } = await fixture(t);
   await writeFile(new URL("vendor/boardwalk/plugins.ts", root), "// changed\n");
