@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/CenterCoopMedia/njpbs",
+  "commit": "4632a3a5fd6129ba284b7c26498e20db0666f1a9",
+  "files": [
+    {
+      "file": "plugins.ts",
+      "source": "packages/content-core/src/plugins.ts",
+      "sha256": "b8755f1a9b630a49bb919ca0477d895a83b5966e38c75f25c63977b98b64113d"
+    },
+    {
+      "file": "datasets.ts",
+      "source": "packages/content-core/src/datasets.ts",
+      "sha256": "9ddf7cf89d2be019c993d5747374e59a0016b9806d512d065a608679a47eabb1"
+    },
+    {
+      "file": "data-hub-electricity.ts",
+      "source": "packages/content-core/src/data-hub-electricity.ts",
+      "sha256": "d3a2f12acbca91266867c20730972085452de67ae6e3c272910133c8b8b9684a"
+    },
+    {
+      "file": "LICENSE",
+      "source": "LICENSE",
+      "sha256": "c51fd271c35d4a87a79b8c20a7044fa8876f848f1cf733db818e18616f69fc37"
+    },
+    {
+      "file": "author-guide.md",
+      "source": "docs/plugins/author-guide.md",
+      "sha256": "fa3ce15248e71a5b6ead2eee49fe9c2bfc38542197cf1c2c52fb54211c143bd9"
+    }
+  ]
+}
