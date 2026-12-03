@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
+execFileSync("npm", ["run", "build"], { stdio: "inherit" });
 const [result] = JSON.parse(
   execFileSync("npm", ["pack", "--json", "--ignore-scripts"], {
     encoding: "utf8",

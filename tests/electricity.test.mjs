@@ -122,6 +122,7 @@ const invalid = [
     "verification before release",
     (v) => {
       v.verifiedOn = "2026-10-01";
+      v.reuse.checkedOn = "2026-09-30";
     },
   ],
   [
@@ -302,11 +303,66 @@ const invalid = [
   ],
 ];
 
+const errorPaths = {
+  "forged approval": "input",
+  "forged digest": "input",
+  "forged publication state": "input",
+  "unsupported schema": "input",
+  "unimplemented payload": "input",
+  "unknown figure": "input",
+  "missing field": "input",
+  "invalid base revision": "baseRevisionId",
+  "blank explanation": "changeNote",
+  "missing source publisher": "source",
+  "missing source vintage": "source.vintage",
+  "missing methodology": "source.methodologyId",
+  "script URL": "source.url",
+  "HTTP URL": "source.url",
+  "credential URL": "source.url",
+  "URL whitespace": "source.url",
+  "URL backslash": "source.url",
+  "impossible release date": "source.releasedOn",
+  "release before observation month ends": "source.releasedOn",
+  "verification before release": "verifiedOn",
+  "review before verification": "verifiedOn",
+  "reuse checked after verification": "reuse.checkedOn",
+  "missing reuse evidence": "reuse.evidenceUrl",
+  "unknown reuse field": "reuse",
+  "HTML note": "methodNote",
+  "oversized chart text": "chartText",
+  "control character": "chartText",
+  "unknown payload field": "payload",
+  "incompatible unit": "payload",
+  "incompatible adjustment": "payload",
+  "incompatible sector": "payload",
+  "invalid month": "payload.currentMonth",
+  "missing geography": "observation",
+  "wrong geography level": "observation.geography",
+  "different geography": "observation.geography",
+  "unmatched comparison month": "observation.period",
+  "mixed monthly and annual series": "observation.period",
+  "different historical series": "observation.seriesId",
+  "same series ID for two geographies": "observation.seriesId",
+  "observation source override": "observation",
+  "duplicate observation": "observations",
+  "missing national comparison": "observations",
+  "missing preliminary/final status": "observation",
+  "legacy verified status": "observation.status",
+  "nonfinite price": "observation.value",
+  "NaN price": "observation.value",
+  "string price": "observation.value",
+  "negative price": "observation.value",
+  "unbounded price": "observation.value",
+};
+
 for (const [name, mutate] of invalid)
   test(`rejects ${name}`, () => {
     const input = electricityInput();
     mutate(input);
-    assert.throws(() => parse(input));
+    assert.throws(
+      () => parse(input),
+      (error) => error.message.startsWith(`${errorPaths[name]}:`),
+    );
   });
 test("strict profile returns an isolated complete value", () => {
   const value = electricityInput();
@@ -323,13 +379,48 @@ for (const decision of ["unknown", "denied"])
       const input = electricityInput();
       input.reuse[field] = decision;
       assert.equal(parse(input).reuse[field], decision);
-      assert.throws(() => parse(input, { requireClearedReuse: true }));
+      assert.throws(
+        () => parse(input, { requireClearedReuse: true }),
+        (error) =>
+          error.message ===
+          `reuse.${field}: Reuse must be cleared before review.`,
+      );
     });
 test("rejects symbol properties and prototype-bearing objects", () => {
   const input = electricityInput();
   input[Symbol("hidden")] = true;
-  assert.throws(() => parse(input));
+  assert.throws(() => parse(input), /^Error: input: Use exactly/);
   const other = electricityInput();
   Object.setPrototypeOf(other, { approved: true });
-  assert.throws(() => parse(other));
+  assert.throws(() => parse(other), /^Error: input: Use exactly/);
 });
+test("multiline editorial fields normalize CRLF without mutating the supplied input", () => {
+  const input = electricityInput();
+  for (const field of ["changeNote", "methodNote", "chartText"])
+    input[field] = "First paragraph.\r\n\r\nSecond paragraph.";
+  input.reuse.note = "First evidence.\r\nSecond evidence.";
+  const result = parse(input);
+  assert.equal(result.methodNote, "First paragraph.\n\nSecond paragraph.");
+  assert.equal(result.reuse.note, "First evidence.\nSecond evidence.");
+  assert.ok(input.methodNote.includes("\r\n"));
+});
+for (const control of [
+  "\u0000",
+  "\u0085",
+  "\u2028",
+  "\u2029",
+  "\u202a",
+  "\u202e",
+  "\u2066",
+  "\u2069",
+  "\r",
+]) {
+  test(`refuses unsafe text control ${control.codePointAt(0).toString(16)}`, () => {
+    const input = electricityInput();
+    input.chartText = `Before${control}after`;
+    assert.throws(
+      () => parse(input),
+      /^Error: chartText: Use bounded plain text/,
+    );
+  });
+}

@@ -98,7 +98,18 @@ export function mount(
   async function command(c: Command) {
     if (busy) return;
     busy = true;
-    body.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    const controls = [
+      ...body.querySelectorAll<
+        | HTMLInputElement
+        | HTMLSelectElement
+        | HTMLTextAreaElement
+        | HTMLButtonElement
+      >("button,input,select,textarea"),
+    ];
+    const disabled = controls.map((control) => control.disabled);
+    controls.forEach((control) => {
+      control.disabled = true;
+    });
     try {
       const state = await bridge.execute(c);
       if (!disposed) {
@@ -114,9 +125,12 @@ export function mount(
           ? error.message
           : "The action failed. Reload and try again.",
       );
-      if (!disposed) render();
     } finally {
       busy = false;
+      controls.forEach((control, index) => {
+        if (!disposed && body.contains(control))
+          control.disabled = disabled[index]!;
+      });
     }
   }
   function render() {

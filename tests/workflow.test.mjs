@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { transition, snapshot, inputDigest } from "../dist/server.js";
+import {
+  transition,
+  snapshot,
+  inputDigest,
+  WorkflowError,
+} from "../dist/server.js";
 import { electricityInput } from "../dist/synthetic.js";
 const now = "2026-11-20T12:00:00.000Z";
 const context = (
@@ -202,4 +207,75 @@ test("visible actions reflect current server grants and no self-review", async (
   assert.deepEqual(snapshot(r, reviewer("validator", "validate")).actions, [
     "validate",
   ]);
+});
+test("approval rejects a tampered validation digest specifically", async () => {
+  const revision = await validated();
+  revision.validation.digest = "f".repeat(64);
+  await assert.rejects(
+    () =>
+      step(revision, "approve", reviewer("approver", "approve"), {
+        evidence: "Checked original values.",
+      }),
+    (error) =>
+      error instanceof WorkflowError &&
+      error.status === 409 &&
+      error.message === "Independent validation is required.",
+  );
+  assert.deepEqual(
+    snapshot(revision, reviewer("approver", "approve")).actions,
+    [],
+  );
+});
+test("new and stored schema failures have useful HTTP status codes", async () => {
+  const input = electricityInput();
+  input.chartText = "<script>";
+  await assert.rejects(
+    () => step(null, "save", context(), { input }),
+    (error) =>
+      error instanceof WorkflowError &&
+      error.status === 400 &&
+      error.message.startsWith("chartText:"),
+  );
+  const revision = await draft();
+  revision.input.chartText = "";
+  await assert.rejects(
+    () => step(revision, "submit", context()),
+    (error) =>
+      error instanceof WorkflowError &&
+      error.status === 409 &&
+      error.message.startsWith("chartText:"),
+  );
+});
+test("action visibility and execution share reuse and editorial-date prerequisites", async () => {
+  const input = electricityInput();
+  input.reuse.exports = "unknown";
+  const revision = await step(null, "save", context(), { input });
+  assert.deepEqual(snapshot(revision, context()).actions, ["save"]);
+  const good = await draft();
+  const dueDay = { ...context(), now: "2026-11-25T04:59:59.000Z" };
+  assert.ok(snapshot(good, dueDay).actions.includes("submit"));
+  await step(good, "submit", dueDay);
+  const followingDay = { ...context(), now: "2026-11-25T05:00:00.000Z" };
+  assert.deepEqual(snapshot(good, followingDay).actions, ["save"]);
+  await assert.rejects(() => step(good, "submit", followingDay), /overdue/);
+});
+test("independent evidence accepts normalized paragraphs and refuses bidi controls", async () => {
+  const revision = await step(await draft(), "submit", context());
+  const next = await step(
+    revision,
+    "validate",
+    reviewer("validator", "validate"),
+    { evidence: "Source checked.\r\nArithmetic checked." },
+  );
+  assert.equal(
+    next.validation.evidence,
+    "Source checked.\nArithmetic checked.",
+  );
+  await assert.rejects(
+    () =>
+      step(revision, "validate", reviewer("validator", "validate"), {
+        evidence: "Before\u202eafter",
+      }),
+    (error) => error.status === 400 && /evidence/.test(error.message),
+  );
 });

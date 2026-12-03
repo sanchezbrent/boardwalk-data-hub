@@ -49,7 +49,6 @@
     "check:release": "node scripts/check-release.mjs",
     "demo": "npm run build && node scripts/demo-server.mjs",
     "inventory": "npm run build && node scripts/inventory.mjs",
-    "prepack": "npm run build",
     "test:browser": "playwright test",
     "pack:check": "node scripts/pack-check.mjs",
     "check:examples": "tsc -p tsconfig.examples.json",
@@ -68,5 +67,6 @@
     "react": "18.3.1",
     "typescript": "5.9.3",
     "yaml": "2.9.1"
-  }
+  },
+  "private": true
 }

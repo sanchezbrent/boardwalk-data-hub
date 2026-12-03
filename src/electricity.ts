@@ -71,22 +71,36 @@ function fields(
     fail(path, "Use exactly the documented fields.");
   }
 }
+export function plainText(
+  value: unknown,
+  max: number,
+  path: string,
+  multiline = false,
+): string {
+  const normalized =
+    typeof value === "string" && multiline
+      ? value.replace(/\r\n/g, "\n")
+      : value;
+  if (
+    typeof normalized !== "string" ||
+    !normalized.trim() ||
+    normalized !== normalized.trim() ||
+    normalized.length > max ||
+    /[<>]/.test(normalized) ||
+    /[\p{Cc}\u2028\u2029\u202a-\u202e\u2066-\u2069]/u.test(
+      multiline ? normalized.replaceAll("\n", "") : normalized,
+    )
+  )
+    fail(path, "Use bounded plain text.");
+  return normalized;
+}
 function text(
   value: unknown,
   max: number,
   path: string,
+  multiline = false,
 ): asserts value is string {
-  if (
-    typeof value !== "string" ||
-    !value.trim() ||
-    value !== value.trim() ||
-    value.length > max ||
-    /[<>]/.test(value) ||
-    [...value].some(
-      (char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127,
-    )
-  )
-    fail(path, "Use bounded plain text.");
+  plainText(value, max, path, multiline);
 }
 function choice(value: unknown, choices: readonly string[], path: string) {
   if (typeof value !== "string" || !choices.includes(value))
@@ -170,7 +184,7 @@ function validateReuse(value: unknown, requireClearedReuse: boolean) {
       fail(`reuse.${key}`, "Reuse must be cleared before review.");
   }
   https(value.evidenceUrl, "reuse.evidenceUrl");
-  text(value.note, 2000, "reuse.note");
+  text(value.note, 2000, "reuse.note", true);
   date(value.checkedOn, "reuse.checkedOn");
 }
 function validateObservation(
@@ -293,7 +307,7 @@ export function parseDataHubElectricityInput(
     );
   }
   choice(value.changeKind, ["new_release", "correction"], "changeKind");
-  text(value.changeNote, 2000, "changeNote");
+  text(value.changeNote, 2000, "changeNote", true);
   validateSource(value.source);
   date(value.verifiedOn, "verifiedOn");
   date(value.nextReviewOn, "nextReviewOn");
@@ -309,8 +323,8 @@ export function parseDataHubElectricityInput(
     value.verifiedOn
   )
     fail("reuse.checkedOn", "Verify after checking reuse terms.");
-  text(value.methodNote, 4000, "methodNote");
-  text(value.chartText, 2000, "chartText");
+  text(value.methodNote, 4000, "methodNote", true);
+  text(value.chartText, 2000, "chartText", true);
   validatePayload(value.payload);
   const payload = value.payload as DataHubElectricityInput["payload"];
   const monthEnd = new Date(`${payload.currentMonth}-01T00:00:00Z`);
@@ -325,5 +339,9 @@ export function parseDataHubElectricityInput(
     MAX_DATA_HUB_INPUT_BYTES
   )
     fail("input", "Keep the input within 64 KiB.");
-  return structuredClone(value) as unknown as DataHubElectricityInput;
+  const result = structuredClone(value) as unknown as DataHubElectricityInput;
+  for (const key of ["changeNote", "methodNote", "chartText"] as const)
+    result[key] = result[key].replace(/\r\n/g, "\n");
+  result.reuse.note = result.reuse.note.replace(/\r\n/g, "\n");
+  return result;
 }
