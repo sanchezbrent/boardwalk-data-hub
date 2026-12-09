@@ -1,4 +1,5 @@
 import {
+  checkStoredRevision,
   snapshot,
   transition,
   WorkflowError,
@@ -40,8 +41,11 @@ export async function handleWorkspaceRequest(
       !Array.isArray(request) &&
       Object.keys(request).length === 1 &&
       (request as { action?: unknown }).action === "read"
-    )
-      return snapshot(before, ctx);
+    ) {
+      const view = snapshot(before, ctx);
+      await checkStoredRevision(before);
+      return view;
+    }
     const { next, audit } = await transition(before, request, ctx);
     await tx.writeRevision(before?.version ?? 0, next, audit);
     return snapshot(next, ctx);

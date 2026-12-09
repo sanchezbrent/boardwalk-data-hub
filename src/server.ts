@@ -122,6 +122,13 @@ function reviewProblem(before: Revision, today: string): string | null {
     ? "The source review is overdue."
     : null;
 }
+/** Reads and mutations both refuse a stored revision whose input or digest fails. */
+export async function checkStoredRevision(stored: Revision | null) {
+  if (!stored) return;
+  const input = checkedInput(stored.input, 409);
+  if (stored.digest !== (await inputDigest(input)))
+    deny("Stored revision integrity check failed.", 409);
+}
 export interface AuditEvent {
   action: Action;
   actorId: string;
@@ -145,11 +152,7 @@ export async function transition(
   const today = editorialDate(ctx);
   if (command.expectedVersion !== (before?.version ?? 0))
     deny("This revision changed. Reload before continuing.", 409);
-  if (before) {
-    const input = checkedInput(before.input, 409);
-    if (before.digest !== (await inputDigest(input)))
-      deny("Stored revision integrity check failed.", 409);
-  }
+  await checkStoredRevision(before);
   let next: Revision;
   if (command.action === "save") {
     const input = checkedInput(command.input, 400);
