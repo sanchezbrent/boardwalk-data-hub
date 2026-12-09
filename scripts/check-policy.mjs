@@ -41,9 +41,13 @@ assert.deepEqual(dataRules.rules.map((rule) => rule.type).sort(), [
 const pkg = JSON.parse(read("package.json"));
 assert.equal(pkg.private, true, "This project is not a registry package");
 const tagRules = JSON.parse(read(".github/settings/tags.ruleset.json"));
-assert(
-  tagRules.rules.some((rule) => rule.type === "update"),
-  "Release tags must not move",
+assert.equal(tagRules.enforcement, "active");
+assert.deepEqual(tagRules.bypass_actors, []);
+assert.deepEqual(tagRules.conditions.ref_name.include, ["refs/tags/v*"]);
+assert.deepEqual(
+  tagRules.rules.map((rule) => rule.type).sort(),
+  ["deletion", "non_fast_forward", "update"],
+  "Release tags must not move or be deleted",
 );
 for (const version of Object.values(pkg.devDependencies))
   assert(/^\d+\.\d+\.\d+$/.test(version), "Dependencies must be exact");

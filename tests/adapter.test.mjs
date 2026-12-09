@@ -36,7 +36,7 @@ function memoryHost() {
       }
     },
   };
-  return { host, history };
+  return { host, history, tamper: (change) => change(revision) };
 }
 test("host authentication precedes any private storage access", async () => {
   const host = {
@@ -84,4 +84,16 @@ test("request body cannot supply grants or an actor", async () => {
     /Invalid command/,
   );
   assert.equal(history.length, 0);
+});
+test("a read refuses a stored revision that fails its integrity check", async () => {
+  const { host, tamper } = memoryHost();
+  await handleWorkspaceRequest(
+    { action: "save", expectedVersion: 0, input: electricityInput() },
+    host,
+  );
+  tamper((revision) => revision.input.payload.observations[1].value++);
+  await assert.rejects(
+    () => handleWorkspaceRequest({ action: "read" }, host),
+    (error) => error.status === 409 && /integrity/.test(error.message),
+  );
 });
