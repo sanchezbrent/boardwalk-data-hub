@@ -75,6 +75,13 @@ for (const [name, mutate, message] of [
     },
     /credentials persisted/,
   ],
+  [
+    "indexed secret",
+    (c) => {
+      c.jobs.publish.steps[0].env = { TOKEN: "${{ secrets['TOKEN'] }}" };
+    },
+    /No repository secrets/,
+  ],
 ])
   test(`publishing policy refuses ${name}`, () => {
     const config = parse(original);

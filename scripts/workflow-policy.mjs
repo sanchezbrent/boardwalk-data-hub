@@ -39,7 +39,7 @@ export function checkWorkflow(name, text) {
     }
   }
   assert(
-    !JSON.stringify(config).includes("secrets."),
+    !/\bsecrets\b/.test(JSON.stringify(config)),
     "No repository secrets in these workflows",
   );
   if (name === "data.yml") {
