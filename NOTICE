@@ -4,3 +4,10 @@ d25d481dd7a9ba507d7592e1bc3550e28086040d (MIT, copyright 2026 NJ PBS).
 The upstream draft is not claimed as merged or deployed. This repository includes
 no NJ PBS marks, editorial datasets, private source evidence or production settings.
 The MIT license covers code; it grants no trademark or editorial-content rights.
+
+The unmodified validation sources in vendor/boardwalk/ are copied from
+CenterCoopMedia/njpbs at the commit and file digests in snapshot.json under that
+directory (MIT, copyright 2026 NJ PBS). The electricity JSON Schema and sample
+shape are adapted from its plugin author guide. All checked-in sample numbers
+are synthetic; EIA identifiers are retained to exercise the host contract.
+The host validators are not included in the data-only plugin artifact.

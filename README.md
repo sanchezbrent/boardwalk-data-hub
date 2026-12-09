@@ -1,16 +1,43 @@
 # Boardwalk Data Hub
 
-The first Boardwalk CMS plugin pilot: a separate Data Hub editor with an explicit
-host contract, strict electricity-data profile, private review workflow and local
-browser demonstration. Public home: [sanchezbrent/boardwalk-data-hub](https://github.com/sanchezbrent/boardwalk-data-hub).
-The first implementation is under review in [draft PR #1](https://github.com/sanchezbrent/boardwalk-data-hub/pull/1).
-Active repository settings are checked by the bootstrap readback; the PR checks record hosted validation.
+The first Boardwalk CMS plugin project. Its initial host-compatible increment
+supplies a public electricity feed under API `2026-12`. Boardwalk validates,
+approves and draws that data. Public home:
+[sanchezbrent/boardwalk-data-hub](https://github.com/sanchezbrent/boardwalk-data-hub).
 
-This is a working development increment. Boardwalk's production CMS is not yet
-wired to it. There is no production publication endpoint, database adapter, full
-18-figure editor or claim of renderer/export parity.
+The manifest requests only `datasets:connect`, with no staff screens, embeds or
+host secrets. Build and publication details are in the
+[electricity plugin guide](docs/electricity-plugin.md). The source change does not
+enable publication, install a plugin or change a public figure. Production proof
+depends on the host data path and approval page being deployed.
 
-## Try the pilot
+## Build the data plugin
+
+Use Node 22.23.5:
+
+```sh
+npm ci --ignore-scripts
+npm run check
+npm run build:plugin
+```
+
+The deterministic host artifact is `dist/plugin/`. Its sample values are
+synthetic. The manually dispatched data workflow requires an explicitly enabled
+repository variable and a separate reviewed input in `releases/`; it never
+publishes the sample automatically. Validation runs against a digest-pinned copy
+of Boardwalk's own manifest, dataset and electricity checks plus the strict
+plugin JSON Schema.
+
+The first electricity milestone is two measured updates reaching the public Hub
+through this feed without a site release. Staff editor screens, embeds, the
+other 17 figures and private data channels follow later.
+
+## Earlier editor prototype
+
+The local demonstration and [draft PR #1](https://github.com/sanchezbrent/boardwalk-data-hub/pull/1)
+use the earlier experimental API. They remain useful for testing domain rules
+and editorial interactions. Their same-origin mount and private review API are
+excluded from `dist/plugin/` and must not be used as the `2026-12` host integration.
 
 Use Node 22.23.5 and npm:
 
@@ -35,7 +62,7 @@ Only the demo supplies synthetic starting values. An actual host must supply a
 reviewed import before a first draft can be created. The production UI never
 silently seeds a draft with the synthetic fixture.
 
-## What belongs here
+## Prototype code
 
 | Surface                              | Responsibility                                                                                 |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------- |
@@ -48,10 +75,10 @@ silently seeds a draft with the synthetic fixture.
 | `examples/boardwalk/PluginRoute.tsx` | Type-checked React route wrapper for Boardwalk's lazy routes                                   |
 | `.github/`                           | CI, CodeQL, Dependabot, PR/issues, ownership and applyable merge rules                         |
 
-Boardwalk owns staff identity, explicit plugin activation/grants, trusted storage,
-audit retention, public rendering and release control. A manifest requests
-capabilities; it grants none. First-party plugin code is reviewed and bundled with
-the host. The contract is not a sandbox for untrusted third-party JavaScript.
+In this earlier prototype, Boardwalk supplies identity, grants, storage and
+rendering through a trusted bridge. Its DOM mounting contract provides no
+sandbox. The current host contract instead uses Boardwalk-owned data rendering
+and, in a later phase, sealed frames for plugin code.
 
 ## Verify
 
@@ -67,7 +94,9 @@ CI also runs a high-severity dependency audit, dependency review, scheduled
 CodeQL, browser accessibility checks and package/SBOM artifact generation.
 All action references are immutable SHAs. PR and merge-group checks run without
 path filters; `ci` fails if a required job fails or is unexpectedly skipped.
-No CI job deploys, publishes to npm or approves a PR.
+PR checks deploy nothing, publish no data and approve no PR. The separate manual
+data workflow writes public feeds only after the host rollout is configured and
+explicitly enabled.
 
 The active main ruleset requires one independent approval, code-owner review,
 new approval after the last push, stale-review dismissal, resolved threads,
@@ -79,8 +108,11 @@ once applied and independently read back through GitHub.
 
 ## Boardwalk integration
 
-Start with the [source-backed integration investigation](docs/boardwalk-integration.md),
-[plugin decision](docs/plugin-architecture.md) and [delivery roadmap](docs/roadmap.md).
+Start with the [electricity plugin guide](docs/electricity-plugin.md) and
+[current host author guide](https://github.com/CenterCoopMedia/njpbs/blob/main/docs/plugins/author-guide.md).
+The earlier [integration investigation](docs/boardwalk-integration.md),
+[plugin decision](docs/plugin-architecture.md) and [delivery roadmap](docs/roadmap.md)
+describe the November prototype; their installation recommendations are superseded.
 The complete editor requirements remain tracked in
 [Boardwalk issue 213](https://github.com/CenterCoopMedia/njpbs/issues/213).
 
