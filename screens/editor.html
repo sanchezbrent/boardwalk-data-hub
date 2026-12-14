@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Data Hub electricity editor</title>
+    <link rel="stylesheet" href="./editor.css" />
+    <script defer src="./editor.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Data Hub</p>
+        <h1>Update electricity prices</h1>
+        <p>
+          Enter a new month from EIA. Preview the comparisons, then continue in
+          Boardwalk to publish.
+        </p>
+      </header>
+      <p id="status" role="status" tabindex="-1">Connecting to Boardwalk…</p>
+      <section aria-labelledby="published-title" class="card">
+        <h2 id="published-title">Currently published</h2>
+        <p id="published">Loading the approved figure…</p>
+        <p>
+          Average residential electricity price, in cents per kilowatt-hour.
+        </p>
+      </section>
+      <form id="entry" novalidate>
+        <fieldset id="fields" disabled>
+          <legend>New monthly prices</legend>
+          <label for="month">Reporting month</label>
+          <input id="month" name="month" type="month" required />
+          <p>
+            Changing the month clears the prices. Enter all four values from the
+            same EIA release.
+          </p>
+          <div class="grid">
+            <label for="nj"
+              >New Jersey — reporting month<input
+                id="nj"
+                name="nj"
+                type="number"
+                min="0.01"
+                max="200"
+                step="any"
+                required
+            /></label>
+            <label for="us"
+              >United States — reporting month<input
+                id="us"
+                name="us"
+                type="number"
+                min="0.01"
+                max="200"
+                step="any"
+                required
+            /></label>
+            <label for="njPrior"
+              >New Jersey — same month last year<input
+                id="njPrior"
+                name="njPrior"
+                type="number"
+                min="0.01"
+                max="200"
+                step="any"
+                required
+            /></label>
+            <label for="usPrior"
+              >United States — same month last year<input
+                id="usPrior"
+                name="usPrior"
+                type="number"
+                min="0.01"
+                max="200"
+                step="any"
+                required
+            /></label>
+          </div>
+          <div class="grid dates">
+            <label for="releasedOn"
+              >EIA release date<input
+                id="releasedOn"
+                name="releasedOn"
+                type="date"
+                required
+            /></label>
+            <label for="verifiedOn"
+              >Date you checked the source<input
+                id="verifiedOn"
+                name="verifiedOn"
+                type="date"
+                required
+            /></label>
+          </div>
+          <details>
+            <summary>Source and reuse terms</summary>
+            <p>
+              Use the residential columns in EIA Electric Power Monthly, table
+              5.6.A.
+            </p>
+            <label for="source">Source address</label>
+            <input id="source" readonly type="url" />
+            <p id="method"></p>
+            <p id="reuse"></p>
+            <p id="credit"></p>
+          </details>
+          <label class="confirmation" for="checked"
+            ><input id="checked" name="checked" type="checkbox" />I checked all
+            four prices and the source dates. The displayed source and reuse
+            terms still apply.</label
+          >
+        </fieldset>
+        <div class="actions">
+          <button id="preview-button" type="button" disabled>
+            Preview update
+          </button>
+          <button id="save" type="button" hidden disabled>
+            Continue to publish
+          </button>
+        </div>
+      </form>
+      <section id="preview" aria-labelledby="preview-title" class="card" hidden>
+        <h2 id="preview-title" tabindex="-1">Update preview</h2>
+        <p id="chart-text"></p>
+        <table>
+          <caption>
+            Residential prices in cents per kilowatt-hour
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Period</th>
+              <th scope="col">New Jersey</th>
+              <th scope="col">United States</th>
+            </tr>
+          </thead>
+          <tbody id="prices"></tbody>
+        </table>
+        <p>
+          Saving keeps the public figure unchanged. Boardwalk handles review,
+          publishing and revision history.
+        </p>
+      </section>
+      <div class="actions secondary">
+        <button id="open-draft" type="button" hidden>
+          Open saved draft in Boardwalk
+        </button>
+        <button id="reload" type="button" disabled>
+          Discard entries and reload approved data
+        </button>
+      </div>
+      <p>
+        To correct an existing month or resume a saved draft, use Boardwalk’s
+        dataset editor.
+      </p>
+    </main>
+  </body>
+</html>

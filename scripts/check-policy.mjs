@@ -73,6 +73,17 @@ for (const file of [
     !/firebase|wrangler|process\.env|node:|https?:\/\//.test(read(file)),
     `Unexpected browser vendor/network authority in ${file}`,
   );
+for (const file of [
+  "src/screen/bridge.ts",
+  "src/screen/electricity.ts",
+  "src/screen/editor.ts",
+])
+  assert(
+    !/\bfetch\s*\(|XMLHttpRequest|WebSocket|localStorage|sessionStorage|document\.cookie|process\.env|node:|firebase|wrangler|\beval\s*\(|new\s+Function\b/.test(
+      read(file),
+    ),
+    `Unexpected browser authority in ${file}`,
+  );
 process.stdout.write(
   "Workflow and package policy passed. Hosted settings still require explicit application.\n",
 );

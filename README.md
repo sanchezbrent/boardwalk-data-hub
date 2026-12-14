@@ -1,15 +1,24 @@
 # Boardwalk Data Hub
 
-The first Boardwalk CMS plugin project. Its initial host-compatible increment
-supplies a public electricity feed under API `2026-12`. Boardwalk validates,
-approves and draws that data. Public home:
+The first Boardwalk CMS plugin project. Its `2026-12` integration supplies a
+public electricity feed and a candidate CMS electricity editor. Boardwalk
+stores, reviews, publishes and draws the data. Public home:
 [sanchezbrent/boardwalk-data-hub](https://github.com/sanchezbrent/boardwalk-data-hub).
 
-The manifest requests only `datasets:connect`, with no staff screens, embeds or
-host secrets. Build and publication details are in the
-[electricity plugin guide](docs/electricity-plugin.md). The source change does not
-enable publication, install a plugin or change a public figure. Production proof
-depends on the host data path and approval page being deployed.
+Routine manual updates belong in the CMS: open the existing figure, enter a new
+month, preview it, then continue to Boardwalk's own review and publishing view.
+They require no data commit, PR, merge, feed workflow or software release.
+The [CMS editor guide](docs/cms-editor.md) describes that path and the local preview.
+**It is not live yet:** Boardwalk's sealed screen host and message bridge remain
+unimplemented on the inspected canonical source. The local fixture proves the
+plugin's behavior against the documented protocol, not production integration.
+
+The `0.2.0` manifest adds `datasets:read`, `datasets:draft` and one `screens` entry
+to the existing `datasets:connect` permission. That access increase needs admin
+review when installing this software version. No embed or host secret is requested.
+The separate [electricity feed guide](docs/electricity-plugin.md) covers the
+optional GitHub-backed feed. This source change enables no publication, installs
+no plugin and changes no public figure.
 
 ## Build the data plugin
 
@@ -21,16 +30,18 @@ npm run check
 npm run build:plugin
 ```
 
-The deterministic host artifact is `dist/plugin/`. Its sample values are
-synthetic. The manually dispatched data workflow requires an explicitly enabled
+The deterministic host artifact is `dist/plugin/`, including the new screen.
+Its sample values are synthetic and never seed the production editor. The
+optional manually dispatched data workflow requires an explicitly enabled
 repository variable and a separate reviewed input in `releases/`; it never
 publishes the sample automatically. Validation runs against a digest-pinned copy
 of Boardwalk's own manifest, dataset and electricity checks plus the strict
 plugin JSON Schema.
 
-The first electricity milestone is two measured updates reaching the public Hub
-through this feed without a site release. Staff editor screens, embeds, the
-other 17 figures and private data channels follow later.
+The manual-editor milestone is a staff member saving and publishing a real
+electricity update in Boardwalk without a data commit or site release. The
+optional feed has its own two-update production proof. Both need live host
+readback; embeds, the other 17 figures and private data channels follow later.
 
 ## Earlier editor prototype
 

@@ -50,10 +50,23 @@ test("public credit normalizes to NFC before the strict schema check", () => {
   );
 });
 
-test("the initial manifest requests only a public electricity connection", () => {
+test("the editor requests only its own public electricity data and screen permissions", () => {
   assert.equal(contract.manifest.hostApi, "2026-12");
-  assert.deepEqual(contract.manifest.permissions, ["datasets:connect"]);
-  assert.deepEqual(contract.manifest.screens, []);
+  assert.equal(contract.manifest.version, "0.2.0");
+  assert.deepEqual(contract.manifest.permissions, [
+    "datasets:read",
+    "datasets:draft",
+    "datasets:connect",
+    "screens",
+  ]);
+  assert.deepEqual(contract.manifest.screens, [
+    {
+      id: "editor",
+      title: "Data Hub",
+      entry: "screens/editor.html",
+      icon: "file",
+    },
+  ]);
   assert.deepEqual(contract.manifest.embeds, []);
   assert.deepEqual(contract.manifest.secrets, []);
   assert.equal(contract.manifest.datasets.length, 1);
@@ -297,7 +310,7 @@ async function digestFiles(directory) {
   return files;
 }
 
-test("the host build is deterministic and excludes all earlier editor code", async (t) => {
+test("the host build is deterministic and ships only the dated editor, never the experimental adapter", async (t) => {
   const { path, root } = await fixture(t);
   const first = pathToFileURL(`${path}/build one/`);
   const second = pathToFileURL(`${path}/build two/`);
@@ -311,6 +324,9 @@ test("the host build is deterministic and excludes all earlier editor code", asy
     "/boardwalk-plugin.json",
     "/samples/electricity-price.json",
     "/schemas/electricity-price.schema.json",
+    "/screens/editor.css",
+    "/screens/editor.html",
+    "/screens/editor.js",
   ]);
   assert.deepEqual((await readdir(first)).sort(), [
     "LICENSE",
@@ -326,9 +342,9 @@ test("the host build is deterministic and excludes all earlier editor code", asy
     "utf8",
   );
   const changed = structuredClone(contract.manifest);
-  changed.permissions.push("datasets:read");
+  changed.permissions.push("content:read");
   await writeFile(new URL("boardwalk-plugin.json", root), raw(changed));
-  await assert.rejects(buildPlugin(root, first), /only the public electricity/);
+  await assert.rejects(buildPlugin(root, first), /only the electricity editor/);
   assert.equal(
     await readFile(new URL("boardwalk-plugin.json", first), "utf8"),
     previous,
