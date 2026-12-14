@@ -189,6 +189,11 @@
           "type": "string",
           "maxLength": 2000,
           "pattern": "^[\\t\\n\\r\\u0020-\\u007e\\u00a0-\\u017e\\u2013\\u2014\\u2018-\\u201d\\u2022\\u2026\\u20ac\\u2122]*$"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
         }
       }
     }

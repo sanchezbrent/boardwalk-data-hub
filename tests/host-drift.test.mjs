@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { fixture } from "./helpers/plugin-fixture.mjs";
 import {
@@ -46,7 +47,7 @@ test("upstream checking verifies every pinned byte, including the guide, and mai
     token: "example-read-only-job-token",
   });
   assert.deepEqual(result.differences, []);
-  assert.equal(remote.calls.length, 11);
+  assert.equal(remote.calls.length, 15);
   assert.ok(
     remote.calls.filter((url) => url.endsWith("/docs/plugins/author-guide.md"))
       .length === 2,
@@ -89,3 +90,25 @@ test("snapshot metadata cannot select a different outbound revision", async (t) 
     /canonical repository, exact commit/,
   );
 });
+
+for (const file of ["plugins.ts", "dataset-downloads.ts", "author-guide.md"])
+  test(`offline checking refuses coordinated source and digest edits: ${file}`, async (t) => {
+    const { root: temporaryRoot } = await fixture(t);
+    const path = new URL(`vendor/boardwalk/${file}`, temporaryRoot);
+    const bytes = Buffer.concat([await readFile(path), Buffer.from("\n")]);
+    await writeFile(path, bytes);
+    const metadata = structuredClone(snapshot);
+    metadata.files.find((entry) => entry.file === file).sha256 = createHash(
+      "sha256",
+    )
+      .update(bytes)
+      .digest("hex");
+    await writeFile(
+      new URL("vendor/boardwalk/snapshot.json", temporaryRoot),
+      JSON.stringify(metadata),
+    );
+    await assert.rejects(
+      checkHostSnapshot(temporaryRoot),
+      /Unexpected host snapshot source/,
+    );
+  });

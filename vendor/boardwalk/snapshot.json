@@ -1,21 +1,31 @@
 {
   "repository": "https://github.com/CenterCoopMedia/njpbs",
-  "commit": "4632a3a5fd6129ba284b7c26498e20db0666f1a9",
+  "commit": "4f03d7834ae36dfd8c9a1f5dfeb829508701b522",
   "files": [
     {
       "file": "plugins.ts",
       "source": "packages/content-core/src/plugins.ts",
-      "sha256": "b8755f1a9b630a49bb919ca0477d895a83b5966e38c75f25c63977b98b64113d"
+      "sha256": "c74e5842d6bb2701c7725cc24df0dec0d1d02a2a0a35a45863d08f8f8b94b81e"
     },
     {
       "file": "datasets.ts",
       "source": "packages/content-core/src/datasets.ts",
-      "sha256": "9ddf7cf89d2be019c993d5747374e59a0016b9806d512d065a608679a47eabb1"
+      "sha256": "262eaaf2599b62321b971f5ade517bfea3c9b8dcfb6d936acb1e6b5b9868fdd6"
     },
     {
       "file": "data-hub-electricity.ts",
       "source": "packages/content-core/src/data-hub-electricity.ts",
-      "sha256": "d3a2f12acbca91266867c20730972085452de67ae6e3c272910133c8b8b9684a"
+      "sha256": "31b1c2c4b9fa3ac0788c4110e913e23823b6d525d2bf438a4206589530e53d1e"
+    },
+    {
+      "file": "dataset-downloads.ts",
+      "source": "packages/content-core/src/dataset-downloads.ts",
+      "sha256": "1b56d074d596149237e96708fa87955affb6cc26644d0d3a3d241ba509f53c37"
+    },
+    {
+      "file": "public-pages.ts",
+      "source": "packages/content-core/src/public-pages.ts",
+      "sha256": "63930cf0beda5aacc590a95c575d0b1b85228aff6d74735eb008face1122ed4d"
     },
     {
       "file": "LICENSE",
@@ -25,7 +35,7 @@
     {
       "file": "author-guide.md",
       "source": "docs/plugins/author-guide.md",
-      "sha256": "fa3ce15248e71a5b6ead2eee49fe9c2bfc38542197cf1c2c52fb54211c143bd9"
+      "sha256": "a665f57bcfcf541b909345b3192bb93363eca26b645e4e84690f2cc85ee9c586"
     }
   ]
 }

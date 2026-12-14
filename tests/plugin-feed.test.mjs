@@ -18,6 +18,29 @@ const sample = JSON.parse(
 );
 const contract = await loadContract();
 const raw = (value) => JSON.stringify(value);
+test("optional reuse license survives validation for Boardwalk downloads", () => {
+  const feed = structuredClone(sample);
+  feed.data.reuse.license =
+    "Synthetic fixture license; not a real source clearance.";
+  assert.deepEqual(validateFeed(raw(feed), contract).data, feed.data);
+  assert.equal(
+    validateFeed(raw(sample), contract).data.reuse.license,
+    undefined,
+  );
+});
+
+for (const [name, license, message] of [
+  ["empty", "", /Electricity schema: \/reuse\/license.*fewer than 1/],
+  ["oversized", "x".repeat(301), /reuse.license/],
+  ["non-text", 7, /reuse.license/],
+  ["HTML", "<script>alert(1)</script>", /Feed text must contain no HTML/],
+])
+  test(`reuse license refuses ${name} values`, () => {
+    const feed = structuredClone(sample);
+    feed.data.reuse.license = license;
+    assert.throws(() => validateFeed(raw(feed), contract), message);
+  });
+
 test("public credit normalizes to NFC before the strict schema check", () => {
   const feed = structuredClone(sample);
   feed.data.reuse.note = "Cafe\u0301 source";

@@ -34,7 +34,7 @@ other 17 figures and private data channels follow later.
 
 ## Earlier editor prototype
 
-The local demonstration and [draft PR #1](https://github.com/sanchezbrent/boardwalk-data-hub/pull/1)
+The local demonstration and [merged PR #1](https://github.com/sanchezbrent/boardwalk-data-hub/pull/1)
 use the earlier experimental API. They remain useful for testing domain rules
 and editorial interactions. Their same-origin mount and private review API are
 excluded from `dist/plugin/` and must not be used as the `2026-12` host integration.

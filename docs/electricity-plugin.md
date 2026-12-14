@@ -43,10 +43,15 @@ uncleared reuse and automatic corrections fail. Tests exercise failure cases and
 the publishing protocol without sending requests to GitHub or Boardwalk.
 
 `vendor/boardwalk/snapshot.json` identifies the exact upstream commit and SHA-256
-digest of each unmodified validation source. These are test/build dependencies,
+digest of each unmodified validation source and its runtime dependencies. The
+reviewed snapshot is `CenterCoopMedia/njpbs@4f03d7834ae36dfd8c9a1f5dfeb829508701b522`.
+Its electricity validator now imports `dataset-downloads.ts` and `public-pages.ts`,
+so both are pinned with the three validators, author guide and license. These are test/build dependencies,
 not a shared plugin SDK. To update them, review a newer host commit, replace the
-listed files byte for byte, update their digests and the reviewed code pin in
+listed files byte for byte, update the commit and every expected digest in
 `scripts/host-snapshot.mjs`, and run the complete checks.
+The metadata and local files must match those code pins before any offline build
+or network check. Editing a vendored file and its metadata digest together fails.
 The exact author guide is vendored and checked alongside the code. The
 `Host contract drift` workflow runs daily, on PRs and manually; it verifies every
 file at the pinned upstream commit and compares it with one resolved main commit.
@@ -56,6 +61,12 @@ the pin automatically, and the build itself stays offline. Run
 The schema is adapted from that guide. Synthetic values retain EIA identifiers
 because those exact identifiers are required by the host's electricity check;
 they are not a claim that the sample numbers were reported by EIA.
+
+The schema accepts the host's optional `reuse.license` field, a non-empty string
+of up to 300 characters when supplied. Include the verified public reuse terms
+in real release inputs. Existing feeds without it remain valid, but Boardwalk
+offers CSV and JSON downloads only when export rights are allowed and a license
+is present. The checked-in synthetic sample remains unchanged.
 
 ## Prepare a public release
 
@@ -73,16 +84,28 @@ part of editorial review.
 
 ## Complete the host rollout
 
-The host data path and minimum `/plugins` approval page must be merged and
-deployed before this workflow is enabled. An admin then installs this repository
-at an exact commit and connects its electricity key to a Boardwalk dataset. The
-Hub Page must have a published Data figure block bound to that dataset using
-Latest approved release. The first valid feed waits for staff approval.
+Confirm that the target Boardwalk environment has its Plugins page and data path
+deployed before enabling this workflow. After this PR merges, a release owner
+can publish a GitHub release for the manifest version at a reviewed main commit.
+That release is a separate authorized step; the PR itself creates no release.
+Record the authoring model in the release notes for Boardwalk's independent code
+review. The host checks the committed manifest and schema before its trusted
+build checks the same paths under `dist/plugin/`.
+
+An admin opens **Plugins**, selects **Install a plugin**, pastes the release link,
+reviews the selected commit and permissions, installs it, and turns it on. A
+publisher connects `electricity-price` to an existing approved Boardwalk dataset.
+The Hub Page must have a published Data figure block bound to that dataset using
+Latest approved release. The first valid feed after connection waits for staff
+approval. A changed schema requires reconnecting and approving the next feed.
+Approval needs a waiting feed checked after connection within the last 30 days;
+send a fresh feed if that check is too old.
 
 Set `NUDGE_URL` to `https://api.njpbs.org/cmsPluginNudge` and
 `NUDGE_AUDIENCE` to `boardwalk-plugin-nudge`, the exact values in the host guide.
 The publisher refuses any other destination or audience before requesting a
-token or making a network request. Set
+token or making a network request. This pilot targets the production endpoint;
+it does not accept the starter template's separate development endpoint. Set
 `DATA_HUB_PUBLISH_ENABLED` to `true` only as part of that coordinated rollout.
 This source change neither sets those variables nor installs or enables the
 plugin. No Boardwalk credential is stored in this repository.
