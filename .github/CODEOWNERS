@@ -1,3 +1,3 @@
-# Replace/add actual maintainers with existing write access before bootstrap.
-# GitHub authors cannot approve their own PRs; assign a separate eligible reviewer.
-* @sanchezbrent
+# Both maintainers have write access. Request their review for visibility;
+# formal approval is optional, and a maintainer merges after required CI passes.
+* @sanchezbrent @jamditis

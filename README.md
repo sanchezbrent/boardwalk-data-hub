@@ -98,13 +98,18 @@ PR checks deploy nothing, publish no data and approve no PR. The separate manual
 data workflow writes public feeds only after the host rollout is configured and
 explicitly enabled.
 
-The active main ruleset requires one independent approval, code-owner review,
-new approval after the last push, stale-review dismissal, resolved threads,
-up-to-date `ci` and `codeql` checks from GitHub Actions, and CodeQL results
-without high/critical security findings or error-level alerts. It blocks forced
-updates and deletion, requires linear history and permits squash merges.
-Release tags cannot be deleted or moved. These are enforcement settings only
-once applied and independently read back through GitHub.
+Main requires a pull request, passing `ci` and `codeql` checks from GitHub Actions,
+and CodeQL results without high/critical security findings or error-level alerts.
+Reviews are requested through CODEOWNERS for visibility, but formal approval,
+renewed approval on push, resolved conversations and an up-to-date branch are not
+merge requirements. A maintainer with write access can manually squash-merge a
+passing PR, including their own. Auto-merge is disabled. Public contributions and
+approvals grant no write or merge permission; access remains with the repository
+owner and explicitly invited collaborators.
+
+Main cannot be force-pushed or deleted, linear history is required, and no bypass
+actors are configured. Release tags cannot be deleted or moved. These settings
+take effect only after application and independent readback through GitHub.
 
 ## Boardwalk integration
 

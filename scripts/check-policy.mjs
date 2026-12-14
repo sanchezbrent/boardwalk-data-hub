@@ -11,17 +11,29 @@ assert.equal(rules.enforcement, "active");
 assert.deepEqual(rules.bypass_actors, []);
 assert.deepEqual(rules.conditions.ref_name.include, ["refs/heads/main"]);
 const pr = rules.rules.find((r) => r.type === "pull_request").parameters;
-assert(
-  pr.required_approving_review_count >= 1 &&
-    pr.require_code_owner_review &&
-    pr.require_last_push_approval &&
-    pr.required_review_thread_resolution &&
-    pr.dismiss_stale_reviews_on_push,
+assert.equal(pr.required_approving_review_count, 0);
+for (const flag of [
+  "require_code_owner_review",
+  "require_last_push_approval",
+  "required_review_thread_resolution",
+  "dismiss_stale_reviews_on_push",
+  "require_extra_approval_for_unattributed_changes",
+])
+  assert.equal(pr[flag], false, `Unexpected review gate: ${flag}`);
+assert.deepEqual(pr.allowed_merge_methods, ["squash"]);
+for (const type of ["deletion", "non_fast_forward", "required_linear_history"])
+  assert(
+    rules.rules.some((rule) => rule.type === type),
+    `Missing ${type} protection`,
+  );
+assert.equal(
+  JSON.parse(read(".github/settings/repository.json")).allow_auto_merge,
+  false,
 );
 const checks = rules.rules.find(
   (r) => r.type === "required_status_checks",
 ).parameters;
-assert(checks.strict_required_status_checks_policy);
+assert.equal(checks.strict_required_status_checks_policy, false);
 assert.deepEqual(checks.required_status_checks.map((c) => c.context).sort(), [
   "ci",
   "codeql",
