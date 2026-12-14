@@ -1,5 +1,9 @@
 # Boardwalk integration investigation
 
+Historical investigation for the November prototype. The December host contract
+supersedes the installation and publication recommendations below. Use the
+[electricity plugin guide](electricity-plugin.md) for current implementation work.
+
 Inspected November 20, 2026 at canonical `CenterCoopMedia/njpbs` commit
 [`9448591b8fd2f42e9172d89b9e9b00f50d61074d`](https://github.com/CenterCoopMedia/njpbs/tree/9448591b8fd2f42e9172d89b9e9b00f50d61074d).
 The checkout was read-only. The old private `njpbs-site` repository was not used

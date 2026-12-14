@@ -1,0 +1,24 @@
+name: Host contract drift
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 13 * * *"
+permissions:
+  contents: read
+jobs:
+  drift:
+    name: host-contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+      - run: node scripts/host-snapshot.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

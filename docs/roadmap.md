@@ -1,5 +1,12 @@
 # Delivery increments and acceptance
 
+The current delivery path follows Boardwalk's API `2026-12` plugin plan. Start
+with the [public electricity connection](electricity-plugin.md), then host intake,
+sealed screens, embeds and the remaining figure profiles. A shared kit follows
+two real plugins. The table below records the earlier November prototype's plan;
+its same-origin installation and publication proposals are superseded by the
+current host contract.
+
 The first public project is the editor; its first development increment is an
 explicitly bounded electricity pilot. The broader contract serves future plugins.
 

@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 1,
+  "id": "data-hub",
+  "name": "Data Hub",
+  "description": "Public New Jersey electricity figures with sources, checked and rendered by Boardwalk.",
+  "maintainers": ["sanchezbrent", "jamditis"],
+  "version": "0.1.0",
+  "hostApi": "2026-12",
+  "permissions": ["datasets:connect"],
+  "datasets": [
+    {
+      "key": "electricity-price",
+      "title": "Residential electricity price",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/electricity-price.schema.json",
+      "feed": "data/electricity-price.json"
+    }
+  ],
+  "screens": [],
+  "embeds": [],
+  "secrets": []
+}
