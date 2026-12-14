@@ -395,10 +395,11 @@ test("wrong nudge URL or audience is refused before any network request", async 
 });
 test("the optional feed destination matches the corrected pinned host guide", async () => {
   assert.equal(HOST_NUDGE_URL, "https://cms-api.njpbs.org/cmsPluginNudge");
-  assert.match(
-    await readFile(new URL("vendor/boardwalk/author-guide.md", ROOT), "utf8"),
-    /https:\/\/cms-api\.njpbs\.org\/cmsPluginNudge/,
+  const guide = await readFile(
+    new URL("vendor/boardwalk/author-guide.md", ROOT),
+    "utf8",
   );
+  assert(guide.includes("`https://cms-api.njpbs.org/cmsPluginNudge`"));
 });
 test("published blob formatting is pinned independently", async (t) => {
   const { remote, options } = await setup(t);
