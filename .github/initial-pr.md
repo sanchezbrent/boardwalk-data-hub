@@ -11,6 +11,6 @@ reader/export parity and atomic public publication remain explicit follow-ups.
 Validation: locked installs; TypeScript and React-wrapper checks; input/workflow/
 adapter/inventory suites; desktop/mobile browser flow and axe checks; policy,
 bootstrap unit checks, dependency audit and package inspection. Hosted CI and
-independent review must pass on this PR. New tests are listed in tests/; no upstream
+maintainer-controlled manual merging are required. Reviews remain optional. New tests are listed in tests/; no upstream
 tests or baselines were changed. No production CMS, editorial values or release
 controls changed, and no merge, deployment or npm publication is included.

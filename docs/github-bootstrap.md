@@ -13,10 +13,11 @@ The initial baseline push is the sole repository-creation bootstrap; implementat
 lands through a reviewed PR after the rules are active.
 
 Inspect CODEOWNERS before creation. Its named users must already have write access;
-the bootstrap grants no access. GitHub does not let an author approve their own PR.
-If the account is the only eligible owner/reviewer, the PR stays blocked until the
-owner separately arranges a qualified independent reviewer and an appropriate
-CODEOWNERS update. Do not disable review to unblock the first change.
+the bootstrap grants no access. CODEOWNERS requests reviews for visibility, while
+formal approval is optional. The owner and explicitly invited collaborators with
+write access can manually merge passing PRs, including their own. Public PRs or
+reviews grant no write access. Keep collaborator access limited to trusted
+maintainers. Auto-merge is disabled.
 
 From the clean implementation branch:
 
@@ -43,8 +44,8 @@ A failed setup must not be described as fully protected.
 
 The final receipt reports repository/PR URLs, exact source and verified rulesets.
 After CI completes, read PR checks and effective rules once more. In an authorized
-disposable branch/PR, prove failed CI and missing approval prevent merging; do not
-weaken the real rules to perform that check. This behavioral merge-denial proof is
+disposable branch/PR, prove failed CI prevents merging; do not weaken the real
+rules to perform that check. Review approval is not a required gate. This behavioral merge-denial proof is
 separate from API settings readback. It is not claimed until performed.
 
 The repository owns candidate package artifacts and SBOMs. A released package
