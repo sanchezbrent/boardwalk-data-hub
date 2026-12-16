@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/CenterCoopMedia/njpbs",
-  "commit": "4f03d7834ae36dfd8c9a1f5dfeb829508701b522",
+  "commit": "e95ae555c48274ab71fa62728c4ab70ec822b646",
   "files": [
     {
       "file": "plugins.ts",
@@ -35,7 +35,7 @@
     {
       "file": "author-guide.md",
       "source": "docs/plugins/author-guide.md",
-      "sha256": "a665f57bcfcf541b909345b3192bb93363eca26b645e4e84690f2cc85ee9c586"
+      "sha256": "c541c2ffffc48fd76ff45f7b13f22c80ef7fbe1b9e801a4c03dc3c80e5793482"
     }
   ]
 }

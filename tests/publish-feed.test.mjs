@@ -382,6 +382,8 @@ test("wrong nudge URL or audience is refused before any network request", async 
   const { remote, options } = await setup(t);
   for (const changes of [
     { NUDGE_URL: "https://example.org/collect" },
+    { NUDGE_URL: "https://api.njpbs.org/cmsPluginNudge" },
+    { NUDGE_URL: "https://dev-cms-api.njpbs.org/cmsPluginNudge" },
     { NUDGE_URL: HOST_NUDGE_URL + "?redirect=elsewhere" },
     { NUDGE_AUDIENCE: "another-audience" },
   ])
@@ -390,6 +392,14 @@ test("wrong nudge URL or audience is refused before any network request", async 
       /exact Boardwalk/,
     );
   assert.equal(remote.calls.length, 0);
+});
+test("the optional feed destination matches the corrected pinned host guide", async () => {
+  assert.equal(HOST_NUDGE_URL, "https://cms-api.njpbs.org/cmsPluginNudge");
+  const guide = await readFile(
+    new URL("vendor/boardwalk/author-guide.md", ROOT),
+    "utf8",
+  );
+  assert(guide.includes("`https://cms-api.njpbs.org/cmsPluginNudge`"));
 });
 test("published blob formatting is pinned independently", async (t) => {
   const { remote, options } = await setup(t);

@@ -2,11 +2,16 @@
   "manifestVersion": 1,
   "id": "data-hub",
   "name": "Data Hub",
-  "description": "Public New Jersey electricity figures with sources, checked and rendered by Boardwalk.",
+  "description": "Edit New Jersey electricity prices in Boardwalk, preview comparisons and save updates for CMS publishing.",
   "maintainers": ["sanchezbrent", "jamditis"],
-  "version": "0.1.0",
+  "version": "0.2.0",
   "hostApi": "2026-12",
-  "permissions": ["datasets:connect"],
+  "permissions": [
+    "datasets:read",
+    "datasets:draft",
+    "datasets:connect",
+    "screens"
+  ],
   "datasets": [
     {
       "key": "electricity-price",
@@ -17,7 +22,14 @@
       "feed": "data/electricity-price.json"
     }
   ],
-  "screens": [],
+  "screens": [
+    {
+      "id": "editor",
+      "title": "Data Hub",
+      "entry": "screens/editor.html",
+      "icon": "file"
+    }
+  ],
   "embeds": [],
   "secrets": []
 }

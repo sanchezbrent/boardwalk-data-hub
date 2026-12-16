@@ -1,6 +1,6 @@
 import { PLUGIN_ID, DATASET_KEY } from "./plugin-data.mjs";
 
-export const HOST_NUDGE_URL = "https://api.njpbs.org/cmsPluginNudge";
+export const HOST_NUDGE_URL = "https://cms-api.njpbs.org/cmsPluginNudge";
 export const HOST_NUDGE_AUDIENCE = "boardwalk-plugin-nudge";
 
 /** Only historical identity and ordering are read; new data still pass today's full validators. */

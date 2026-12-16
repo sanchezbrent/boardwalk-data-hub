@@ -15,6 +15,10 @@ export async function fixture(t) {
     "LICENSE",
     "NOTICE",
     "releases",
+    "src",
+    "screens",
+    "tsconfig.json",
+    "tsconfig.screen.json",
   ])
     await cp(new URL(entry, ROOT), new URL(entry, root), { recursive: true });
   t.after(() => rm(path, { recursive: true, force: true }));
