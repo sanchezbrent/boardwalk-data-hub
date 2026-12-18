@@ -6,7 +6,7 @@ const ROOT = new URL("../", import.meta.url);
 const REPOSITORY = "https://github.com/CenterCoopMedia/njpbs";
 // Review this code pin together with snapshot.json; file contents never select
 // a revision for an outbound request.
-const PINNED_COMMIT = "4f03d7834ae36dfd8c9a1f5dfeb829508701b522";
+const PINNED_COMMIT = "fb1e2c6e507d457610ed6dde3f60bbf02798749d";
 const SOURCES = {
   "plugins.ts": {
     source: "packages/content-core/src/plugins.ts",
@@ -34,7 +34,7 @@ const SOURCES = {
   },
   "author-guide.md": {
     source: "docs/plugins/author-guide.md",
-    sha256: "a665f57bcfcf541b909345b3192bb93363eca26b645e4e84690f2cc85ee9c586",
+    sha256: "3f82f371d15df3ffbb23cbb30eef580b0f709f099503f292d956317cbc77a851",
   },
 };
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
