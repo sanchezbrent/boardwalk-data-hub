@@ -44,7 +44,7 @@ the publishing protocol without sending requests to GitHub or Boardwalk.
 
 `vendor/boardwalk/snapshot.json` identifies the exact upstream commit and SHA-256
 digest of each unmodified validation source and its runtime dependencies. The
-reviewed snapshot is `CenterCoopMedia/njpbs@fb1e2c6e507d457610ed6dde3f60bbf02798749d`.
+reviewed snapshot is `CenterCoopMedia/njpbs@4b07bcfd8ee9703104360450bbe8acb781c8076e`.
 Its electricity validator now imports `dataset-downloads.ts` and `public-pages.ts`,
 so both are pinned with the three validators, author guide and license. These are test/build dependencies,
 not a shared plugin SDK. To update them, review a newer host commit, replace the
