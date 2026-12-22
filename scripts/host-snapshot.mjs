@@ -6,7 +6,7 @@ const ROOT = new URL("../", import.meta.url);
 const REPOSITORY = "https://github.com/CenterCoopMedia/njpbs";
 // Review this code pin together with snapshot.json; file contents never select
 // a revision for an outbound request.
-const PINNED_COMMIT = "4f03d7834ae36dfd8c9a1f5dfeb829508701b522";
+const PINNED_COMMIT = "4b07bcfd8ee9703104360450bbe8acb781c8076e";
 const SOURCES = {
   "plugins.ts": {
     source: "packages/content-core/src/plugins.ts",
@@ -14,15 +14,15 @@ const SOURCES = {
   },
   "datasets.ts": {
     source: "packages/content-core/src/datasets.ts",
-    sha256: "262eaaf2599b62321b971f5ade517bfea3c9b8dcfb6d936acb1e6b5b9868fdd6",
+    sha256: "4e2a583cedd99c080747541da6bcc31dd930322951f641ba945851b08ae9cd84",
   },
   "data-hub-electricity.ts": {
     source: "packages/content-core/src/data-hub-electricity.ts",
-    sha256: "31b1c2c4b9fa3ac0788c4110e913e23823b6d525d2bf438a4206589530e53d1e",
+    sha256: "58bcb712449de83bea7c73b44964c89770c83d90c9e8606dd5c4ddeb897712ad",
   },
   "dataset-downloads.ts": {
     source: "packages/content-core/src/dataset-downloads.ts",
-    sha256: "1b56d074d596149237e96708fa87955affb6cc26644d0d3a3d241ba509f53c37",
+    sha256: "43828da8b72ccb2c19a47652d56ed733397d0b8da5ef7804d57d638924443b4d",
   },
   "public-pages.ts": {
     source: "packages/content-core/src/public-pages.ts",
@@ -34,7 +34,7 @@ const SOURCES = {
   },
   "author-guide.md": {
     source: "docs/plugins/author-guide.md",
-    sha256: "a665f57bcfcf541b909345b3192bb93363eca26b645e4e84690f2cc85ee9c586",
+    sha256: "7a1434e158642a3a3caca0201e172d585400a57f41cd1b970c04c050028328e4",
   },
 };
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");

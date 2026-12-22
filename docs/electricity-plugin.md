@@ -44,7 +44,7 @@ the publishing protocol without sending requests to GitHub or Boardwalk.
 
 `vendor/boardwalk/snapshot.json` identifies the exact upstream commit and SHA-256
 digest of each unmodified validation source and its runtime dependencies. The
-reviewed snapshot is `CenterCoopMedia/njpbs@4f03d7834ae36dfd8c9a1f5dfeb829508701b522`.
+reviewed snapshot is `CenterCoopMedia/njpbs@4b07bcfd8ee9703104360450bbe8acb781c8076e`.
 Its electricity validator now imports `dataset-downloads.ts` and `public-pages.ts`,
 so both are pinned with the three validators, author guide and license. These are test/build dependencies,
 not a shared plugin SDK. To update them, review a newer host commit, replace the
@@ -101,7 +101,7 @@ approval. A changed schema requires reconnecting and approving the next feed.
 Approval needs a waiting feed checked after connection within the last 30 days;
 send a fresh feed if that check is too old.
 
-Set `NUDGE_URL` to `https://api.njpbs.org/cmsPluginNudge` and
+Set `NUDGE_URL` to `https://cms-api.njpbs.org/cmsPluginNudge` and
 `NUDGE_AUDIENCE` to `boardwalk-plugin-nudge`, the exact values in the host guide.
 The publisher refuses any other destination or audience before requesting a
 token or making a network request. This pilot targets the production endpoint;
