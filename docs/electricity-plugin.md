@@ -28,7 +28,7 @@ npm run check
 npm run build:plugin
 ```
 
-`dist/plugin/` contains the root manifest, schema, synthetic sample, license and
+`dist/plugin/` contains the root manifest, schema, sample, license and
 notice, plus empty `screens/` and `embeds/` directories. The build makes no network
 request, uses no secret or dependency install script, and produces the same file
 bytes on repeated runs. It does not copy the editor, server adapter, source
@@ -58,15 +58,16 @@ file at the pinned upstream commit and compares it with one resolved main commit
 Any difference fails that check and requires deliberate review. It never changes
 the pin automatically, and the build itself stays offline. Run
 `npm run check:host` for the separate network check.
-The schema is adapted from that guide. Synthetic values retain EIA identifiers
-because those exact identifiers are required by the host's electricity check;
-they are not a claim that the sample numbers were reported by EIA.
+The schema is adapted from that guide. The sample holds real EIA prices, because
+Boardwalk's **Create from example** copies it into a real dataset. The synthetic
+feed in `tests/fixtures/` retains EIA identifiers because the host's electricity
+check requires them; its numbers were not reported by EIA.
 
 The schema accepts the host's optional `reuse.license` field, a non-empty string
 of up to 300 characters when supplied. Include the verified public reuse terms
 in real release inputs. Existing feeds without it remain valid, but Boardwalk
 offers CSV and JSON downloads only when export rights are allowed and a license
-is present. The checked-in synthetic sample remains unchanged.
+is present. The sample and the release both include it.
 
 ## Prepare a public release
 

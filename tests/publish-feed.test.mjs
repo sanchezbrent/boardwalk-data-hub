@@ -12,7 +12,7 @@ import { publishFeed } from "../scripts/publish-feed.mjs";
 import { fixture } from "./helpers/plugin-fixture.mjs";
 
 const sample = JSON.parse(
-  await readFile(new URL("samples/electricity-price.json", ROOT)),
+  await readFile(new URL("tests/fixtures/electricity-price.json", ROOT)),
 );
 const env = {
   DATA_HUB_PUBLISH_ENABLED: "true",

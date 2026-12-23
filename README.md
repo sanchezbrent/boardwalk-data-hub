@@ -21,10 +21,10 @@ npm run check
 npm run build:plugin
 ```
 
-The deterministic host artifact is `dist/plugin/`. Its sample values are
-synthetic. The manually dispatched data workflow requires an explicitly enabled
-repository variable and a separate reviewed input in `releases/`; it never
-publishes the sample automatically. Validation runs against a digest-pinned copy
+The deterministic host artifact is `dist/plugin/`. Its sample holds
+real EIA prices. The manually dispatched data workflow
+requires an explicitly enabled repository variable and a separate reviewed input
+in `releases/`; it never publishes the sample automatically. Validation runs against a digest-pinned copy
 of Boardwalk's own manifest, dataset and electricity checks plus the strict
 plugin JSON Schema.
 

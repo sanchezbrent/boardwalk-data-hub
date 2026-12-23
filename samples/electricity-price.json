@@ -2,11 +2,11 @@
   "feedVersion": 1,
   "plugin": "data-hub",
   "dataset": "electricity-price",
-  "generatedAt": "2026-11-25T15:00:00Z",
+  "generatedAt": "2026-12-23T13:00:00Z",
   "data": {
-    "label": "Synthetic sample: residential electricity price in New Jersey",
+    "label": "Average residential electricity price in New Jersey",
     "unit": "cents_kwh",
-    "value": 22.47,
+    "value": 24.64,
     "period": {
       "start": "2026-09-01",
       "end": "2026-09-30",
@@ -21,20 +21,20 @@
     "points": [
       {
         "period": "2025-09-01",
-        "value": 20.61
+        "value": 23.32
       },
       {
         "period": "2026-09-01",
-        "value": 22.47
+        "value": 24.64
       }
     ],
-    "chartText": "Synthetic test values only. These are not reported electricity prices.",
-    "methodNote": "Synthetic test fixture. Uses the EIA table 5.6.A source identifiers required by the host; these numbers are not real observations.",
+    "chartText": "New Jersey households paid 24.64 cents per kilowatt-hour in September 2026, up from 23.32 cents a year earlier.",
+    "methodNote": "Average price of electricity to residential customers, from EIA Electric Power Monthly table 5.6.A, released Nov. 24, 2026. Preliminary: EIA can still revise its 2026 values. The 2025 values are final.",
     "comparators": [
       {
         "label": "United States, September 2026",
         "unit": "cents_kwh",
-        "value": 18.07,
+        "value": 18.17,
         "period": {
           "start": "2026-09-01",
           "end": "2026-09-30",
@@ -57,7 +57,7 @@
       {
         "label": "United States, September 2025",
         "unit": "cents_kwh",
-        "value": 17.62,
+        "value": 18.05,
         "period": {
           "start": "2025-09-01",
           "end": "2025-09-30",
@@ -85,14 +85,15 @@
       "seriesId": "EIA-EPM-5.6.A-NJ-RES"
     },
     "releasedOn": "2026-11-24",
-    "verifiedOn": "2026-11-25",
+    "verifiedOn": "2026-12-23",
     "changeKind": "new_release",
     "changeNote": "",
     "reuse": {
       "display": "allowed",
       "exports": "allowed",
       "evidence": "EIA publications are in the public domain: https://www.eia.gov/about/copyrights_reuse.php",
-      "note": "Synthetic fixture only; source format: U.S. Energy Information Administration"
+      "note": "Source: U.S. Energy Information Administration (Nov. 2026). Preliminary 2026 values.",
+      "license": "Public domain (U.S. EIA)"
     }
   }
 }
