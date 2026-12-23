@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { ROOT, loadContract } from "./plugin-data.mjs";
+import { ROOT, createFeed, loadContract } from "./plugin-data.mjs";
 
 const YEAR_TO_DATE = ["housing-permits", "precipitation"];
 const monthName = (date) =>
@@ -72,24 +72,36 @@ export function nextRelease(key, data, schema) {
   return next;
 }
 
-async function main(key) {
-  const { schema } = await loadContract(ROOT, key);
+/** Writes the next release file of a dataset, and returns its period. */
+export async function newRelease(key, root = ROOT) {
+  const contract = await loadContract(root, key);
   if (key === "voter-registration")
     throw new Error(
       "This figure compares three county reports with their own dates. Change the last release by hand.",
     );
-  const file = new URL(`releases/${key}.json`, ROOT);
+  const file = new URL(`releases/${key}.json`, root);
   const read = async (url) => JSON.parse(await readFile(url));
   const data = await read(file).catch(async (error) => {
     if (error.code !== "ENOENT") throw error;
-    return (await read(new URL(`samples/${key}.json`, ROOT))).data;
+    return (await read(new URL(`samples/${key}.json`, root))).data;
   });
-  if (data.value === null)
-    throw new Error(`releases/${key}.json is not filled in yet.`);
-  const next = nextRelease(key, data, schema);
+  // An unfinished file must not be replaced by the file after it.
+  try {
+    createFeed(data, new Date().toISOString(), contract);
+  } catch (error) {
+    throw new Error(
+      `releases/${key}.json is not finished. Fix it first: ${error.message}`,
+    );
+  }
+  const next = nextRelease(key, data, contract.schema);
   await writeFile(file, `${JSON.stringify(next, null, 2)}\n`);
+  return next.period.label;
+}
+
+async function main(key) {
+  const period = await newRelease(key);
   process.stdout.write(
-    `releases/${key}.json is ready for ${next.period.label}. Fill in each null from the source. Then read methodNote, source and the older points again, because the source can change them.\n`,
+    `releases/${key}.json is ready for ${period}. Fill in each null from the source. Then read methodNote, source and the older points again, because the source can change them.\n`,
   );
 }
 

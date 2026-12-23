@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { nextRelease } from "../scripts/new-release.mjs";
+import { readFile, writeFile } from "node:fs/promises";
+import { newRelease, nextRelease } from "../scripts/new-release.mjs";
+import { fixture } from "./helpers/plugin-fixture.mjs";
 import { ROOT, createFeed, loadContracts } from "../scripts/plugin-data.mjs";
 
 /** Puts the older numbers in the places that a person fills in. */
@@ -46,6 +47,17 @@ test("a new release moves every date, and passes only after it is filled in", as
     assert.ok(next.period.end > data.period.end, key);
     check(fill(next, data));
   }
+});
+
+test("an unfinished release is not replaced", async (t) => {
+  const { root } = await fixture(t);
+  const file = new URL("releases/household-income.json", root);
+  await newRelease("household-income", root);
+  const partial = JSON.parse(await readFile(file));
+  partial.value = 110000;
+  await writeFile(file, JSON.stringify(partial));
+  await assert.rejects(newRelease("household-income", root), /not finished/);
+  assert.deepEqual(JSON.parse(await readFile(file)), partial);
 });
 
 // Fixed periods, so that a newer sample cannot change this test.
