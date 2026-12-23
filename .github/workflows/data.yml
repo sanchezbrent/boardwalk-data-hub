@@ -17,6 +17,11 @@ on:
           - releases/housing-permits.json
           - releases/precipitation.json
           - releases/temperature.json
+          - releases/property-tax-bill.json
+          - releases/graduation-rate.json
+          - releases/chronic-absence.json
+          - releases/state-budget.json
+          - releases/voter-registration.json
 permissions:
   contents: read
 concurrency:

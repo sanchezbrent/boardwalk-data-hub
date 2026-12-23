@@ -30,6 +30,12 @@ const datasets = [
   "housing-permits",
   "precipitation",
   "temperature",
+  // Taxes, schools, budget and voters
+  "property-tax-bill",
+  "graduation-rate",
+  "chronic-absence",
+  "state-budget",
+  "voter-registration",
 ];
 const raw = (value) => JSON.stringify(value);
 test("optional reuse license survives validation for Boardwalk downloads", () => {
