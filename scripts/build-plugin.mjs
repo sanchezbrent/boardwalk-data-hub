@@ -16,9 +16,7 @@ export async function buildPlugin(
     manifest.embeds.length ||
     manifest.secrets.length
   )
-    throw new Error(
-      "This build supports only the public electricity data connection.",
-    );
+    throw new Error("This build supports only public data connections.");
   const files = ["boardwalk-plugin.json", "LICENSE", "NOTICE"];
   for (const contract of contracts) {
     const sample = `samples/${contract.dataset.key}.json`;

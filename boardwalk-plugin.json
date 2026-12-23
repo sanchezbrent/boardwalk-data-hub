@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "data-hub",
   "name": "Data Hub",
-  "description": "Public New Jersey electricity figures with sources, checked and rendered by Boardwalk.",
+  "description": "Public New Jersey figures with sources, checked and rendered by Boardwalk.",
   "maintainers": ["sanchezbrent", "jamditis"],
   "version": "0.1.0",
   "hostApi": "2026-12",
@@ -15,6 +15,38 @@
       "visibility": "public",
       "schema": "schemas/electricity-price.schema.json",
       "feed": "data/electricity-price.json"
+    },
+    {
+      "key": "minimum-wage",
+      "title": "Minimum hourly wage",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/minimum-wage.schema.json",
+      "feed": "data/minimum-wage.json"
+    },
+    {
+      "key": "unemployment-rate",
+      "title": "Unemployment rate",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/unemployment-rate.schema.json",
+      "feed": "data/unemployment-rate.json"
+    },
+    {
+      "key": "jobs-by-industry",
+      "title": "Jobs gained and lost by industry",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/jobs-by-industry.schema.json",
+      "feed": "data/jobs-by-industry.json"
+    },
+    {
+      "key": "metro-inflation",
+      "title": "Inflation in the New York–Newark metro area",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/metro-inflation.schema.json",
+      "feed": "data/metro-inflation.json"
     }
   ],
   "screens": [],

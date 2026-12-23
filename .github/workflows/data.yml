@@ -8,6 +8,10 @@ on:
         type: choice
         options:
           - releases/electricity-price.json
+          - releases/minimum-wage.json
+          - releases/unemployment-rate.json
+          - releases/jobs-by-industry.json
+          - releases/metro-inflation.json
 permissions:
   contents: read
 concurrency:
