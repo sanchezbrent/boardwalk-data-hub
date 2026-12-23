@@ -47,7 +47,7 @@ function permits(months) {
     source: {
       publisher: "Example publisher",
       title: "Example table",
-      url: "https://fred.stlouisfed.org/series/NJBPPRIV",
+      url: "https://fred.stlouisfed.org/example",
       seriesId: "NJBPPRIV",
     },
     releasedOn: "2026-11-25",
