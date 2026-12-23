@@ -6,11 +6,11 @@
   "data": {
     "label": "Housing units authorized by building permits in New Jersey",
     "unit": "number",
-    "value": 24190,
+    "value": 26826,
     "period": {
       "start": "2026-01-01",
-      "end": "2026-10-31",
-      "label": "January to October 2026"
+      "end": "2026-11-30",
+      "label": "January to November 2026"
     },
     "geography": {
       "level": "state",
@@ -106,9 +106,13 @@
       {
         "period": "2026-10-01",
         "value": 1673
+      },
+      {
+        "period": "2026-11-01",
+        "value": 2636
       }
     ],
-    "chartText": "New Jersey authorized 24,190 new housing units from January to October 2026, down 8.9% from 26,564 in the same months of 2025. October 2026 had 1,673 units.",
+    "chartText": "New Jersey authorized 26,826 new housing units from January to November 2026, down 7.0% from 28,833 in the same months of 2025. November 2026 had 2,636 units.",
     "methodNote": "Census Bureau Building Permits Survey, new private housing units, not seasonally adjusted, series NJBPPRIV at FRED. The value is the total of the months in the period. A permit is not a finished home. The source can revise earlier months.",
     "comparators": [],
     "source": {
@@ -117,8 +121,9 @@
       "url": "https://fred.stlouisfed.org/data/NJBPPRIV",
       "seriesId": "NJBPPRIV"
     },
-    "releasedOn": "2026-11-25",
+    "releasedOn": "2026-12-23",
     "verifiedOn": "2026-12-23",
+    "nextReleaseOn": "2027-01-27",
     "changeKind": "new_release",
     "changeNote": "",
     "reuse": {
