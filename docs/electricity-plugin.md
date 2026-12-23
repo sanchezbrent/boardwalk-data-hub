@@ -6,8 +6,9 @@ staff screen, embed or host secret. Boardwalk owns the connection approval,
 publication, audit trail and public drawing. The earlier editor demo is retained
 as a local prototype and is excluded from the host artifact.
 
-This adapter binds permanently to plugin `data-hub` and dataset
-`electricity-price`. Its notification sends those fixed identifiers and the
+This adapter binds permanently to plugin `data-hub`. Each dataset key in
+`boardwalk-plugin.json` is permanent too. The scripts accept every dataset in
+that manifest. A notification sends the plugin id, one dataset key and the
 GitHub commit hash; it sends no release content to the notification endpoint.
 
 The governing contract is the current
@@ -45,9 +46,9 @@ the publishing protocol without sending requests to GitHub or Boardwalk.
 `vendor/boardwalk/snapshot.json` identifies the exact upstream commit and SHA-256
 digest of each unmodified validation source and its runtime dependencies. The
 reviewed snapshot is `CenterCoopMedia/njpbs@213d18d7bf52438415282ce8b902687036c26b7c`.
-The validators import `dataset-downloads.ts`, `public-pages.ts`, `dataset-id.ts` and
-`data-hub-schedule.ts`, so these are pinned with the three validators, author guide
-and license. These are test/build dependencies,
+Boardwalk's list of Data Hub figures, `data-hub-releases.ts`, imports the rules of
+all 18 figures, so they are pinned with the manifest and dataset validators,
+their shared files, the author guide and the license. These are test/build dependencies,
 not a shared plugin SDK. To update them, review a newer host commit, replace the
 listed files byte for byte, update the commit and every expected digest in
 `scripts/host-snapshot.mjs`, and run the complete checks.
@@ -114,8 +115,9 @@ plugin. No Boardwalk credential is stored in this repository.
 
 ## Send an update
 
-Run **Publish electricity feed** from the default branch, choosing the release
-path. This initial workflow is manual; source fetching and scheduling can follow
+Run **Publish a Data Hub feed** from the default branch and choose the release
+file from the list. Each file has the name of its dataset. The runs of several
+figures wait for each other. This initial workflow is manual; source fetching and scheduling can follow
 after the first real source adapter is reviewed. It runs only while the enable
 variable is true and refuses an outdated source-commit rerun.
 
@@ -126,7 +128,8 @@ no parent, so the source repository is not copied onto that branch. Later writes
 are non-forced and fail on a concurrent update. An unchanged release reuses its
 original commit, allowing a failed notification to be retried without another
 data revision. An earlier reporting period or any changed data for an existing
-month requires the staff correction path. Previously published data are read
+month requires the staff correction path. The end of the reporting period decides
+which release is newer. Previously published data are read
 only for identity, time ordering and comparison, so a tighter new schema does
 not block a valid later month. New releases always pass the current full checks.
 

@@ -2,10 +2,10 @@ import { pathToFileURL, fileURLToPath } from "node:url";
 import {
   ROOT,
   PLUGIN_ID,
-  DATASET_KEY,
   loadContract,
   readRelease,
   createFeed,
+  releaseKey,
 } from "./plugin-data.mjs";
 import { validatePluginNudge } from "../vendor/boardwalk/plugins.ts";
 import {
@@ -72,8 +72,8 @@ export async function publishFeed({
       );
   }
   oidcUrl.searchParams.set("audience", HOST_NUDGE_AUDIENCE);
-  const contract = await loadContract(root);
   const release = await readRelease(fileURLToPath(root), env.RELEASE_PATH);
+  const contract = await loadContract(root, releaseKey(env.RELEASE_PATH));
   // Invalid local input cannot create a public commit or request an identity token.
   let feed = createFeed(release, now(), contract);
   const prefix = `https://api.github.com/repos/${repository}`;
@@ -153,14 +153,16 @@ export async function publishFeed({
         throw new Error("GitHub returned an unsupported feed encoding.");
       const previousFeed = readPreviousFeed(
         Buffer.from(blob.content, "base64"),
+        contract.dataset.key,
       );
       unchanged = stable(previousFeed.data) === stable(feed.data);
-      if (feed.data.period.start < previousFeed.data.period.start)
+      // Some periods always start on January 1, so the end shows which one is newer.
+      if (feed.data.period.end < previousFeed.data.period.end)
         throw new Error(
           "An earlier reporting period needs the staff correction path.",
         );
       if (!unchanged)
-        if (feed.data.period.start === previousFeed.data.period.start)
+        if (feed.data.period.end === previousFeed.data.period.end)
           throw new Error(
             "A changed value or note for an existing reporting month needs the staff correction path.",
           );
@@ -199,7 +201,7 @@ export async function publishFeed({
     const next = await api("/git/commits", {
       method: "POST",
       body: {
-        message: "Update public electricity feed",
+        message: `Update public ${contract.dataset.key} feed`,
         tree: tree.sha,
         parents: commit ? [commit] : [],
       },
@@ -222,7 +224,7 @@ export async function publishFeed({
 
   const body = {
     plugin: PLUGIN_ID,
-    dataset: DATASET_KEY,
+    dataset: contract.dataset.key,
     commit,
   };
   validatePluginNudge(body);

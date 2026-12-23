@@ -1,11 +1,20 @@
 import { checkWorkflow } from "./workflow-policy.mjs";
 import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
+import { parse } from "yaml";
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 for (const name of readdirSync(
   new URL("../.github/workflows", import.meta.url),
 ))
   checkWorkflow(name, read(`.github/workflows/${name}`));
+assert.deepEqual(
+  parse(read(".github/workflows/data.yml")).on.workflow_dispatch.inputs
+    .release_path.options,
+  JSON.parse(read("boardwalk-plugin.json")).datasets.map(
+    ({ key }) => `releases/${key}.json`,
+  ),
+  "The publish workflow must offer the release file of every dataset",
+);
 const rules = JSON.parse(read(".github/settings/main.ruleset.json"));
 assert.equal(rules.enforcement, "active");
 assert.deepEqual(rules.bypass_actors, []);

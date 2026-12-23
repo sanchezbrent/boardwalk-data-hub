@@ -1,9 +1,16 @@
 import { fileURLToPath } from "node:url";
-import { ROOT, loadContract, createFeed, readRelease } from "./plugin-data.mjs";
+import {
+  ROOT,
+  loadContract,
+  createFeed,
+  readRelease,
+  releaseKey,
+} from "./plugin-data.mjs";
 
 try {
-  const contract = await loadContract();
-  const release = await readRelease(fileURLToPath(ROOT), process.argv[2]);
+  const input = process.argv[2];
+  const release = await readRelease(fileURLToPath(ROOT), input);
+  const contract = await loadContract(ROOT, releaseKey(input));
   createFeed(release, new Date().toISOString(), contract);
   process.stdout.write(
     "Release passes the plugin schema and Boardwalk checks. No data was published.\n",

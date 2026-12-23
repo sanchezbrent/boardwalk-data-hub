@@ -47,7 +47,9 @@ test("upstream checking verifies every pinned byte, including the guide, and mai
     token: "example-read-only-job-token",
   });
   assert.deepEqual(result.differences, []);
-  assert.equal(remote.calls.length, 19);
+  // One read of the main commit, then each file at the pin and on main.
+  assert.equal(snapshot.files.length, 31);
+  assert.equal(remote.calls.length, 63);
   assert.ok(
     remote.calls.filter((url) => url.endsWith("/docs/plugins/author-guide.md"))
       .length === 2,
