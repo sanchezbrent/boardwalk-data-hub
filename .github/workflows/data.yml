@@ -22,6 +22,9 @@ on:
           - releases/chronic-absence.json
           - releases/state-budget.json
           - releases/voter-registration.json
+          - releases/household-income.json
+          - releases/median-rent.json
+          - releases/uninsured-rate.json
 permissions:
   contents: read
 concurrency:

@@ -36,6 +36,10 @@ const datasets = [
   "chronic-absence",
   "state-budget",
   "voter-registration",
+  // Census survey estimates
+  "household-income",
+  "median-rent",
+  "uninsured-rate",
 ];
 const raw = (value) => JSON.stringify(value);
 test("optional reuse license survives validation for Boardwalk downloads", () => {

@@ -1,8 +1,9 @@
 # Public release inputs
 
-Place a reviewed, real electricity `DatasetRelease` in
-`releases/electricity-price.json`. This is the `data` object inside the sample
-feed, without its envelope.
+Place a reviewed, real `DatasetRelease` in `releases/<dataset>.json`, with a
+dataset key from `boardwalk-plugin.json` as the name. This is the `data` object
+inside the sample feed, without its envelope. [Data Hub figures](../docs/data-hub-figures.md)
+lists the 18 datasets and the steps. This page uses electricity as the example.
 
 Read all four prices from the source for each new month. Do not copy them from
 `samples/`, which holds an earlier month, or from `tests/fixtures/`, which holds

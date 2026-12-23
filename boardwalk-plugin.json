@@ -4,7 +4,7 @@
   "name": "Data Hub",
   "description": "Public New Jersey figures with sources, checked and rendered by Boardwalk.",
   "maintainers": ["sanchezbrent", "jamditis"],
-  "version": "0.1.0",
+  "version": "0.3.0",
   "hostApi": "2026-12",
   "permissions": ["datasets:connect"],
   "datasets": [
@@ -127,6 +127,30 @@
       "visibility": "public",
       "schema": "schemas/voter-registration.schema.json",
       "feed": "data/voter-registration.json"
+    },
+    {
+      "key": "household-income",
+      "title": "Median household income",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/household-income.schema.json",
+      "feed": "data/household-income.json"
+    },
+    {
+      "key": "median-rent",
+      "title": "Median rent",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/median-rent.schema.json",
+      "feed": "data/median-rent.json"
+    },
+    {
+      "key": "uninsured-rate",
+      "title": "Residents without health insurance",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/uninsured-rate.schema.json",
+      "feed": "data/uninsured-rate.json"
     }
   ],
   "screens": [],
