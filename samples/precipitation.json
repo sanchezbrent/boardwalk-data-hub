@@ -1,0 +1,190 @@
+{
+  "feedVersion": 1,
+  "plugin": "data-hub",
+  "dataset": "precipitation",
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "data": {
+    "label": "Precipitation in New Jersey",
+    "unit": "inches",
+    "value": 41.49,
+    "period": {
+      "start": "2026-01-01",
+      "end": "2026-11-30",
+      "label": "January to November 2026"
+    },
+    "geography": {
+      "level": "state",
+      "code": "NJ",
+      "label": "New Jersey"
+    },
+    "adjustment": "not_applicable",
+    "points": [
+      {
+        "period": "2025-01-01",
+        "value": 0.77
+      },
+      {
+        "period": "2025-02-01",
+        "value": 2.61
+      },
+      {
+        "period": "2025-03-01",
+        "value": 3.77
+      },
+      {
+        "period": "2025-04-01",
+        "value": 3.39
+      },
+      {
+        "period": "2025-05-01",
+        "value": 7.04
+      },
+      {
+        "period": "2025-06-01",
+        "value": 2.67
+      },
+      {
+        "period": "2025-07-01",
+        "value": 5.4
+      },
+      {
+        "period": "2025-08-01",
+        "value": 2.06
+      },
+      {
+        "period": "2025-09-01",
+        "value": 2.65
+      },
+      {
+        "period": "2025-10-01",
+        "value": 3.4
+      },
+      {
+        "period": "2025-11-01",
+        "value": 1.86
+      },
+      {
+        "period": "2025-12-01",
+        "value": 3.13
+      },
+      {
+        "period": "2026-01-01",
+        "value": 2.67
+      },
+      {
+        "period": "2026-02-01",
+        "value": 1.74
+      },
+      {
+        "period": "2026-03-01",
+        "value": 3.17
+      },
+      {
+        "period": "2026-04-01",
+        "value": 2.41
+      },
+      {
+        "period": "2026-05-01",
+        "value": 2.79
+      },
+      {
+        "period": "2026-06-01",
+        "value": 2.41
+      },
+      {
+        "period": "2026-07-01",
+        "value": 6.13
+      },
+      {
+        "period": "2026-08-01",
+        "value": 7.2
+      },
+      {
+        "period": "2026-09-01",
+        "value": 5.78
+      },
+      {
+        "period": "2026-10-01",
+        "value": 2.71
+      },
+      {
+        "period": "2026-11-01",
+        "value": 4.48
+      }
+    ],
+    "breakdowns": [
+      {
+        "title": "1991–2020 normal",
+        "rows": [
+          {
+            "label": "January",
+            "value": 3.49
+          },
+          {
+            "label": "February",
+            "value": 2.86
+          },
+          {
+            "label": "March",
+            "value": 4.2
+          },
+          {
+            "label": "April",
+            "value": 3.7
+          },
+          {
+            "label": "May",
+            "value": 3.75
+          },
+          {
+            "label": "June",
+            "value": 4.3
+          },
+          {
+            "label": "July",
+            "value": 4.71
+          },
+          {
+            "label": "August",
+            "value": 4.57
+          },
+          {
+            "label": "September",
+            "value": 4.16
+          },
+          {
+            "label": "October",
+            "value": 4.19
+          },
+          {
+            "label": "November",
+            "value": 3.36
+          },
+          {
+            "label": "December",
+            "value": 4.27
+          }
+        ]
+      }
+    ],
+    "chartText": "New Jersey had 41.49 inches of precipitation from January to November 2026, compared with 35.62 inches in the same months of 2025. The normal is 43.29 inches. November 2026 had 4.48 inches.",
+    "methodNote": "Statewide average precipitation from the nClimDiv dataset, rain and melted snow. The value is the total of the months in the period. The categories are the averages for each month from 1991 to 2020. The source can revise earlier months. Its table prints no publication date. The release date here is the date of the NOAA file.",
+    "comparators": [],
+    "source": {
+      "publisher": "Office of the New Jersey State Climatologist, Rutgers University",
+      "title": "Monthly precipitation in New Jersey (nClimDiv)",
+      "url": "https://climate.rutgers.edu/stateclim_v1/nclimdiv/index.php?elem=pcpn&stn=NJ00",
+      "seriesId": "RUTGERS-NCLIMDIV-PCPN-NJ00"
+    },
+    "releasedOn": "2026-12-07",
+    "verifiedOn": "2026-12-23",
+    "changeKind": "new_release",
+    "changeNote": "",
+    "reuse": {
+      "display": "allowed",
+      "exports": "allowed",
+      "evidence": "The values are NOAA nClimDiv data, a U.S. government work: https://www.ncei.noaa.gov/pub/data/cirs/climdiv/ . Each monthly value in this release matches NOAA's file of December 7, 2026.",
+      "note": "Source: Office of the New Jersey State Climatologist, Rutgers University. Data: NOAA nClimDiv."
+    }
+  }
+}

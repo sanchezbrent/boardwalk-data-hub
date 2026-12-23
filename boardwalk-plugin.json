@@ -47,6 +47,46 @@
       "visibility": "public",
       "schema": "schemas/metro-inflation.schema.json",
       "feed": "data/metro-inflation.json"
+    },
+    {
+      "key": "snap-participation",
+      "title": "People receiving SNAP",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/snap-participation.schema.json",
+      "feed": "data/snap-participation.json"
+    },
+    {
+      "key": "familycare-enrollment",
+      "title": "NJ FamilyCare enrollment",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/familycare-enrollment.schema.json",
+      "feed": "data/familycare-enrollment.json"
+    },
+    {
+      "key": "housing-permits",
+      "title": "New housing units permitted",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/housing-permits.schema.json",
+      "feed": "data/housing-permits.json"
+    },
+    {
+      "key": "precipitation",
+      "title": "Precipitation",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/precipitation.schema.json",
+      "feed": "data/precipitation.json"
+    },
+    {
+      "key": "temperature",
+      "title": "Average temperature",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/temperature.schema.json",
+      "feed": "data/temperature.json"
     }
   ],
   "screens": [],
