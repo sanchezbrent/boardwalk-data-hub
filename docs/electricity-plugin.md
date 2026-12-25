@@ -69,9 +69,9 @@ check requires them; its numbers were not reported by EIA.
 
 The schema accepts the host's optional `reuse.license` field, a non-empty string
 of up to 300 characters when supplied. Include the verified public reuse terms
-in real release inputs. Existing feeds without it remain valid, but Boardwalk
-offers CSV and JSON downloads only when export rights are allowed and a license
-is present. The sample and the release both include it.
+in real release inputs, because readers see them with the numbers. Feeds without it
+remain valid. Boardwalk offers CSV and JSON downloads with or without a license,
+unless export rights are denied.
 
 ## Prepare a public release
 
