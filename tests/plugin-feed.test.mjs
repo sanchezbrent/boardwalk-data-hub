@@ -2,19 +2,21 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import {
   ROOT,
   loadContract,
   validateFeed,
+  createFeed,
+  readRelease,
   checkHostSnapshot,
 } from "../scripts/plugin-data.mjs";
 import { buildPlugin } from "../scripts/build-plugin.mjs";
 import { fixture } from "./helpers/plugin-fixture.mjs";
 
 const sample = JSON.parse(
-  await readFile(new URL("samples/electricity-price.json", ROOT)),
+  await readFile(new URL("tests/fixtures/electricity-price.json", ROOT)),
 );
 const contract = await loadContract();
 const raw = (value) => JSON.stringify(value);
@@ -63,6 +65,25 @@ test("the initial manifest requests only a public electricity connection", () =>
     sample.data.value,
   );
   assert.match(sample.data.methodNote, /Synthetic test fixture/);
+});
+
+test("the shipped sample and the committed releases hold real figures that pass", async () => {
+  const shipped = await readFile(
+    new URL("samples/electricity-price.json", ROOT),
+  );
+  const feeds = [validateFeed(shipped, contract)];
+  for (const name of await readdir(new URL("releases/", ROOT)))
+    if (name.endsWith(".json"))
+      feeds.push(
+        createFeed(
+          await readRelease(fileURLToPath(ROOT), `releases/${name}`),
+          "2026-12-23T13:00:00Z",
+          contract,
+        ),
+      );
+  // Boardwalk's Create from example copies the shipped sample into a real dataset.
+  for (const feed of feeds)
+    assert.doesNotMatch(raw(feed), /synthetic|fixture|not real/i);
 });
 
 const rejected = [

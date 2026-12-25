@@ -2,10 +2,11 @@
 
 Place a reviewed, real electricity `DatasetRelease` in
 `releases/electricity-price.json`. This is the `data` object inside the sample
-feed, without its envelope. No release is supplied in this increment.
+feed, without its envelope.
 
-The sample numbers in `samples/` are synthetic. Do not copy those numbers into a
-public release. The source, reporting month, four matched NJ/U.S. prices, release
+Read all four prices from the source for each new month. Do not copy them from
+`samples/`, which holds an earlier month, or from `tests/fixtures/`, which holds
+synthetic numbers. The source, reporting month, four matched NJ/U.S. prices, release
 and verification dates, and reuse evidence need editorial verification.
 Include the optional `reuse.license` with the verified public reuse terms when
 CSV and JSON downloads should be available; Boardwalk requires both export
