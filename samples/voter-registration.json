@@ -1,0 +1,371 @@
+{
+  "feedVersion": 1,
+  "plugin": "data-hub",
+  "dataset": "voter-registration",
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "data": {
+    "label": "Registered voters in New Jersey",
+    "unit": "people",
+    "value": 6756228,
+    "period": {
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "label": "December 1, 2026"
+    },
+    "geography": {
+      "level": "state",
+      "code": "NJ",
+      "label": "New Jersey"
+    },
+    "adjustment": "not_applicable",
+    "points": [
+      {
+        "period": "2025-12-01",
+        "value": 6641982
+      },
+      {
+        "period": "2026-11-03",
+        "value": 6747375
+      },
+      {
+        "period": "2026-12-01",
+        "value": 6756228
+      }
+    ],
+    "breakdowns": [
+      {
+        "title": "December 1, 2026",
+        "rows": [
+          {
+            "label": "Atlantic",
+            "value": 206949
+          },
+          {
+            "label": "Bergen",
+            "value": 686628
+          },
+          {
+            "label": "Burlington",
+            "value": 378008
+          },
+          {
+            "label": "Camden",
+            "value": 396834
+          },
+          {
+            "label": "Cape May",
+            "value": 77455
+          },
+          {
+            "label": "Cumberland",
+            "value": 98203
+          },
+          {
+            "label": "Essex",
+            "value": 580370
+          },
+          {
+            "label": "Gloucester",
+            "value": 234418
+          },
+          {
+            "label": "Hudson",
+            "value": 440615
+          },
+          {
+            "label": "Hunterdon",
+            "value": 108764
+          },
+          {
+            "label": "Mercer",
+            "value": 274344
+          },
+          {
+            "label": "Middlesex",
+            "value": 598052
+          },
+          {
+            "label": "Monmouth",
+            "value": 513477
+          },
+          {
+            "label": "Morris",
+            "value": 397728
+          },
+          {
+            "label": "Ocean",
+            "value": 487094
+          },
+          {
+            "label": "Passaic",
+            "value": 346625
+          },
+          {
+            "label": "Salem",
+            "value": 50761
+          },
+          {
+            "label": "Somerset",
+            "value": 263592
+          },
+          {
+            "label": "Sussex",
+            "value": 122925
+          },
+          {
+            "label": "Union",
+            "value": 400594
+          },
+          {
+            "label": "Warren",
+            "value": 92792
+          }
+        ]
+      },
+      {
+        "title": "November 3, 2026",
+        "rows": [
+          {
+            "label": "Atlantic",
+            "value": 206972
+          },
+          {
+            "label": "Bergen",
+            "value": 686564
+          },
+          {
+            "label": "Burlington",
+            "value": 377404
+          },
+          {
+            "label": "Camden",
+            "value": 395964
+          },
+          {
+            "label": "Cape May",
+            "value": 77257
+          },
+          {
+            "label": "Cumberland",
+            "value": 98270
+          },
+          {
+            "label": "Essex",
+            "value": 578994
+          },
+          {
+            "label": "Gloucester",
+            "value": 234391
+          },
+          {
+            "label": "Hudson",
+            "value": 438919
+          },
+          {
+            "label": "Hunterdon",
+            "value": 108534
+          },
+          {
+            "label": "Mercer",
+            "value": 274146
+          },
+          {
+            "label": "Middlesex",
+            "value": 598293
+          },
+          {
+            "label": "Monmouth",
+            "value": 512302
+          },
+          {
+            "label": "Morris",
+            "value": 396979
+          },
+          {
+            "label": "Ocean",
+            "value": 486306
+          },
+          {
+            "label": "Passaic",
+            "value": 346604
+          },
+          {
+            "label": "Salem",
+            "value": 50743
+          },
+          {
+            "label": "Somerset",
+            "value": 263672
+          },
+          {
+            "label": "Sussex",
+            "value": 123008
+          },
+          {
+            "label": "Union",
+            "value": 399394
+          },
+          {
+            "label": "Warren",
+            "value": 92659
+          }
+        ]
+      },
+      {
+        "title": "December 1, 2025",
+        "rows": [
+          {
+            "label": "Atlantic",
+            "value": 204784
+          },
+          {
+            "label": "Bergen",
+            "value": 679551
+          },
+          {
+            "label": "Burlington",
+            "value": 370959
+          },
+          {
+            "label": "Camden",
+            "value": 390787
+          },
+          {
+            "label": "Cape May",
+            "value": 76922
+          },
+          {
+            "label": "Cumberland",
+            "value": 96636
+          },
+          {
+            "label": "Essex",
+            "value": 570260
+          },
+          {
+            "label": "Gloucester",
+            "value": 229228
+          },
+          {
+            "label": "Hudson",
+            "value": 432254
+          },
+          {
+            "label": "Hunterdon",
+            "value": 107408
+          },
+          {
+            "label": "Mercer",
+            "value": 268552
+          },
+          {
+            "label": "Middlesex",
+            "value": 584930
+          },
+          {
+            "label": "Monmouth",
+            "value": 504733
+          },
+          {
+            "label": "Morris",
+            "value": 390591
+          },
+          {
+            "label": "Ocean",
+            "value": 480177
+          },
+          {
+            "label": "Passaic",
+            "value": 339855
+          },
+          {
+            "label": "Salem",
+            "value": 50207
+          },
+          {
+            "label": "Somerset",
+            "value": 259355
+          },
+          {
+            "label": "Sussex",
+            "value": 120989
+          },
+          {
+            "label": "Union",
+            "value": 393190
+          },
+          {
+            "label": "Warren",
+            "value": 90614
+          }
+        ]
+      }
+    ],
+    "chartText": "New Jersey had 6,756,228 registered voters on December 1, 2026. That is 8,853 more than on November 3, 2026, and 114,246 more than on December 1, 2025.",
+    "methodNote": "Total registered voters in the county reports of the three dates. In each report, the 21 counties add up to the statewide total. The earlier report is from November 3, 2026, because the counties in the report of November 1 do not add up to its total. Registration is not turnout.",
+    "comparators": [
+      {
+        "label": "New Jersey, November 3, 2026",
+        "unit": "people",
+        "value": 6747375,
+        "period": {
+          "start": "2026-11-03",
+          "end": "2026-11-03",
+          "label": "November 3, 2026"
+        },
+        "geography": {
+          "level": "state",
+          "code": "NJ",
+          "label": "New Jersey"
+        },
+        "adjustment": "not_applicable",
+        "source": {
+          "publisher": "New Jersey Department of State, Division of Elections",
+          "title": "Statewide voter registration summary by county, November 3, 2026",
+          "url": "https://www.nj.gov/state/elections/assets/pdf/svrs-reports/2026/2026-1103-voter-registration-by-county.pdf",
+          "seriesId": "NJDOS-REGISTERED-VOTERS"
+        },
+        "comparisonNote": "The report before this one."
+      },
+      {
+        "label": "New Jersey, December 1, 2025",
+        "unit": "people",
+        "value": 6641982,
+        "period": {
+          "start": "2025-12-01",
+          "end": "2025-12-01",
+          "label": "December 1, 2025"
+        },
+        "geography": {
+          "level": "state",
+          "code": "NJ",
+          "label": "New Jersey"
+        },
+        "adjustment": "not_applicable",
+        "source": {
+          "publisher": "New Jersey Department of State, Division of Elections",
+          "title": "Statewide voter registration summary by county, December 1, 2025",
+          "url": "https://www.nj.gov/state/elections/assets/pdf/svrs-reports/2025/2025-12-voter-registration-by-county.pdf",
+          "seriesId": "NJDOS-REGISTERED-VOTERS"
+        },
+        "comparisonNote": "The report of the same month a year before."
+      }
+    ],
+    "source": {
+      "publisher": "New Jersey Department of State, Division of Elections",
+      "title": "Statewide voter registration summary by county, December 1, 2026",
+      "url": "https://www.nj.gov/state/elections/assets/pdf/svrs-reports/2026/2026-12-voter-registration-by-county.pdf",
+      "seriesId": "NJDOS-REGISTERED-VOTERS"
+    },
+    "releasedOn": "2026-12-01",
+    "verifiedOn": "2026-12-23",
+    "changeKind": "new_release",
+    "changeNote": "",
+    "reuse": {
+      "display": "allowed",
+      "exports": "allowed",
+      "evidence": "State of New Jersey legal statement, section F, https://www.nj.gov/nj/legal.shtml: \"anyone may view, copy or distribute State information found here without obligation to the State\". It names no license.",
+      "note": "Source: New Jersey Department of State, Division of Elections."
+    }
+  }
+}

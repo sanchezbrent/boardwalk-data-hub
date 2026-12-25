@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "label",
+    "unit",
+    "value",
+    "period",
+    "geography",
+    "adjustment",
+    "points",
+    "breakdowns",
+    "chartText",
+    "methodNote",
+    "comparators",
+    "source",
+    "releasedOn",
+    "verifiedOn",
+    "changeKind",
+    "changeNote",
+    "reuse"
+  ],
+  "properties": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "unit": {
+      "const": "people"
+    },
+    "value": {
+      "type": "integer",
+      "minimum": 3000000,
+      "maximum": 12000000
+    },
+    "period": {
+      "$ref": "#/$defs/period"
+    },
+    "geography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "code", "label"],
+      "properties": {
+        "level": {
+          "const": "state"
+        },
+        "code": {
+          "const": "NJ"
+        },
+        "label": {
+          "const": "New Jersey"
+        }
+      }
+    },
+    "adjustment": {
+      "const": "not_applicable"
+    },
+    "points": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["period", "value"],
+        "properties": {
+          "period": {
+            "$ref": "#/$defs/date"
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 3000000,
+            "maximum": 12000000
+          }
+        }
+      }
+    },
+    "breakdowns": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "rows"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "rows": {
+            "type": "array",
+            "minItems": 21,
+            "maxItems": 21,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "value"],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "value": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12000000
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "chartText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "methodNote": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "comparators": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "unit",
+          "value",
+          "period",
+          "geography",
+          "adjustment",
+          "source",
+          "comparisonNote"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "unit": {
+            "const": "people"
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 3000000,
+            "maximum": 12000000
+          },
+          "period": {
+            "$ref": "#/$defs/period"
+          },
+          "geography": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["level", "code", "label"],
+            "properties": {
+              "level": {
+                "const": "state"
+              },
+              "code": {
+                "const": "NJ"
+              },
+              "label": {
+                "const": "New Jersey"
+              }
+            }
+          },
+          "adjustment": {
+            "const": "not_applicable"
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["publisher", "title", "url", "seriesId"],
+            "properties": {
+              "publisher": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://www\\.nj\\.gov/state/elections/",
+                "maxLength": 2000
+              },
+              "seriesId": {
+                "const": "NJDOS-REGISTERED-VOTERS"
+              }
+            }
+          },
+          "comparisonNote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["publisher", "title", "url", "seriesId"],
+      "properties": {
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://www\\.nj\\.gov/state/elections/",
+          "maxLength": 2000
+        },
+        "seriesId": {
+          "const": "NJDOS-REGISTERED-VOTERS"
+        }
+      }
+    },
+    "releasedOn": {
+      "$ref": "#/$defs/date"
+    },
+    "verifiedOn": {
+      "$ref": "#/$defs/date"
+    },
+    "nextReviewOn": {
+      "$ref": "#/$defs/date"
+    },
+    "nextReleaseOn": {
+      "$ref": "#/$defs/date"
+    },
+    "changeKind": {
+      "const": "new_release"
+    },
+    "changeNote": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "reuse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["display", "exports", "evidence", "note"],
+      "properties": {
+        "display": {
+          "const": "allowed"
+        },
+        "exports": {
+          "const": "allowed"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 2000,
+          "pattern": "^[\\t\\n\\r\\u0020-\\u007e\\u00a0-\\u017e\\u2013\\u2014\\u2018-\\u201d\\u2022\\u2026\\u20ac\\u2122]*$"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "maxLength": 10
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "label"],
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/date"
+        },
+        "end": {
+          "$ref": "#/$defs/date"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "feedVersion": 1,
+  "plugin": "data-hub",
+  "dataset": "property-tax-bill",
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "data": {
+    "label": "Average residential property tax bill in New Jersey",
+    "unit": "usd",
+    "value": 10570,
+    "period": {
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "label": "2025"
+    },
+    "geography": {
+      "level": "state",
+      "code": "NJ",
+      "label": "New Jersey"
+    },
+    "adjustment": "not_applicable",
+    "points": [
+      {
+        "period": "2024-01-01",
+        "value": 10095
+      },
+      {
+        "period": "2025-01-01",
+        "value": 10570
+      }
+    ],
+    "chartText": "The average residential property tax bill in New Jersey was $10,570 in 2025, up 4.7% from $10,095 in 2024.",
+    "methodNote": "Statewide average for the county, school and municipal parts of the bill, rounded to whole dollars. Amounts are not adjusted for inflation and do not include tax relief programs. The table prints no publication date. The release date here is the date of the file on the state website.",
+    "comparators": [],
+    "source": {
+      "publisher": "New Jersey Department of Community Affairs, Division of Local Government Services",
+      "title": "Property Tax Information, 2025 average residential tax bill",
+      "url": "https://www.nj.gov/dca/dlgs/resources/Property_Tax/25_data/25taxes.xls",
+      "seriesId": "NJDCA-AVERAGE-RESIDENTIAL-TAX-BILL"
+    },
+    "releasedOn": "2026-04-23",
+    "verifiedOn": "2026-12-23",
+    "changeKind": "new_release",
+    "changeNote": "",
+    "reuse": {
+      "display": "allowed",
+      "exports": "allowed",
+      "evidence": "State of New Jersey legal statement, section F, https://www.nj.gov/nj/legal.shtml: \"anyone may view, copy or distribute State information found here without obligation to the State\". It names no license.",
+      "note": "Source: New Jersey Department of Community Affairs, Division of Local Government Services."
+    }
+  }
+}

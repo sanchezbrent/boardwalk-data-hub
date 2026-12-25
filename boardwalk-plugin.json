@@ -87,6 +87,46 @@
       "visibility": "public",
       "schema": "schemas/temperature.schema.json",
       "feed": "data/temperature.json"
+    },
+    {
+      "key": "property-tax-bill",
+      "title": "Average property tax bill",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/property-tax-bill.schema.json",
+      "feed": "data/property-tax-bill.json"
+    },
+    {
+      "key": "graduation-rate",
+      "title": "High school graduation rate",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/graduation-rate.schema.json",
+      "feed": "data/graduation-rate.json"
+    },
+    {
+      "key": "chronic-absence",
+      "title": "Students chronically absent",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/chronic-absence.schema.json",
+      "feed": "data/chronic-absence.json"
+    },
+    {
+      "key": "state-budget",
+      "title": "State budget",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/state-budget.schema.json",
+      "feed": "data/state-budget.json"
+    },
+    {
+      "key": "voter-registration",
+      "title": "Registered voters",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/voter-registration.schema.json",
+      "feed": "data/voter-registration.json"
     }
   ],
   "screens": [],

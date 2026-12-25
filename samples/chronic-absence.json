@@ -1,0 +1,106 @@
+{
+  "feedVersion": 1,
+  "plugin": "data-hub",
+  "dataset": "chronic-absence",
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "data": {
+    "label": "Chronically absent students in New Jersey",
+    "unit": "percent",
+    "value": 14.4,
+    "period": {
+      "start": "2024-07-01",
+      "end": "2025-06-30",
+      "label": "2024–25 school year"
+    },
+    "geography": {
+      "level": "state",
+      "code": "NJ",
+      "label": "New Jersey"
+    },
+    "adjustment": "not_applicable",
+    "points": [
+      {
+        "period": "2025-06-30",
+        "value": 14.4
+      }
+    ],
+    "breakdowns": [
+      {
+        "title": "Chronic absence rate by grade",
+        "rows": [
+          {
+            "label": "Kindergarten",
+            "value": 17.8
+          },
+          {
+            "label": "Grade 1",
+            "value": 14.3
+          },
+          {
+            "label": "Grade 2",
+            "value": 12.7
+          },
+          {
+            "label": "Grade 3",
+            "value": 11.6
+          },
+          {
+            "label": "Grade 4",
+            "value": 11.2
+          },
+          {
+            "label": "Grade 5",
+            "value": 11.3
+          },
+          {
+            "label": "Grade 6",
+            "value": 12.1
+          },
+          {
+            "label": "Grade 7",
+            "value": 13.3
+          },
+          {
+            "label": "Grade 8",
+            "value": 14.2
+          },
+          {
+            "label": "Grade 9",
+            "value": 14.3
+          },
+          {
+            "label": "Grade 10",
+            "value": 15.7
+          },
+          {
+            "label": "Grade 11",
+            "value": 17.0
+          },
+          {
+            "label": "Grade 12",
+            "value": 21.0
+          }
+        ]
+      }
+    ],
+    "chartText": "14.4% of New Jersey public school students were chronically absent in the 2024–25 school year. The rate was highest in grade 12, at 21%, and lowest in grade 4, at 11.2%.",
+    "methodNote": "A student is chronically absent when the student misses at least 10% of the counted school days. A student needs at least 90 days in the count. The statewide rate covers kindergarten through grade 12. The state changed which students count in 2024–25, so earlier rates are not comparable. The grade rates do not add up to the statewide rate.",
+    "comparators": [],
+    "source": {
+      "publisher": "New Jersey Department of Education",
+      "title": "School Performance Reports, 2024-2025 state detail file",
+      "url": "https://www.nj.gov/education/sprreports/download/DataFiles/2024-2025/Database_DistrictStateDetail.xlsx",
+      "seriesId": "NJDOE-CHRONIC-ABSENCE-K12-STATE"
+    },
+    "releasedOn": "2026-05-07",
+    "verifiedOn": "2026-12-23",
+    "changeKind": "new_release",
+    "changeNote": "",
+    "reuse": {
+      "display": "allowed",
+      "exports": "allowed",
+      "evidence": "State of New Jersey legal statement, section F, https://www.nj.gov/nj/legal.shtml: \"anyone may view, copy or distribute State information found here without obligation to the State\". It names no license.",
+      "note": "Source: New Jersey Department of Education."
+    }
+  }
+}
