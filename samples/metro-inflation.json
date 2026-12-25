@@ -1,0 +1,162 @@
+{
+  "feedVersion": 1,
+  "plugin": "data-hub",
+  "dataset": "metro-inflation",
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "data": {
+    "label": "Inflation in the New York–Newark–Jersey City area",
+    "unit": "percent_change",
+    "value": 4.9,
+    "period": {
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "label": "November 2026"
+    },
+    "geography": {
+      "level": "metro",
+      "code": "35620",
+      "label": "New York–Newark–Jersey City"
+    },
+    "adjustment": "not_seasonally_adjusted",
+    "points": [
+      {
+        "period": "2025-01-01",
+        "value": 4.0
+      },
+      {
+        "period": "2025-02-01",
+        "value": 4.2
+      },
+      {
+        "period": "2025-03-01",
+        "value": 3.8
+      },
+      {
+        "period": "2025-04-01",
+        "value": 3.9
+      },
+      {
+        "period": "2025-05-01",
+        "value": 3.4
+      },
+      {
+        "period": "2025-06-01",
+        "value": 3.5
+      },
+      {
+        "period": "2025-07-01",
+        "value": 3.2
+      },
+      {
+        "period": "2025-08-01",
+        "value": 3.2
+      },
+      {
+        "period": "2025-09-01",
+        "value": 3.0
+      },
+      {
+        "period": "2025-10-01",
+        "value": null,
+        "missingReason": "The source did not publish an October 2025 index because of the 2025 federal government shutdown."
+      },
+      {
+        "period": "2025-11-01",
+        "value": 3.0
+      },
+      {
+        "period": "2025-12-01",
+        "value": 3.4
+      },
+      {
+        "period": "2026-01-01",
+        "value": 2.9
+      },
+      {
+        "period": "2026-02-01",
+        "value": 3.2
+      },
+      {
+        "period": "2026-03-01",
+        "value": 4.0
+      },
+      {
+        "period": "2026-04-01",
+        "value": 4.6
+      },
+      {
+        "period": "2026-05-01",
+        "value": 5.1
+      },
+      {
+        "period": "2026-06-01",
+        "value": 4.1
+      },
+      {
+        "period": "2026-07-01",
+        "value": 4.6
+      },
+      {
+        "period": "2026-08-01",
+        "value": 4.3
+      },
+      {
+        "period": "2026-09-01",
+        "value": 4.5
+      },
+      {
+        "period": "2026-10-01",
+        "value": null,
+        "missingReason": "There is no 12-month rate because the source did not publish an October 2025 index."
+      },
+      {
+        "period": "2026-11-01",
+        "value": 4.9
+      }
+    ],
+    "chartText": "Consumer prices in the New York–Newark–Jersey City area rose 4.9% in the 12 months to November 2026, compared with 3.7% in the United States. The chart has no rates for October 2025 and October 2026.",
+    "methodNote": "Consumer Price Index for All Urban Consumers, all items, not seasonally adjusted. Each rate is the change of the index over 12 months, rounded to one decimal place. The area includes parts of New Jersey, New York and Pennsylvania, so this is not a rate for New Jersey alone.",
+    "comparators": [
+      {
+        "label": "United States, November 2026",
+        "unit": "percent_change",
+        "value": 3.7,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-11-30",
+          "label": "November 2026"
+        },
+        "geography": {
+          "level": "nation",
+          "code": "US",
+          "label": "United States"
+        },
+        "adjustment": "not_seasonally_adjusted",
+        "source": {
+          "publisher": "U.S. Bureau of Labor Statistics",
+          "title": "Consumer Price Index",
+          "url": "https://www.bls.gov/cpi/",
+          "seriesId": "CUUR0000SA0"
+        },
+        "comparisonNote": "The U.S. rate covers all urban consumers in the country."
+      }
+    ],
+    "source": {
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "title": "Consumer Price Index, New York–Newark–Jersey City, November 2026",
+      "url": "https://www.bls.gov/regions/northeast/news-release/2026/consumerpriceindex_newyork_20261210.htm",
+      "seriesId": "CUURS12ASA0"
+    },
+    "releasedOn": "2026-12-10",
+    "verifiedOn": "2026-12-23",
+    "changeKind": "new_release",
+    "changeNote": "",
+    "reuse": {
+      "display": "allowed",
+      "exports": "allowed",
+      "evidence": "BLS publications are in the public domain: https://www.bls.gov/opub/copyright-information.htm",
+      "note": "Source: U.S. Bureau of Labor Statistics (Dec. 2026).",
+      "license": "Public domain (U.S. BLS)"
+    }
+  }
+}

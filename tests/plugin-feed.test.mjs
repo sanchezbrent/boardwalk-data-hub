@@ -17,6 +17,14 @@ const sample = JSON.parse(
   await readFile(new URL("tests/fixtures/electricity-price.json", ROOT)),
 );
 const contract = await loadContract();
+const datasets = [
+  "electricity-price",
+  // Work, wages and prices
+  "minimum-wage",
+  "unemployment-rate",
+  "jobs-by-industry",
+  "metro-inflation",
+];
 const raw = (value) => JSON.stringify(value);
 test("optional reuse license survives validation for Boardwalk downloads", () => {
   const feed = structuredClone(sample);
@@ -50,13 +58,19 @@ test("public credit normalizes to NFC before the strict schema check", () => {
   );
 });
 
-test("the initial manifest requests only a public electricity connection", () => {
+test("the manifest requests only public data connections", () => {
   assert.equal(contract.manifest.hostApi, "2026-12");
   assert.deepEqual(contract.manifest.permissions, ["datasets:connect"]);
   assert.deepEqual(contract.manifest.screens, []);
   assert.deepEqual(contract.manifest.embeds, []);
   assert.deepEqual(contract.manifest.secrets, []);
-  assert.equal(contract.manifest.datasets.length, 1);
+  assert.deepEqual(
+    contract.manifest.datasets.map(({ key }) => key),
+    datasets,
+  );
+  assert.ok(
+    contract.manifest.datasets.every((item) => item.visibility === "public"),
+  );
   assert.equal(contract.dataset.visibility, "public");
   assert.equal(
     validateFeed(raw(sample), contract).data.value,
@@ -305,13 +319,18 @@ test("the host build is deterministic and excludes all earlier editor code", asy
   await buildPlugin(root, second);
   const files = await digestFiles(`${path}/build one`);
   assert.deepEqual(files, await digestFiles(`${path}/build two`));
-  assert.deepEqual(Object.keys(files).sort(), [
-    "/LICENSE",
-    "/NOTICE",
-    "/boardwalk-plugin.json",
-    "/samples/electricity-price.json",
-    "/schemas/electricity-price.schema.json",
-  ]);
+  assert.deepEqual(
+    Object.keys(files).sort(),
+    [
+      "/LICENSE",
+      "/NOTICE",
+      "/boardwalk-plugin.json",
+      ...datasets.flatMap((key) => [
+        `/samples/${key}.json`,
+        `/schemas/${key}.schema.json`,
+      ]),
+    ].sort(),
+  );
   assert.deepEqual((await readdir(first)).sort(), [
     "LICENSE",
     "NOTICE",
@@ -328,7 +347,10 @@ test("the host build is deterministic and excludes all earlier editor code", asy
   const changed = structuredClone(contract.manifest);
   changed.permissions.push("datasets:read");
   await writeFile(new URL("boardwalk-plugin.json", root), raw(changed));
-  await assert.rejects(buildPlugin(root, first), /only the public electricity/);
+  await assert.rejects(
+    buildPlugin(root, first),
+    /only public data connections/,
+  );
   assert.equal(
     await readFile(new URL("boardwalk-plugin.json", first), "utf8"),
     previous,
