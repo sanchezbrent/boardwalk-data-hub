@@ -162,6 +162,9 @@
     "nextReviewOn": {
       "$ref": "#/$defs/date"
     },
+    "nextReleaseOn": {
+      "$ref": "#/$defs/date"
+    },
     "changeKind": {
       "const": "new_release"
     },

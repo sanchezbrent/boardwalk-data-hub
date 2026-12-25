@@ -1,13 +1,14 @@
 # Boardwalk Data Hub
 
 The first Boardwalk CMS plugin project. Its initial host-compatible increment
-supplies a public electricity feed under API `2026-12`. Boardwalk validates,
+supplies public feeds for the 18 Data Hub figures under API `2026-12`. Boardwalk validates,
 approves and draws that data. Public home:
 [sanchezbrent/boardwalk-data-hub](https://github.com/sanchezbrent/boardwalk-data-hub).
 
 The manifest requests only `datasets:connect`, with no staff screens, embeds or
 host secrets. Build and publication details are in the
-[electricity plugin guide](docs/electricity-plugin.md). The source change does not
+[electricity plugin guide](docs/electricity-plugin.md). To update a figure, read
+[Data Hub figures](docs/data-hub-figures.md). The source change does not
 enable publication, install a plugin or change a public figure. Production proof
 depends on the host data path and approval page being deployed.
 
@@ -21,16 +22,16 @@ npm run check
 npm run build:plugin
 ```
 
-The deterministic host artifact is `dist/plugin/`. Its sample holds
-real EIA prices. The manually dispatched data workflow
+The deterministic host artifact is `dist/plugin/`. Its samples hold
+real numbers from public sources. The manually dispatched data workflow
 requires an explicitly enabled repository variable and a separate reviewed input
 in `releases/`; it never publishes the sample automatically. Validation runs against a digest-pinned copy
-of Boardwalk's own manifest, dataset and electricity checks plus the strict
+of Boardwalk's own manifest, dataset and Data Hub checks plus the strict
 plugin JSON Schema.
 
 The first electricity milestone is two measured updates reaching the public Hub
-through this feed without a site release. Staff editor screens, embeds, the
-other 17 figures and private data channels follow later.
+through this feed without a site release. Staff editor screens, embeds
+and private data channels follow later.
 
 ## Earlier editor prototype
 

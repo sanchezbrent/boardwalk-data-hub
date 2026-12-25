@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "label",
+    "unit",
+    "value",
+    "marginOfError",
+    "period",
+    "geography",
+    "adjustment",
+    "points",
+    "chartText",
+    "methodNote",
+    "comparators",
+    "source",
+    "releasedOn",
+    "verifiedOn",
+    "changeKind",
+    "changeNote",
+    "reuse"
+  ],
+  "properties": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "unit": {
+      "const": "usd_month"
+    },
+    "value": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 4000
+    },
+    "marginOfError": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 400
+    },
+    "period": {
+      "$ref": "#/$defs/period"
+    },
+    "geography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "code", "label"],
+      "properties": {
+        "level": {
+          "const": "state"
+        },
+        "code": {
+          "const": "NJ"
+        },
+        "label": {
+          "const": "New Jersey"
+        }
+      }
+    },
+    "adjustment": {
+      "const": "not_applicable"
+    },
+    "points": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["period", "value", "marginOfError"],
+        "properties": {
+          "period": {
+            "$ref": "#/$defs/date"
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 4000
+          },
+          "marginOfError": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 400
+          }
+        }
+      }
+    },
+    "chartText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "methodNote": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "comparators": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "unit",
+          "value",
+          "marginOfError",
+          "period",
+          "geography",
+          "adjustment",
+          "source",
+          "comparisonNote"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "unit": {
+            "const": "usd_month"
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 4000
+          },
+          "marginOfError": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 400
+          },
+          "period": {
+            "$ref": "#/$defs/period"
+          },
+          "geography": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["level", "code", "label"],
+                "properties": {
+                  "level": {
+                    "const": "nation"
+                  },
+                  "code": {
+                    "const": "US"
+                  },
+                  "label": {
+                    "const": "United States"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["level", "code", "label"],
+                "properties": {
+                  "level": {
+                    "const": "state"
+                  },
+                  "code": {
+                    "const": "NY"
+                  },
+                  "label": {
+                    "const": "New York"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["level", "code", "label"],
+                "properties": {
+                  "level": {
+                    "const": "state"
+                  },
+                  "code": {
+                    "const": "PA"
+                  },
+                  "label": {
+                    "const": "Pennsylvania"
+                  }
+                }
+              }
+            ]
+          },
+          "adjustment": {
+            "const": "not_applicable"
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["publisher", "title", "url", "seriesId"],
+            "properties": {
+              "publisher": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://(data|www|www2)\\.census\\.gov/",
+                "maxLength": 2000
+              },
+              "seriesId": {
+                "enum": [
+                  "ACS1-B25064_001E-NY",
+                  "ACS1-B25064_001E-PA",
+                  "ACS1-B25064_001E-US"
+                ]
+              }
+            }
+          },
+          "comparisonNote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["publisher", "title", "url", "seriesId"],
+      "properties": {
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://(data|www|www2)\\.census\\.gov/",
+          "maxLength": 2000
+        },
+        "seriesId": {
+          "const": "ACS1-B25064_001E-NJ"
+        }
+      }
+    },
+    "releasedOn": {
+      "$ref": "#/$defs/date"
+    },
+    "verifiedOn": {
+      "$ref": "#/$defs/date"
+    },
+    "nextReviewOn": {
+      "$ref": "#/$defs/date"
+    },
+    "nextReleaseOn": {
+      "$ref": "#/$defs/date"
+    },
+    "changeKind": {
+      "const": "new_release"
+    },
+    "changeNote": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "reuse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["display", "exports", "evidence", "note"],
+      "properties": {
+        "display": {
+          "const": "allowed"
+        },
+        "exports": {
+          "const": "allowed"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 2000,
+          "pattern": "^[\\t\\n\\r\\u0020-\\u007e\\u00a0-\\u017e\\u2013\\u2014\\u2018-\\u201d\\u2022\\u2026\\u20ac\\u2122]*$"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "maxLength": 10
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "label"],
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/date"
+        },
+        "end": {
+          "$ref": "#/$defs/date"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    }
+  }
+}

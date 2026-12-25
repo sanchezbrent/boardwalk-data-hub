@@ -1,6 +1,8 @@
 # Electricity plugin compatibility
 
-The initial install supplies one public electricity dataset to Boardwalk. Its
+The plugin supplies 18 public datasets to Boardwalk, one for each Data Hub
+figure. This page explains the build and the publishing workflow, with electricity
+as the example. [Data Hub figures](data-hub-figures.md) lists all datasets. The
 manifest uses host API `2026-12`, requests only `datasets:connect`, and declares no
 staff screen, embed or host secret. Boardwalk owns the connection approval,
 publication, audit trail and public drawing. The earlier editor demo is retained
@@ -67,9 +69,9 @@ check requires them; its numbers were not reported by EIA.
 
 The schema accepts the host's optional `reuse.license` field, a non-empty string
 of up to 300 characters when supplied. Include the verified public reuse terms
-in real release inputs. Existing feeds without it remain valid, but Boardwalk
-offers CSV and JSON downloads only when export rights are allowed and a license
-is present. The sample and the release both include it.
+in real release inputs, because readers see them with the numbers. Feeds without it
+remain valid. Boardwalk offers CSV and JSON downloads with or without a license,
+unless export rights are denied.
 
 ## Prepare a public release
 
@@ -155,7 +157,7 @@ against the 60-second target. These observations remain rollout work; local and
 hosted checks are not live proof.
 
 Staff screens wait for the host's frame-navigation race test. Embeds, automatic
-code-version activation, the other 17 figures and the private politics-guide
+code-version activation, and the private politics-guide
 channel have their own later acceptance boundaries.
 
 The checked-in feed ruleset protects `boardwalk-data` against deletion and forced

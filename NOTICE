@@ -7,8 +7,8 @@ The MIT license covers code; it grants no trademark or editorial-content rights.
 
 The unmodified validation sources and their runtime helpers in vendor/boardwalk/ are copied from
 CenterCoopMedia/njpbs at the commit and file digests in snapshot.json under that
-directory (MIT, copyright 2026 NJ PBS). The electricity JSON Schema and sample
-shape are adapted from its plugin author guide. The numbers in samples/
-and releases/ are published EIA data. The numbers in tests/fixtures/ are
+directory (MIT, copyright 2026 NJ PBS). The JSON Schemas and sample
+shapes are adapted from its plugin author guide. The numbers in samples/
+and releases/ are published by the public source that each file names. The numbers in tests/fixtures/ are
 synthetic; EIA identifiers are retained there to exercise the host contract.
 The host validators are not included in the data-only plugin artifact.

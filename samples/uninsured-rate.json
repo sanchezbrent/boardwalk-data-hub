@@ -1,0 +1,92 @@
+{
+  "feedVersion": 1,
+  "plugin": "data-hub",
+  "dataset": "uninsured-rate",
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "data": {
+    "label": "New Jersey residents without health insurance",
+    "unit": "percent",
+    "value": 7.7,
+    "marginOfError": 0.3,
+    "period": {
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "label": "2025"
+    },
+    "geography": {
+      "level": "state",
+      "code": "NJ",
+      "label": "New Jersey"
+    },
+    "adjustment": "not_applicable",
+    "points": [
+      {
+        "period": "2025-01-01",
+        "value": 7.7,
+        "marginOfError": 0.3
+      }
+    ],
+    "breakdowns": [
+      {
+        "title": "Uninsured rate by age group",
+        "rows": [
+          {
+            "label": "Adults ages 19–64",
+            "value": 11.1,
+            "marginOfError": 0.4
+          },
+          {
+            "label": "Children under 19",
+            "value": 4.2,
+            "marginOfError": 0.5
+          }
+        ]
+      }
+    ],
+    "chartText": "7.7% of New Jersey residents had no health insurance in 2025, compared with 8.4% in the United States. The New Jersey rate was 11.1% for adults ages 19 to 64 and 4.2% for children under 19.",
+    "methodNote": "American Community Survey one-year estimates for people outside the military and institutions. The margins of error are at the 90% confidence level. The Census Bureau changed its questions in 2025, so earlier rates are not comparable. The age rates do not add up.",
+    "comparators": [
+      {
+        "label": "United States, 2025",
+        "unit": "percent",
+        "value": 8.4,
+        "marginOfError": 0.1,
+        "period": {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "label": "2025"
+        },
+        "geography": {
+          "level": "nation",
+          "code": "US",
+          "label": "United States"
+        },
+        "adjustment": "not_applicable",
+        "source": {
+          "publisher": "U.S. Census Bureau",
+          "title": "Health Insurance Coverage by State: 2025, Appendix Table A-2",
+          "url": "https://www2.census.gov/library/publications/2026/demo/acsbr-027.pdf",
+          "seriesId": "ACS1-S2701_C05_001E-US"
+        },
+        "comparisonNote": "The same survey and year as the New Jersey estimate."
+      }
+    ],
+    "source": {
+      "publisher": "U.S. Census Bureau",
+      "title": "Health Insurance Coverage by State: 2025, Appendix Table A-2",
+      "url": "https://www2.census.gov/library/publications/2026/demo/acsbr-027.pdf",
+      "seriesId": "ACS1-S2701_C05_001E-NJ"
+    },
+    "releasedOn": "2026-10-29",
+    "verifiedOn": "2026-12-23",
+    "changeKind": "new_release",
+    "changeNote": "",
+    "reuse": {
+      "display": "allowed",
+      "exports": "allowed",
+      "evidence": "Census Bureau publications are works of the U.S. government, which have no copyright in the United States (17 U.S.C. 105).",
+      "note": "Source: U.S. Census Bureau, American Community Survey.",
+      "license": "Public domain (U.S. government work)"
+    }
+  }
+}
