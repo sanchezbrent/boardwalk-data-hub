@@ -1,16 +1,20 @@
-name: Publish electricity feed
+name: Publish a Data Hub feed
 on:
   workflow_dispatch:
     inputs:
       release_path:
-        description: Reviewed public DatasetRelease JSON file inside releases/
+        description: The reviewed release file to publish
         required: true
-        default: releases/electricity-price.json
+        type: choice
+        options:
+          - releases/electricity-price.json
 permissions:
   contents: read
 concurrency:
-  group: data-hub-electricity-feed
+  group: data-hub-feed
   cancel-in-progress: false
+  # Keep each waiting run when several figures are published in a row.
+  queue: max
 jobs:
   publish:
     if: >-
