@@ -1,0 +1,114 @@
+{
+  "feedVersion": 1,
+  "plugin": "data-hub",
+  "dataset": "familycare-enrollment",
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "data": {
+    "label": "People enrolled in NJ FamilyCare",
+    "unit": "people",
+    "value": 1790241,
+    "period": {
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "label": "November 2026"
+    },
+    "geography": {
+      "level": "state",
+      "code": "NJ",
+      "label": "New Jersey"
+    },
+    "adjustment": "not_seasonally_adjusted",
+    "points": [
+      {
+        "period": "2026-01-01",
+        "value": 1809464
+      },
+      {
+        "period": "2026-02-01",
+        "value": 1812049
+      },
+      {
+        "period": "2026-03-01",
+        "value": 1815571
+      },
+      {
+        "period": "2026-04-01",
+        "value": 1827845
+      },
+      {
+        "period": "2026-05-01",
+        "value": 1823772
+      },
+      {
+        "period": "2026-06-01",
+        "value": 1799053
+      },
+      {
+        "period": "2026-07-01",
+        "value": 1790043
+      },
+      {
+        "period": "2026-08-01",
+        "value": 1788321
+      },
+      {
+        "period": "2026-09-01",
+        "value": 1791141
+      },
+      {
+        "period": "2026-10-01",
+        "value": 1786101
+      },
+      {
+        "period": "2026-11-01",
+        "value": 1790241
+      }
+    ],
+    "breakdowns": [
+      {
+        "title": "People by eligibility category",
+        "rows": [
+          {
+            "label": "Aged",
+            "value": 108662
+          },
+          {
+            "label": "Blind",
+            "value": 934
+          },
+          {
+            "label": "Disabled",
+            "value": 193751
+          },
+          {
+            "label": "Non-ABD Children",
+            "value": 814432
+          },
+          {
+            "label": "Non-ABD Adults",
+            "value": 672462
+          }
+        ]
+      }
+    ],
+    "chartText": "1,790,241 people were enrolled in NJ FamilyCare in November 2026, down from 1,809,464 in January 2026 and up from 1,786,101 in October. They include 814,432 children and 672,462 adults outside the aged, blind and disabled categories.",
+    "methodNote": "Monthly enrollment summary, statewide total. It includes Medicaid, the Children's Health Insurance Program and other public medical assistance. ABD means aged, blind or disabled. The five categories add up to the total. The report prints no publication date. The release date here is the date of the file on the state website.",
+    "comparators": [],
+    "source": {
+      "publisher": "New Jersey Department of Human Services, Division of Medical Assistance and Health Services",
+      "title": "NJ FamilyCare enrollment summary, November 2026",
+      "url": "https://www.nj.gov/humanservices/dmahs/documents/news/reports/enrollment_2026_11.pdf",
+      "seriesId": "NJDMAHS-FAMILYCARE-ENROLLMENT"
+    },
+    "releasedOn": "2026-12-01",
+    "verifiedOn": "2026-12-23",
+    "changeKind": "new_release",
+    "changeNote": "",
+    "reuse": {
+      "display": "allowed",
+      "exports": "allowed",
+      "evidence": "State of New Jersey legal statement, section F, https://www.nj.gov/nj/legal.shtml: \"anyone may view, copy or distribute State information found here without obligation to the State\". It names no license.",
+      "note": "Source: New Jersey Department of Human Services, Division of Medical Assistance and Health Services."
+    }
+  }
+}

@@ -24,6 +24,12 @@ const datasets = [
   "unemployment-rate",
   "jobs-by-industry",
   "metro-inflation",
+  // Benefits, homes and climate
+  "snap-participation",
+  "familycare-enrollment",
+  "housing-permits",
+  "precipitation",
+  "temperature",
 ];
 const raw = (value) => JSON.stringify(value);
 test("optional reuse license survives validation for Boardwalk downloads", () => {

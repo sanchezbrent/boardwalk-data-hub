@@ -12,6 +12,11 @@ on:
           - releases/unemployment-rate.json
           - releases/jobs-by-industry.json
           - releases/metro-inflation.json
+          - releases/snap-participation.json
+          - releases/familycare-enrollment.json
+          - releases/housing-permits.json
+          - releases/precipitation.json
+          - releases/temperature.json
 permissions:
   contents: read
 concurrency:
