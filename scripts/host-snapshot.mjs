@@ -6,7 +6,7 @@ const ROOT = new URL("../", import.meta.url);
 const REPOSITORY = "https://github.com/CenterCoopMedia/njpbs";
 // Review this code pin together with snapshot.json; file contents never select
 // a revision for an outbound request.
-const PINNED_COMMIT = "4b07bcfd8ee9703104360450bbe8acb781c8076e";
+const PINNED_COMMIT = "213d18d7bf52438415282ce8b902687036c26b7c";
 const SOURCES = {
   "plugins.ts": {
     source: "packages/content-core/src/plugins.ts",
@@ -14,19 +14,27 @@ const SOURCES = {
   },
   "datasets.ts": {
     source: "packages/content-core/src/datasets.ts",
-    sha256: "4e2a583cedd99c080747541da6bcc31dd930322951f641ba945851b08ae9cd84",
+    sha256: "9e0175aabfb10b18a3db1743b629b2cd9401cd6300429987c94af08b00534cae",
   },
   "data-hub-electricity.ts": {
     source: "packages/content-core/src/data-hub-electricity.ts",
-    sha256: "58bcb712449de83bea7c73b44964c89770c83d90c9e8606dd5c4ddeb897712ad",
+    sha256: "3a57eb5c7db5be8ff39d8c82c8a0c70264ad7cd7a49a634f35b34bf81ab2017a",
   },
   "dataset-downloads.ts": {
     source: "packages/content-core/src/dataset-downloads.ts",
-    sha256: "43828da8b72ccb2c19a47652d56ed733397d0b8da5ef7804d57d638924443b4d",
+    sha256: "6bf647f105ea32fd2e786b68a8bb3831a5e7cf5e9fa69a2d8e24390393835689",
   },
   "public-pages.ts": {
     source: "packages/content-core/src/public-pages.ts",
     sha256: "63930cf0beda5aacc590a95c575d0b1b85228aff6d74735eb008face1122ed4d",
+  },
+  "dataset-id.ts": {
+    source: "packages/content-core/src/dataset-id.ts",
+    sha256: "04a17bec8ee19fa4fe70a5b791c04b74b1e3928a07e2e68dac7b2c6bd834093b",
+  },
+  "data-hub-schedule.ts": {
+    source: "packages/content-core/src/data-hub-schedule.ts",
+    sha256: "216cb859cc59f4572a30e3d16fe884ce7b72e0e8d3bf4afc3bc71c0af9613011",
   },
   LICENSE: {
     source: "LICENSE",
@@ -34,7 +42,7 @@ const SOURCES = {
   },
   "author-guide.md": {
     source: "docs/plugins/author-guide.md",
-    sha256: "7a1434e158642a3a3caca0201e172d585400a57f41cd1b970c04c050028328e4",
+    sha256: "e393db1f8501bdb3f49c007a8e82f99ae50a0097d0031e77cea19f875635582e",
   },
 };
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");

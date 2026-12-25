@@ -44,9 +44,10 @@ the publishing protocol without sending requests to GitHub or Boardwalk.
 
 `vendor/boardwalk/snapshot.json` identifies the exact upstream commit and SHA-256
 digest of each unmodified validation source and its runtime dependencies. The
-reviewed snapshot is `CenterCoopMedia/njpbs@4b07bcfd8ee9703104360450bbe8acb781c8076e`.
-Its electricity validator now imports `dataset-downloads.ts` and `public-pages.ts`,
-so both are pinned with the three validators, author guide and license. These are test/build dependencies,
+reviewed snapshot is `CenterCoopMedia/njpbs@213d18d7bf52438415282ce8b902687036c26b7c`.
+The validators import `dataset-downloads.ts`, `public-pages.ts`, `dataset-id.ts` and
+`data-hub-schedule.ts`, so these are pinned with the three validators, author guide
+and license. These are test/build dependencies,
 not a shared plugin SDK. To update them, review a newer host commit, replace the
 listed files byte for byte, update the commit and every expected digest in
 `scripts/host-snapshot.mjs`, and run the complete checks.

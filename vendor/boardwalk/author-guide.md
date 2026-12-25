@@ -246,19 +246,64 @@ This example passed Boardwalk's dataset validator and its Data Hub electricity c
 
 ### Rules for `kind: "dataset-release"`
 
-`data` has exactly the fields in the example, plus optional `nextReviewOn` and `nextReleaseOn`. `nextReviewOn` stays private. `nextReleaseOn` is the date the source publishes next, and readers see it. To send it, add it to your schema. Boardwalk's rules:
+`data` has exactly the fields in the example, plus optional `nextReviewOn`, `nextReleaseOn`, `breakdowns` and `marginOfError`. `nextReviewOn` stays private. `nextReleaseOn` is the date the source publishes next, and readers see it. To send it, add it to your schema. Boardwalk's rules:
 
 - `unit`: one of `percent`, `percent_change`, `percentage_points`, `number`, `jobs`, `people`, `usd`, `usd_month`, `usd_hour`, `usd_billion`, `cents_kwh`, `inches`, `fahrenheit`.
 - `adjustment`: `seasonally_adjusted`, `not_seasonally_adjusted` or `not_applicable`.
 - `geography.level`: `nation` or `state` (two capital letters), `county` (5 digits), `municipality` (10 digits) or `metro`.
 - Dates are real `YYYY-MM-DD` dates. `period.start` is on or before `period.end`. `verifiedOn` is on or after `releasedOn`. `nextReleaseOn` is after `releasedOn`.
-- `points`: 1 to 240, in date order, no repeated date. A point has a number, or `null` with a `missingReason`.
+- `points`: 1 to 240, in date order, no repeated date. A point has a number, or `null` with a `missingReason`. Three points or more make a line. One or two show as numbers, with the change in words.
 - `comparators`: 3 at most, same `unit` as the release. `comparisonNote` is required when the comparator's geography, period or adjustment differs from the release.
+- `breakdowns` is optional: the value split into categories, such as jobs by industry. It is a list, because a measure can be split in more than one way. See the example below.
+- `marginOfError` is optional: the published margin of error of an estimate. It can stand beside `value` in the release, in a comparator, in a point that has a number, and in a row of `breakdowns`. See the rules below.
 - `source.url`: HTTPS with no user name or password. Text limits: `label` 300, `chartText` 2,000, `methodNote` 4,000 characters.
-- `reuse.display` must be `allowed`, with `evidence`.
+- `reuse.display` is `allowed` or `unknown`. A release with `denied` is refused. `evidence` must be present and may be an empty string. Boardwalk shows staff a reminder while either one is open.
 - `reuse.license` is optional, up to 300 characters: the terms on which the public may reuse the data. The Data Hub electricity CSV and JSON downloads state it.
 - `changeKind` must be `new_release`. A `correction` does not publish by itself; Boardwalk holds it for staff.
 - No extra fields at any level.
+
+A release with categories has this field beside `points`:
+
+```json
+"breakdowns": [
+  {
+    "title": "Jobs gained or lost by industry",
+    "rows": [
+      { "label": "Construction", "value": -400 },
+      { "label": "Manufacturing", "value": 600 }
+    ]
+  }
+]
+```
+
+- `breakdowns` has 1 to 4 lists of categories. Use one list for each way to split the measure.
+- `title` has 1 to 300 characters. Two lists cannot have the same title. `rows` has 1 to 24 categories. Each `label` has 1 to 160 characters and appears once in its list.
+- Each `value` is a number in the release's `unit`, for its `period`, from its `source`. A category cannot be missing. The Data Hub precipitation and temperature figures are the exceptions: their categories are the normals for 12 months.
+- Boardwalk does not check that the categories add up to `value`, except for the Data Hub FamilyCare, jobs, state budget and voter registration figures. The student groups of the graduation figure overlap and never add up, and the age rates of the uninsured figure and the grade rates of the chronic absence figure do not add up. Say in `methodNote` when they do not, and say there what the normals of a climate figure are.
+- Readers see each list as bars and in its own table on the figure, and in the CSV and JSON files. A `fahrenheit` release has no bars, because a temperature has no true zero. `chartText` describes the chart of `points`, so name the main categories there too.
+- A list can have three more fields, each optional:
+  - `rowLabel` names one row, such as `County`, in 60 characters or fewer. It is the title of the column in the table. Without it, the title is `Category`.
+  - `order` can be `highest`. The bars then start with the highest value. Without it, they keep the order of `rows`, which months and school grades need. The table always keeps the order of `rows`.
+  - `markValue` can be `true`. The bars then have a line at the `value` of the release, with the name of its `geography`. Use it when `value` is the same measure for the whole place, such as the state average among the counties. Leave it out when `value` is the total of the rows.
+- The Data Hub chronic absence, FamilyCare, graduation, jobs, precipitation, temperature and uninsured figures need `breakdowns` with exactly one list. The state budget figure needs two lists, and the voter registration figure needs three. The electricity price, household income, housing permits, metro inflation rate, median rent, minimum wage, property tax bill, SNAP figure and unemployment rate do not show categories, so Boardwalk refuses a release for one of them that has it.
+- Leave `breakdowns` out when the measure has no categories. A release without it looks and downloads as before.
+
+To send `breakdowns`, add it to your schema with the same limits. If your plugin has its own copy of Boardwalk's `datasets.ts`, update that copy first. A copy from before December 23, 2026 accepts releases without `breakdowns` as before. It refuses a release that has it, with the message `release: Unknown field.` It does not remove the categories. A copy without `rowLabel`, `order` and `markValue` refuses a list that has one of them in the same way.
+
+A release from a survey can have margins of error:
+
+```json
+"value": 7.7,
+"marginOfError": 0.3
+```
+
+- A margin of error is always at the 90% confidence level. The Census Bureau publishes this level. If your source uses another level, leave the field out and give the margin and its level in `methodNote`.
+- It is a number of 0 or more, without a plus or minus sign, in the unit of its value. When `unit` is `percent` or `percent_change`, it counts percentage points. For `percent` it is 100 at most, because no proportion can be further from its estimate.
+- Leave it out when the source gives none. A `0` tells readers that the margin is zero.
+- Readers see it in words below the main value, in a column of the tables, and in the CSV and JSON files.
+- The Data Hub household income, median rent and uninsured rate need a margin of error for every estimate. The other Data Hub figures do not show margins, so Boardwalk refuses a release for one of them that has one.
+
+To send `marginOfError`, add it to your schema with the same limits. If your plugin has its own copy of Boardwalk's `datasets.ts`, update that copy first.
 
 Extra rules for the Data Hub electricity price. Boardwalk applies them when `source.seriesId` is `EIA-EPM-5.6.A-NJ-RES`, `unit` is `cents_kwh` and the geography is the state of New Jersey. For other data, skip this list:
 
@@ -266,7 +311,233 @@ Extra rules for the Data Hub electricity price. Boardwalk applies them when `sou
 - `period` is one full calendar month.
 - `points` has one New Jersey value for that month and one for the same month a year earlier. `value` equals the newer one.
 - `comparators` has one U.S. value for each of those two months, with series `EIA-EPM-5.6.A-US-RES` and the same publisher, address and adjustment as the release.
-- `reuse.exports` is `allowed`, and `reuse.note` uses Latin letters, digits and common punctuation.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+Extra rules for the Data Hub minimum wage. Boardwalk applies them when `source.seriesId` is `NJDOL-MINIMUM-WAGE-MOST-WORKERS`, `unit` is `usd_hour` and the geography is the state of New Jersey:
+
+- `source.url` starts with `https://www.nj.gov/labor/`.
+- `points` has the rate for most workers on January 1 of each year, in dollars. It has three years or more and no gaps, and each rate is below $100. The newest point can be an announced rate, for no later than the January 1 after `releasedOn`.
+- `period` is one full calendar year: the year of the newest point or the year before it. `value` equals the point for that year.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub shows the newest rate as announced until January 1 of its year in New Jersey. On that day it becomes the current rate without a new feed. The chart shows the last eight rates.
+
+Extra rules for the Data Hub unemployment rate. Boardwalk applies them when `source.seriesId` is `LASST340000000000003`, `unit` is `percent` and the geography is the state of New Jersey:
+
+- `source.url` starts with `https://www.nj.gov/labor/`, and `adjustment` is `seasonally_adjusted`.
+- `period` is one full calendar month.
+- `points` has 61 months or more in a row, each dated the first of its month, and ends with the month in `period`. A month that the source did not publish has a `null` value and a `missingReason`. The newest 61 months have two rates or more. Each rate is above 0, below 25 and has one decimal place at most.
+- `value` equals the newest point.
+- `comparators` has one U.S. rate for the same month, with series `LNS14000000`, the same adjustment and an address that starts with `https://www.bls.gov/`. Boardwalk needs a `comparisonNote`, because the U.S. rate comes from a different survey.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub shows the newest 61 months.
+
+Extra rules for the Data Hub jobs figure. Boardwalk applies them when `source.seriesId` is `NJDOL-NONFARM-JOBS-MONTHLY-CHANGE`, `unit` is `jobs` and the geography is the state of New Jersey:
+
+- `source.url` starts with `https://www.nj.gov/labor/`, and `adjustment` is `seasonally_adjusted`.
+- `period` is one full calendar month.
+- `points` has the change in nonfarm jobs from the month before, for 12 months or more in a row, each dated the first of its month. It ends with the month in `period`. A month that the source did not publish has a `null` value and a `missingReason`.
+- Send every change from the source's newest release, with its revisions. Boardwalk adds the last 12 changes to show the change over the year.
+- `value` equals the newest point.
+- `comparators` has the number of New Jersey nonfarm jobs in the same month, with series `SMS34000000000000001`, the same adjustment and an address that starts with `https://www.nj.gov/labor/`. BLS files count in thousands, so multiply by 1,000.
+- `breakdowns` has one list, with the change in each major industry. The changes add up to `value`, or differ only by rounding: 50 jobs for each industry and 50 more.
+- Every number is a whole number of hundreds. A loss is negative.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub sorts the industries from the largest gain to the largest loss. It writes the featured finding from the same release.
+
+Extra rules for the Data Hub metro inflation rate. Boardwalk applies them when `source.seriesId` is `CUURS12ASA0`, `unit` is `percent_change` and the geography is the metro area with code `35620` (New York–Newark–Jersey City):
+
+- `source.url` starts with `https://www.bls.gov/`, and `adjustment` is `not_seasonally_adjusted`.
+- `period` is one full calendar month: the last of the 12 months that the rate covers.
+- `points` has the 12-month rate, not the index, for 12 months or more in a row, each dated the first of its month. It ends with the month in `period`. A month that the source did not publish has a `null` value and a `missingReason`. The newest 12 months have two rates or more.
+- `value` equals the newest point.
+- `comparators` has one U.S. 12-month rate for the same month, with series `CUUR0000SA0`, the same adjustment and an address that starts with `https://www.bls.gov/`. Boardwalk needs a `comparisonNote`, because the U.S. rate covers a different area.
+- Each rate is 0 or more, below 25 and has one decimal place at most. The bars start at zero, so the figure cannot show a negative rate.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub shows the newest 12 months.
+
+Extra rules for the Data Hub SNAP figure. Boardwalk applies them when `source.seriesId` is `NJDFD-SNAP-PERSONS`, `unit` is `people` and the geography is the state of New Jersey. The state gives this series no identifier, so the Data Hub uses this name:
+
+- `source.url` starts with `https://www.nj.gov/humanservices/`, and `adjustment` is `not_seasonally_adjusted`.
+- `period` is one full calendar month: the month of the count.
+- `points` has the number of people who received SNAP benefits in each month, not households and not thousands. It starts in January of the year before `period` or earlier, has every month in a row, each dated the first of its month, and ends with the month in `period`. A month that the source did not publish has a `null` value and a `missingReason`.
+- The newest month and the same month a year before both have a count.
+- A count differs from the same month a year before by 50% at most.
+- `value` equals the newest point.
+- `comparators` is empty. The Data Hub compares each month with the same month a year before, from `points`.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub shows the months from January to the newest month, beside the same months a year before.
+
+Extra rules for the Data Hub housing permits figure. Boardwalk applies them when `source.seriesId` is `NJBPPRIV`, `unit` is `number` and the geography is the state of New Jersey:
+
+- `source.url` starts with `https://fred.stlouisfed.org/`, and `adjustment` is `not_seasonally_adjusted`.
+- `period` starts on January 1 and ends on the last day of the newest month of that year.
+- `points` has the housing units authorized in each month. It starts in January of the year before `period` or earlier, has every month in a row, each dated the first of its month, and ends with the last month of `period`.
+- Every month in those two years has a whole number from 1 to 20,000. A month cannot be missing, because the figure adds the months.
+- Send every month from the source's newest release, with its revisions.
+- `value` is the total of the months in `period`, not the newest point.
+- `comparators` is empty. The Data Hub compares the months with the same months a year before, from `points`.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub shows both years side by side. The title of the figure names the year of `period`.
+
+Extra rules for the Data Hub precipitation figure. Boardwalk applies them when `source.seriesId` is `RUTGERS-NCLIMDIV-PCPN-NJ00`, `unit` is `inches` and the geography is the state of New Jersey. The source publishes no series identifier, so the Data Hub defines this one:
+
+- `source.url` starts with `https://climate.rutgers.edu/`, and `adjustment` is `not_applicable`.
+- `period` starts on January 1 and ends on the last day of the newest month of that year.
+- `points` has the inches of precipitation in each month. It starts in January of the year before `period` or earlier, has every month in a row, each dated the first of its month, and ends with the last month of `period`.
+- Every month in those two years has a number from 0 to 30 with two decimal places at most. A month cannot be missing, because the figure adds the months.
+- Send every month from the source's newest table, with its revisions.
+- `value` is the total of the months in `period`, not the newest point.
+- `breakdowns` has one list, with the normal for each month. Its `title` is `1991–2020 normal`, with an en dash. Its `rows` are the 12 months in order, with the labels `January` to `December`. Send all 12, also when `period` is shorter. Each normal is more than 0 and 30 at most, with two decimal places at most.
+- `comparators` is empty. The Data Hub compares the months with the year before, from `points`, and with the normals, from `breakdowns`.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub shows how far each month is from its normal. The title of the figure names the year of `period`.
+
+Extra rules for the Data Hub temperature figure. Boardwalk applies them when `source.seriesId` is `RUTGERS-NCLIMDIV-AVGT-NJ00`, `unit` is `fahrenheit` and the geography is the state of New Jersey. The source publishes no series identifier, so the Data Hub defines this one:
+
+- `source.url` starts with `https://climate.rutgers.edu/`, and `adjustment` is `not_applicable`.
+- `period` is one full calendar month, the newest month.
+- `points` has the mean temperature of each month in a row, for 13 months or more, each dated the first of its month. It ends with the month of `period`.
+- Each of the last 13 months has a number above 0 and up to 100, with one decimal place at most. None of them can be missing.
+- Send every month from the source's newest table, with its revisions.
+- `value` equals the newest point.
+- `breakdowns` has one list, with the normal for each month and the same `title`, order and labels as the precipitation figure. Each normal is above 0 and up to 100, with one decimal place at most.
+- `comparators` is empty. The Data Hub compares the newest month with the year before, from `points`, and with its normal, from `breakdowns`.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub shows the months from January to the newest month, each beside its normal.
+
+Extra rules for the Data Hub FamilyCare figure. Boardwalk applies them when `source.seriesId` is `NJDMAHS-FAMILYCARE-ENROLLMENT`, `unit` is `people` and the geography is the state of New Jersey. The state gives this series no identifier, so the Data Hub defines this one:
+
+- `source.url` starts with `https://www.nj.gov/humanservices/`, and `adjustment` is `not_seasonally_adjusted`.
+- `period` is one full calendar month, the newest month.
+- `points` has the number of people enrolled in each month in a row, each dated the first of its month. It starts in January of that year or earlier, and ends with the month of `period`. When `period` is January or February, it starts in January of the year before or earlier.
+- Every month from that January has a whole number from 1 to 3,000,000, and differs from that January by 25% at most. A month cannot be missing.
+- `value` equals the newest point.
+- `breakdowns` has one list, with the people in each eligibility category of the newest month. Its `rows` have the labels `Aged`, `Blind`, `Disabled`, `Non-ABD Children` and `Non-ABD Adults`, in any order. They add up to `value` exactly.
+- `comparators` is empty. The Data Hub compares the newest month with January and with the month before, from `points`.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub adds `Aged`, `Blind` and `Disabled` together in its chart, and shows all five in its table.
+
+Extra rules for the Data Hub property tax bill. Boardwalk applies them when `source.seriesId` is `NJDCA-AVERAGE-RESIDENTIAL-TAX-BILL`, `unit` is `usd` and the geography is the state of New Jersey. The state gives this series no identifier, so the Data Hub defines this one:
+
+- `source.url` starts with `https://www.nj.gov/dca/`.
+- `period` is one full calendar year, the newest tax year.
+- `points` has the statewide average residential bill for the year of `period` and for the year before it. It can also have earlier years. Date each bill January 1 of its year, oldest first. Leave out a year without a bill; do not send it with an empty value.
+- Each bill is in whole dollars, from 1,000 to 100,000. The newest bill differs from the bill of the year before by 25% at most.
+- `value` equals the newest point.
+- `comparators` is empty, and there is no `breakdowns` field. The Data Hub compares the newest year with the year before, from `points`.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub shows the newest bill and the change from the year before, without a chart. The earlier years are in the JSON download of the figure.
+
+Extra rules for the Data Hub graduation rate. Boardwalk applies them when `source.seriesId` is `NJDOE-GRADUATION-4YEAR-STATE`, `unit` is `percent` and the geography is the state of New Jersey. The state gives this series no identifier, so the Data Hub defines this one:
+
+- Every rate is the state-calculated four-year adjusted cohort rate. Do not send federal, five-year or six-year rates.
+- `source.url` starts with `https://www.nj.gov/education/`.
+- `period` is the last school year of the newest class, from July 1 to June 30. For the class of 2026 it is `2025-07-01` to `2026-06-30`.
+- `points` has the rate of each class in a row, for 3 classes or more. Date each rate June 30 of its class year. A class cannot be missing.
+- Each rate is a percent from 10 to 100 with one decimal at most, such as `91.8`. Among the last six classes, each differs from the first by 9.9 percentage points at most.
+- `value` equals the newest point.
+- `breakdowns` has one list, with the rate of each student group in the newest class. Its `rows` have the labels `Economically disadvantaged` and `Students with disabilities`, in any order.
+- `comparators` is empty. The Data Hub compares the newest class with the class before it and with the first class in the chart, from `points`.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub shows the last six classes at most.
+
+Extra rules for the Data Hub median rent. Boardwalk applies them when `source.seriesId` is `ACS1-B25064_001E-NJ`, `unit` is `usd_month` and the geography is the state of New Jersey. The Census Bureau names the variable `B25064_001E`. The Data Hub adds the survey and the state:
+
+- Every estimate is the median gross rent from Table B25064 of the American Community Survey one-year estimates. Do not send five-year estimates.
+- `source.url` is on `https://data.census.gov/`, `https://www.census.gov/` or `https://www2.census.gov/`, and contains `B25064`.
+- `period` is one full calendar year, the survey year.
+- `points` has one point, dated January 1 of the survey year, with the `value` and the `marginOfError` of the release.
+- `comparators` has the United States (`nation`, `US`), New York (`state`, `NY`) and Pennsylvania (`state`, `PA`), in any order. Each has the same `period` and the same `source.url` as the release.
+- Each estimate is in whole dollars, from 1,000 to 4,000.
+- `marginOfError` is required on the release, the point and each comparator. It is in whole dollars above 0, and 10% of its estimate at most.
+- There is no `breakdowns` field.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub shows New Jersey beside the United States, and all four places in a second view. It calculates the difference between New Jersey and the United States. When the two margins are large enough to explain that difference, it says so.
+
+Extra rules for the Data Hub household income. Boardwalk applies them when `source.seriesId` is `ACS1-B19013_001E-NJ`, `unit` is `usd` and the geography is the state of New Jersey. The Census Bureau names the variable `B19013_001E`. The Data Hub adds the survey and the state:
+
+- Every estimate is the median household income from the American Community Survey one-year estimates. Do not send five-year estimates or estimates from the Current Population Survey.
+- Every estimate and every margin is in dollars of the survey year. Table B19013 gives the year before in that year's own dollars. Send the restated estimate and margin from the Census report for the survey year instead, such as Appendix Table 1 of "Household Income in States and Metropolitan Areas".
+- `source.url` is on `https://data.census.gov/`, `https://www.census.gov/` or `https://www2.census.gov/`. All estimates come from this source.
+- `period` is one full calendar year, the survey year.
+- `points` has two points: the year before, then the survey year, each dated January 1 of its year. The second point has the `value` and the `marginOfError` of the release. The two estimates differ by 25% at most.
+- `comparators` has the United States (`nation`, `US`), New York (`state`, `NY`) and Pennsylvania (`state`, `PA`), in any order. Each has the same `period` and the same `source.url` as the release.
+- Each estimate is in whole dollars, from 40,000 to 300,000.
+- `marginOfError` is required on the release, both points and each comparator. It is in whole dollars above 0, and 10% of its estimate at most.
+- There is no `breakdowns` field.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub shows New Jersey beside the United States, and all four places in a second view. It calculates the change from the year before and the difference from the United States. It uses the margins to say if the change from the year before is statistically significant. When the margins are large enough to explain the difference from the United States, it says so.
+
+Extra rules for the Data Hub uninsured rate. Boardwalk applies them when `source.seriesId` is `ACS1-S2701_C05_001E-NJ`, `unit` is `percent` and the geography is the state of New Jersey. The Census Bureau names the variable `S2701_C05_001E`. The Data Hub adds the survey and the state:
+
+- Every rate is the share of the civilian noninstitutionalized population without health insurance, from the American Community Survey one-year estimates. The source can be Table S2701 or the Census report on health insurance coverage by state.
+- `source.url` is on `https://data.census.gov/`, `https://www.census.gov/` or `https://www2.census.gov/`. All rates come from this source.
+- `period` is one full calendar year, the survey year. It is 2025 or later, because the Census Bureau changed its questions in 2025.
+- `points` has one point, dated January 1 of the survey year, with the `value` and the `marginOfError` of the release.
+- `comparators` has one row, the United States (`nation`, `US`). It has the same `period` and the same `source.url` as the release.
+- `breakdowns` has one list, with the New Jersey rate of each age group. Its `rows` have the labels `Adults ages 19–64` and `Children under 19`, in any order. The first label has an en dash.
+- Each rate is a percent from 0.5 to 40 with one decimal at most, such as `7.7`.
+- `marginOfError` is required on the release, the point, the comparator and both categories. It is in percentage points with one decimal at most, above 0, 3 at most, and not larger than its rate.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub shows New Jersey beside the United States, and the two age groups in a second view. It calculates the difference between New Jersey and the United States. When the two margins are large enough to explain that difference, it says so.
+
+Extra rules for the Data Hub chronic absence rate. Boardwalk applies them when `source.seriesId` is `NJDOE-CHRONIC-ABSENCE-K12-STATE`, `unit` is `percent` and the geography is the state of New Jersey. The state gives this series no identifier, so the Data Hub defines this one:
+
+- Every rate is the share of public school students in New Jersey who were absent for at least 10% of their counted days. The source is the state detail file of the School Performance Reports, or another page of the state education department that has all the rates.
+- `source.url` starts with `https://www.nj.gov/education/`.
+- `period` is one school year, from July 1 to June 30. The first one is 2024–25, because the state changed which students count in that year. Say in `methodNote` that a student needs at least 90 days in the count, and what counts as chronically absent. The number-only embed shows no other text about this. If the state changes this rule again, the figure needs a site change before the next release.
+- `value` is the statewide rate for kindergarten through grade 12.
+- `points` has the statewide rate of the school year and of the year before, each dated June 30 of its school year. It can start earlier, with no year missing, but not before 2024–25. A release for 2024–25 has one point.
+- `breakdowns` has one list, with the statewide rate of each grade in the school year of `period`. Its 13 `rows` have the labels `Kindergarten` and `Grade 1` to `Grade 12`, in any order. The statewide rate is between the lowest and the highest of them.
+- Each rate is a percent from 1 to 60 with one decimal at most, such as `14.4`.
+- `comparators` is an empty list.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub shows the 13 grades beside the statewide rate. It calculates the change from the year before and finds the grades with the highest and the lowest rate.
+
+Extra rules for the Data Hub state budget. Boardwalk applies them when `source.seriesId` is `NJOLS-APPROPRIATIONS-ACT-STATE-FUNDS`, `unit` is `usd` and the geography is the state of New Jersey. The state gives this series no identifier, so the Data Hub defines this one:
+
+- The release holds the state-funded appropriations of an enacted budget, such as column 3 of the Appropriations Act Scoresheet from the Office of Legislative Services. Do not send a proposal, actual spending or federal funds. Boardwalk cannot see the difference.
+- `source.url` starts with `https://pub.njleg.state.nj.us/`, `https://www.njleg.state.nj.us/` or `https://www.nj.gov/treasury/`.
+- `period` is one fiscal year, from July 1 to June 30, fiscal year 2027 or later.
+- `value` is the total in dollars, from 20 billion to 200 billion. The scoresheet has thousands of dollars, so multiply its amounts by 1,000. Every amount is in whole thousands of dollars.
+- `points` has one point, dated June 30 at the end of the fiscal year, with the `value` of the release.
+- `breakdowns` has two lists, in any order. Boardwalk finds each list by its title.
+- The list `Spending types` has the rows `State aid`, `Grants-in-aid`, `Direct state services`, `Capital construction` and `Debt service`, in any order.
+- The list `Departments and accounts` has 8 to 24 rows, one for each department and account in the source. Each label has 2 to 60 letters, spaces or common punctuation. Do not send a group for the small departments, because the Data Hub makes the group `Other departments and accounts`.
+- Every amount is above 0. Each list adds up to `value` exactly.
+- `comparators` is an empty list.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub shows the five spending types in one view. The second view has the six largest departments and accounts, one group for all the others, and a table with every one of them.
+
+Extra rules for the Data Hub voter registration. Boardwalk applies them when `source.seriesId` is `NJDOS-REGISTERED-VOTERS`, `unit` is `people` and the geography is the state of New Jersey. The state gives this series no identifier, so the Data Hub defines this one. A release holds three county reports of the Division of Elections: this report, the report before it, and the report of the same month a year before:
+
+- `period` starts and ends on the date of this report, such as `2026-12-01`. `value` is its statewide total.
+- `points` has three points in date order, one for each report, with the report date and the statewide total. The report before this one is 1 to 3 months earlier.
+- `comparators` has the two earlier reports for New Jersey. Each one has the report date as the start and the end of its `period`, the statewide total as `value`, and the address of its own report as `source.url`. Boardwalk asks for a `comparisonNote`, because the date is not the date of the release.
+- `source.url` and the two addresses in `comparators` are different, and each starts with `https://www.nj.gov/state/elections/`.
+- `breakdowns` has three lists, in any order. The title of each list is the date of its report, such as `December 1, 2026`.
+- Each list has 21 `rows`, one for each county, in any order. The label is the name only, such as `Cape May`. The counties add up to the statewide total of that report exactly. If a report does not add up, use another report.
+- Each count is a whole number above 0. The statewide totals are from 3 million to 12 million. The state and each county change by 25% at most between the reports.
+- Party counts have no place in the release, because the Data Hub does not show them.
+- `reuse.exports` is `allowed` or `unknown`, and `reuse.note` uses Latin letters, digits and common punctuation.
+
+The Data Hub calculates the two statewide changes and the change of each county from the year before. It links to all three reports.
 
 ### Schema file
 
@@ -364,7 +635,11 @@ Your schema must be as strict as Boardwalk's rules or stricter. Use JSON Schema 
 
 Boardwalk serves your embed file from its own copy of your build and inserts the approved data before it sends the page. An embed makes no network request. Boardwalk serves only public datasets that the embed lists in the manifest.
 
-Embed addresses are on the host's embed origin. `/<plugin id>/<embed id>/` shows the latest approved data. `/<plugin id>/<embed id>/<YYYY-MM-DD>/` shows the data approved on that date.
+The address `/plugin-embeds/<plugin id>/<embed id>/<dataset id>/` on the public site shows the latest approved data. Boardwalk serves an embed that has no scripts and names one dataset. It draws other embeds' data itself until it supports them.
+
+Keep the styles, images and fonts of an embed in the folder of its HTML file, or in a folder inside it, and link them with relative addresses. The HTML file and each file it loads can be 1 MB or less. Use letters, digits, hyphens, underscores and dots in their names. Do not add links: the frame cannot open them, and Boardwalk shows the source link next to the embed. If a release has no value for one of your tokens, readers get Boardwalk's own chart, so use only fields that every release has.
+
+Staff place an embed in a box with a set height: 256, 416 or 640 pixels on a phone, and 224, 352 or 544 pixels on a computer. The box is 416 and 352 pixels high unless staff change it, and about 358 pixels wide on a phone. Make your page fit without scrolling. Boardwalk tells staff when it does not.
 
 **Unscripted embed (`scripted: false`).** Write tokens in the HTML: `{{<dataset key>:<path>}}`. The path uses dots into `data`, with numbers for list positions. Boardwalk replaces each token with the value as escaped text. The value must be a string or a number. Two built-in paths exist: `$approvedOn` and `$revision`. This example is `embeds/number.html`:
 
@@ -448,7 +723,7 @@ To publish:
 
 1. Raise `version` in the manifest and merge into the default branch. Add your commits after the commit of the installed release, and do not rewrite that history.
 2. Publish a GitHub release with a tag such as `v<version>`.
-3. An admin opens the installed plugin in Boardwalk, chooses **Review update**, and selects **Start trusted build**. Boardwalk sends the exact commit shown in the review. The admin selects **Check build status** to see the build and code review result. If Boardwalk needs help starting the build, ask the NJ PBS release owner.
+3. An admin opens the installed plugin in Boardwalk, chooses **Review update**, and selects **Start trusted build**. Boardwalk sends the exact commit shown in the review. The admin selects **Check build status** to see each step, the files to fix after a failed check, and the code review result. **Stop build** ends a build that is not needed. If Boardwalk needs help starting the build, ask the NJ PBS release owner.
 4. The host builds the version and checks its files.
 5. The code review starts after the build. The update review shows whether staff can install the update.
 6. When the build and code review pass, Boardwalk activates the version if the plugin is on and the version needs no admin approval. Otherwise Boardwalk keeps the current version. To apply the update, turn on the plugin if needed, then open **Review update** and confirm. **Recent activity** on the plugin's page shows the code review result and the update.
@@ -464,16 +739,17 @@ Boardwalk checks the newest stable release first for updates. If it offers no up
    the plugin and select **Create from example** under **Data connections**.
    Boardwalk fills in a new dataset from `samples/<dataset key>.json` at the
    installed commit, so keep real, sourced values in that file. The publisher
-   checks the values, saves the draft, selects **Request review** and approves
-   it.
-2. In Boardwalk, open the plugin. Under **Data connections**, choose that
-   approved Boardwalk dataset for the plugin dataset and select **Connect**.
+   checks the values, saves the draft and approves it.
+2. In the dataset window, select **Choose this dataset**, then select
+   **Connect** on the plugin. You can also choose any approved Boardwalk
+   dataset for the plugin dataset under **Data connections**.
    If the dataset does not match, Boardwalk lists the fields to check. Correct
    the dataset, approve it, and connect again.
 3. On GitHub, open your plugin repository. Go to **Settings**, then
    **Secrets and variables**, **Actions**, and **Variables**. Add a
    repository variable named `NUDGE_URL` with the address for the environment
-   where the plugin is on. Production uses
+   where the plugin is on. A publisher can copy it from the plugin's page in
+   Boardwalk, under **Send the first feed**. Production uses
    `https://cms-api.njpbs.org/cmsPluginNudge`. Development uses
    `https://dev-cms-api.njpbs.org/cmsPluginNudge`. The starter workflow
    supplies the audience `boardwalk-plugin-nudge`.
@@ -488,7 +764,9 @@ Boardwalk checks the newest stable release first for updates. If it offers no up
    published** and the dataset's approved release show the new feed.
 
 If the run did not send a nudge, check `NUDGE_URL` and use the default branch
-when you run it. If GitHub reports a refused notice, open **Send the nudge**
+when you run it. Until a feed arrives, the plugin's page says **Waiting for
+first feed** and gives the result of the last check. If GitHub reports a refused
+notice, open **Send the nudge**
 and read the response. If GitHub reports HTTP 202 and no feed appears for approval,
 read the connection's message in Boardwalk. HTTP 202 confirms that Boardwalk
 received the notice. The connection shows the result of the feed check.

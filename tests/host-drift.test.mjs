@@ -47,7 +47,7 @@ test("upstream checking verifies every pinned byte, including the guide, and mai
     token: "example-read-only-job-token",
   });
   assert.deepEqual(result.differences, []);
-  assert.equal(remote.calls.length, 15);
+  assert.equal(remote.calls.length, 19);
   assert.ok(
     remote.calls.filter((url) => url.endsWith("/docs/plugins/author-guide.md"))
       .length === 2,
