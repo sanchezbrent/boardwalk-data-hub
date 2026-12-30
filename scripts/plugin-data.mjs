@@ -9,26 +9,54 @@ import {
   readPluginFeed,
 } from "../vendor/boardwalk/plugins.ts";
 import {
-  isHubElectricity,
-  hubElectricityProblem,
-} from "../vendor/boardwalk/data-hub-electricity.ts";
+  hubReleaseFigure,
+  hubReleaseName,
+  hubReleaseProblem,
+} from "../vendor/boardwalk/data-hub-releases.ts";
 
 export const ROOT = new URL("../", import.meta.url);
 export const PLUGIN_ID = "data-hub";
-export const DATASET_KEY = "electricity-price";
 
-export async function loadContract(root = ROOT) {
+// The Data Hub figure that each dataset feeds, and its name in error messages.
+// Boardwalk gives no error when it does not recognize a release as a figure.
+const FIGURES = {
+  "electricity-price": { id: "electricity", name: "Electricity" },
+  "minimum-wage": { id: "minimumwage", name: "Minimum wage" },
+  "unemployment-rate": { id: "unemployment", name: "Unemployment" },
+  "jobs-by-industry": { id: "industryjobs", name: "Jobs" },
+  "metro-inflation": { id: "inflationmetro", name: "Inflation" },
+  "snap-participation": { id: "snap", name: "SNAP" },
+  "familycare-enrollment": { id: "familycare", name: "FamilyCare" },
+  "housing-permits": { id: "housingpermits", name: "Housing permits" },
+  precipitation: { id: "precipitation", name: "Precipitation" },
+  temperature: { id: "temperature", name: "Temperature" },
+  "property-tax-bill": { id: "propertytax", name: "Property tax" },
+  "graduation-rate": { id: "graduation", name: "Graduation" },
+  "chronic-absence": { id: "schoolabsence", name: "Chronic absence" },
+  "state-budget": { id: "statebudget", name: "State budget" },
+  "voter-registration": { id: "voterregistration", name: "Voter registration" },
+  "household-income": { id: "medianincome", name: "Household income" },
+  "median-rent": { id: "medianrent", name: "Median rent" },
+  "uninsured-rate": { id: "uninsured", name: "Uninsured rate" },
+};
+
+export async function loadContract(root = ROOT, key = "electricity-price") {
   await checkHostSnapshot(root);
   const manifest = readPluginManifest(
     await readFile(new URL("boardwalk-plugin.json", root)),
   );
   if (manifest.id !== PLUGIN_ID)
     throw new Error("This repository's permanent plugin id is data-hub.");
-  const dataset = manifest.datasets.find((item) => item.key === DATASET_KEY);
-  if (!dataset || dataset.kind !== "dataset-release")
+  const dataset = manifest.datasets.find((item) => item.key === key);
+  if (!dataset)
+    throw new Error(`The manifest has no dataset with the key ${key}.`);
+  if (dataset.kind !== "dataset-release")
     throw new Error(
-      "The electricity dataset must use Boardwalk's dataset-release kind.",
+      `The ${key} dataset must use Boardwalk's dataset-release kind.`,
     );
+  const figure = Object.hasOwn(FIGURES, key) ? FIGURES[key] : null;
+  if (!figure)
+    throw new Error(`Name the Data Hub figure that the ${key} dataset feeds.`);
   const schema = JSON.parse(
     await readFile(new URL(dataset.schema, root), "utf8"),
   );
@@ -43,7 +71,7 @@ export async function loadContract(root = ROOT) {
     validateFormats: true,
   });
   addFormats(ajv);
-  return { manifest, dataset, schema, validate: ajv.compile(schema) };
+  return { manifest, dataset, figure, schema, validate: ajv.compile(schema) };
 }
 
 function walk(value, visit, key = "") {
@@ -53,20 +81,31 @@ function walk(value, visit, key = "") {
       walk(child, visit, childKey);
 }
 
+/** Loads every dataset in the manifest. */
+export async function loadContracts(root = ROOT) {
+  const { manifest } = await loadContract(root);
+  return Promise.all(
+    manifest.datasets.map(({ key }) => loadContract(root, key)),
+  );
+}
+
 export function validateFeed(raw, contract, lastGeneratedAt) {
+  const { dataset, figure } = contract;
   const feed = readPluginFeed(raw, contract.manifest, lastGeneratedAt);
+  if (feed.dataset !== dataset.key)
+    throw new Error(`The feed must be for the ${dataset.key} dataset.`);
   feed.data.reuse.note = feed.data.reuse.note.normalize("NFC");
   if (!contract.validate(feed.data)) {
     const error = contract.validate.errors[0];
     throw new Error(
-      `Electricity schema: ${error.instancePath || "/"} ${error.message}`,
+      `${figure.name} schema: ${error.instancePath || "/"} ${error.message}`,
     );
   }
-  if (!isHubElectricity(feed.data))
+  if (hubReleaseFigure(feed.data) !== figure.id)
     throw new Error(
-      "The feed must identify the New Jersey residential electricity series.",
+      `Boardwalk does not recognize this release as the ${hubReleaseName(figure.id)}. Check source.seriesId, unit and geography.`,
     );
-  const problem = hubElectricityProblem(feed.data);
+  const problem = hubReleaseProblem(feed.data);
   if (problem) throw new Error(problem);
   walk(feed.data, (value) => {
     if (typeof value === "string" && /<\/?[a-z][^>]*>/i.test(value))
@@ -88,6 +127,10 @@ export function createFeed(data, generatedAt, contract, lastGeneratedAt) {
     lastGeneratedAt,
   );
 }
+
+/** The dataset that a release file belongs to: releases/<dataset key>.json. */
+export const releaseKey = (input) =>
+  input.replace(/^releases\//, "").replace(/\.json$/, "");
 
 /** Only explicitly supplied release files can enter the publishing workflow. */
 export async function readRelease(rootPath, input) {

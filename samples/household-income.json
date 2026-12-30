@@ -1,0 +1,128 @@
+{
+  "feedVersion": 1,
+  "plugin": "data-hub",
+  "dataset": "household-income",
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "data": {
+    "label": "Median household income in New Jersey",
+    "unit": "usd",
+    "value": 107797,
+    "marginOfError": 1374,
+    "period": {
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "label": "2025"
+    },
+    "geography": {
+      "level": "state",
+      "code": "NJ",
+      "label": "New Jersey"
+    },
+    "adjustment": "not_applicable",
+    "points": [
+      {
+        "period": "2024-01-01",
+        "value": 107112,
+        "marginOfError": 1023
+      },
+      {
+        "period": "2025-01-01",
+        "value": 107797,
+        "marginOfError": 1374
+      }
+    ],
+    "chartText": "The median household income in New Jersey was $107,797 in 2025, compared with $107,112 in 2024 and $84,780 in the United States in 2025. The change in New Jersey from 2024 is not statistically significant.",
+    "methodNote": "American Community Survey one-year estimates, in 2025 dollars. The margins of error are at the 90% confidence level.",
+    "comparators": [
+      {
+        "label": "United States, 2025",
+        "unit": "usd",
+        "value": 84780,
+        "marginOfError": 215,
+        "period": {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "label": "2025"
+        },
+        "geography": {
+          "level": "nation",
+          "code": "US",
+          "label": "United States"
+        },
+        "adjustment": "not_applicable",
+        "source": {
+          "publisher": "U.S. Census Bureau",
+          "title": "Household Income in States and Metropolitan Areas: 2025, Appendix Table 1",
+          "url": "https://www2.census.gov/library/publications/2026/demo/acsbr-028.pdf",
+          "seriesId": "ACS1-B19013_001E-US"
+        },
+        "comparisonNote": "The same survey, year and dollars as the New Jersey estimate."
+      },
+      {
+        "label": "New York, 2025",
+        "unit": "usd",
+        "value": 89210,
+        "marginOfError": 934,
+        "period": {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "label": "2025"
+        },
+        "geography": {
+          "level": "state",
+          "code": "NY",
+          "label": "New York"
+        },
+        "adjustment": "not_applicable",
+        "source": {
+          "publisher": "U.S. Census Bureau",
+          "title": "Household Income in States and Metropolitan Areas: 2025, Appendix Table 1",
+          "url": "https://www2.census.gov/library/publications/2026/demo/acsbr-028.pdf",
+          "seriesId": "ACS1-B19013_001E-NY"
+        },
+        "comparisonNote": "The same survey, year and dollars as the New Jersey estimate."
+      },
+      {
+        "label": "Pennsylvania, 2025",
+        "unit": "usd",
+        "value": 81473,
+        "marginOfError": 603,
+        "period": {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "label": "2025"
+        },
+        "geography": {
+          "level": "state",
+          "code": "PA",
+          "label": "Pennsylvania"
+        },
+        "adjustment": "not_applicable",
+        "source": {
+          "publisher": "U.S. Census Bureau",
+          "title": "Household Income in States and Metropolitan Areas: 2025, Appendix Table 1",
+          "url": "https://www2.census.gov/library/publications/2026/demo/acsbr-028.pdf",
+          "seriesId": "ACS1-B19013_001E-PA"
+        },
+        "comparisonNote": "The same survey, year and dollars as the New Jersey estimate."
+      }
+    ],
+    "source": {
+      "publisher": "U.S. Census Bureau",
+      "title": "Household Income in States and Metropolitan Areas: 2025, Appendix Table 1",
+      "url": "https://www2.census.gov/library/publications/2026/demo/acsbr-028.pdf",
+      "seriesId": "ACS1-B19013_001E-NJ"
+    },
+    "releasedOn": "2026-10-29",
+    "verifiedOn": "2026-12-23",
+    "changeKind": "new_release",
+    "changeNote": "",
+    "reuse": {
+      "display": "allowed",
+      "exports": "allowed",
+      "evidence": "Census Bureau publications are works of the U.S. government, which have no copyright in the United States (17 U.S.C. 105).",
+      "note": "Source: U.S. Census Bureau, American Community Survey.",
+      "license": "Public domain (U.S. government work)"
+    }
+  }
+}

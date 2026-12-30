@@ -1,13 +1,16 @@
 # Electricity plugin compatibility
 
-The initial install supplies one public electricity dataset to Boardwalk. Its
+The plugin supplies 18 public datasets to Boardwalk, one for each Data Hub
+figure. This page explains the build and the publishing workflow, with electricity
+as the example. [Data Hub figures](data-hub-figures.md) lists all datasets. The
 manifest uses host API `2026-12`, requests only `datasets:connect`, and declares no
 staff screen, embed or host secret. Boardwalk owns the connection approval,
 publication, audit trail and public drawing. The earlier editor demo is retained
 as a local prototype and is excluded from the host artifact.
 
-This adapter binds permanently to plugin `data-hub` and dataset
-`electricity-price`. Its notification sends those fixed identifiers and the
+This adapter binds permanently to plugin `data-hub`. Each dataset key in
+`boardwalk-plugin.json` is permanent too. The scripts accept every dataset in
+that manifest. A notification sends the plugin id, one dataset key and the
 GitHub commit hash; it sends no release content to the notification endpoint.
 
 The governing contract is the current
@@ -28,7 +31,7 @@ npm run check
 npm run build:plugin
 ```
 
-`dist/plugin/` contains the root manifest, schema, synthetic sample, license and
+`dist/plugin/` contains the root manifest, schema, sample, license and
 notice, plus empty `screens/` and `embeds/` directories. The build makes no network
 request, uses no secret or dependency install script, and produces the same file
 bytes on repeated runs. It does not copy the editor, server adapter, source
@@ -44,9 +47,10 @@ the publishing protocol without sending requests to GitHub or Boardwalk.
 
 `vendor/boardwalk/snapshot.json` identifies the exact upstream commit and SHA-256
 digest of each unmodified validation source and its runtime dependencies. The
-reviewed snapshot is `CenterCoopMedia/njpbs@4f03d7834ae36dfd8c9a1f5dfeb829508701b522`.
-Its electricity validator now imports `dataset-downloads.ts` and `public-pages.ts`,
-so both are pinned with the three validators, author guide and license. These are test/build dependencies,
+reviewed snapshot is `CenterCoopMedia/njpbs@213d18d7bf52438415282ce8b902687036c26b7c`.
+Boardwalk's list of Data Hub figures, `data-hub-releases.ts`, imports the rules of
+all 18 figures, so they are pinned with the manifest and dataset validators,
+their shared files, the author guide and the license. These are test/build dependencies,
 not a shared plugin SDK. To update them, review a newer host commit, replace the
 listed files byte for byte, update the commit and every expected digest in
 `scripts/host-snapshot.mjs`, and run the complete checks.
@@ -58,15 +62,16 @@ file at the pinned upstream commit and compares it with one resolved main commit
 Any difference fails that check and requires deliberate review. It never changes
 the pin automatically, and the build itself stays offline. Run
 `npm run check:host` for the separate network check.
-The schema is adapted from that guide. Synthetic values retain EIA identifiers
-because those exact identifiers are required by the host's electricity check;
-they are not a claim that the sample numbers were reported by EIA.
+The schema is adapted from that guide. The sample holds real EIA prices, because
+Boardwalk's **Create from example** copies it into a real dataset. The synthetic
+feed in `tests/fixtures/` retains EIA identifiers because the host's electricity
+check requires them; its numbers were not reported by EIA.
 
 The schema accepts the host's optional `reuse.license` field, a non-empty string
 of up to 300 characters when supplied. Include the verified public reuse terms
-in real release inputs. Existing feeds without it remain valid, but Boardwalk
-offers CSV and JSON downloads only when export rights are allowed and a license
-is present. The checked-in synthetic sample remains unchanged.
+in real release inputs, because readers see them with the numbers. Feeds without it
+remain valid. Boardwalk offers CSV and JSON downloads with or without a license,
+unless export rights are denied.
 
 ## Prepare a public release
 
@@ -101,7 +106,7 @@ approval. A changed schema requires reconnecting and approving the next feed.
 Approval needs a waiting feed checked after connection within the last 30 days;
 send a fresh feed if that check is too old.
 
-Set `NUDGE_URL` to `https://api.njpbs.org/cmsPluginNudge` and
+Set `NUDGE_URL` to `https://cms-api.njpbs.org/cmsPluginNudge` and
 `NUDGE_AUDIENCE` to `boardwalk-plugin-nudge`, the exact values in the host guide.
 The publisher refuses any other destination or audience before requesting a
 token or making a network request. This pilot targets the production endpoint;
@@ -112,8 +117,9 @@ plugin. No Boardwalk credential is stored in this repository.
 
 ## Send an update
 
-Run **Publish electricity feed** from the default branch, choosing the release
-path. This initial workflow is manual; source fetching and scheduling can follow
+Run **Publish a Data Hub feed** from the default branch and choose the release
+file from the list. Each file has the name of its dataset. The runs of several
+figures wait for each other. This initial workflow is manual; source fetching and scheduling can follow
 after the first real source adapter is reviewed. It runs only while the enable
 variable is true and refuses an outdated source-commit rerun.
 
@@ -124,7 +130,8 @@ no parent, so the source repository is not copied onto that branch. Later writes
 are non-forced and fail on a concurrent update. An unchanged release reuses its
 original commit, allowing a failed notification to be retried without another
 data revision. An earlier reporting period or any changed data for an existing
-month requires the staff correction path. Previously published data are read
+month requires the staff correction path. The end of the reporting period decides
+which release is newer. Previously published data are read
 only for identity, time ordering and comparison, so a tighter new schema does
 not block a valid later month. New releases always pass the current full checks.
 
@@ -150,7 +157,7 @@ against the 60-second target. These observations remain rollout work; local and
 hosted checks are not live proof.
 
 Staff screens wait for the host's frame-navigation race test. Embeds, automatic
-code-version activation, the other 17 figures and the private politics-guide
+code-version activation, and the private politics-guide
 channel have their own later acceptance boundaries.
 
 The checked-in feed ruleset protects `boardwalk-data` against deletion and forced

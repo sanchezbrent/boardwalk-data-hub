@@ -1,0 +1,74 @@
+{
+  "feedVersion": 1,
+  "plugin": "data-hub",
+  "dataset": "graduation-rate",
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "data": {
+    "label": "New Jersey four-year high school graduation rate",
+    "unit": "percent",
+    "value": 91.8,
+    "period": {
+      "start": "2024-07-01",
+      "end": "2025-06-30",
+      "label": "Class of 2025"
+    },
+    "geography": {
+      "level": "state",
+      "code": "NJ",
+      "label": "New Jersey"
+    },
+    "adjustment": "not_applicable",
+    "points": [
+      {
+        "period": "2022-06-30",
+        "value": 90.9
+      },
+      {
+        "period": "2023-06-30",
+        "value": 91.1
+      },
+      {
+        "period": "2024-06-30",
+        "value": 91.3
+      },
+      {
+        "period": "2025-06-30",
+        "value": 91.8
+      }
+    ],
+    "breakdowns": [
+      {
+        "title": "Graduation rate by student group, class of 2025",
+        "rows": [
+          {
+            "label": "Economically disadvantaged",
+            "value": 88.9
+          },
+          {
+            "label": "Students with disabilities",
+            "value": 82.4
+          }
+        ]
+      }
+    ],
+    "chartText": "91.8% of the class of 2025 graduated from high school in four years, up from 91.3% for the class of 2024 and 90.9% for the class of 2022. The rate was 88.9% for economically disadvantaged students and 82.4% for students with disabilities.",
+    "methodNote": "State-calculated four-year adjusted cohort graduation rate. It counts all students who received a state-endorsed diploma. The two student groups overlap and do not add up to the statewide rate. The group rates come from the state file \"Cohort 2025 4-Year Adjusted Cohort Graduation Rates by Student Group\".",
+    "comparators": [],
+    "source": {
+      "publisher": "New Jersey Department of Education",
+      "title": "4-Year Adjusted Cohort Graduation Rates, cohorts 2022 to 2025",
+      "url": "https://www.nj.gov/education/spr/adddata/doc/acgrdocs/AdjustedCohort4-YearGraduationRates_2022_2023_2024_2025.xlsx",
+      "seriesId": "NJDOE-GRADUATION-4YEAR-STATE"
+    },
+    "releasedOn": "2026-05-21",
+    "verifiedOn": "2026-12-23",
+    "changeKind": "new_release",
+    "changeNote": "",
+    "reuse": {
+      "display": "allowed",
+      "exports": "allowed",
+      "evidence": "State of New Jersey legal statement, section F, https://www.nj.gov/nj/legal.shtml: \"anyone may view, copy or distribute State information found here without obligation to the State\". It names no license.",
+      "note": "Source: New Jersey Department of Education."
+    }
+  }
+}
