@@ -1,0 +1,123 @@
+{
+  "feedVersion": 1,
+  "plugin": "data-hub",
+  "dataset": "median-rent",
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "data": {
+    "label": "Median gross rent in New Jersey",
+    "unit": "usd_month",
+    "value": 1885,
+    "marginOfError": 19,
+    "period": {
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "label": "2025"
+    },
+    "geography": {
+      "level": "state",
+      "code": "NJ",
+      "label": "New Jersey"
+    },
+    "adjustment": "not_applicable",
+    "points": [
+      {
+        "period": "2025-01-01",
+        "value": 1885,
+        "marginOfError": 19
+      }
+    ],
+    "chartText": "The median gross rent in New Jersey was $1,885 a month in 2025, compared with $1,557 in the United States, $1,704 in New York and $1,329 in Pennsylvania.",
+    "methodNote": "American Community Survey one-year estimates for renter households that pay cash rent. Gross rent is the contract rent plus the estimated cost of utilities and fuel. The margins of error are at the 90% confidence level.",
+    "comparators": [
+      {
+        "label": "United States, 2025",
+        "unit": "usd_month",
+        "value": 1557,
+        "marginOfError": 4,
+        "period": {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "label": "2025"
+        },
+        "geography": {
+          "level": "nation",
+          "code": "US",
+          "label": "United States"
+        },
+        "adjustment": "not_applicable",
+        "source": {
+          "publisher": "U.S. Census Bureau",
+          "title": "2025 American Community Survey one-year estimates, Table B25064, Median Gross Rent",
+          "url": "https://data.census.gov/table/ACSDT1Y2025.B25064",
+          "seriesId": "ACS1-B25064_001E-US"
+        },
+        "comparisonNote": "The same survey, table and year as the New Jersey estimate."
+      },
+      {
+        "label": "New York, 2025",
+        "unit": "usd_month",
+        "value": 1704,
+        "marginOfError": 14,
+        "period": {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "label": "2025"
+        },
+        "geography": {
+          "level": "state",
+          "code": "NY",
+          "label": "New York"
+        },
+        "adjustment": "not_applicable",
+        "source": {
+          "publisher": "U.S. Census Bureau",
+          "title": "2025 American Community Survey one-year estimates, Table B25064, Median Gross Rent",
+          "url": "https://data.census.gov/table/ACSDT1Y2025.B25064",
+          "seriesId": "ACS1-B25064_001E-NY"
+        },
+        "comparisonNote": "The same survey, table and year as the New Jersey estimate."
+      },
+      {
+        "label": "Pennsylvania, 2025",
+        "unit": "usd_month",
+        "value": 1329,
+        "marginOfError": 13,
+        "period": {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "label": "2025"
+        },
+        "geography": {
+          "level": "state",
+          "code": "PA",
+          "label": "Pennsylvania"
+        },
+        "adjustment": "not_applicable",
+        "source": {
+          "publisher": "U.S. Census Bureau",
+          "title": "2025 American Community Survey one-year estimates, Table B25064, Median Gross Rent",
+          "url": "https://data.census.gov/table/ACSDT1Y2025.B25064",
+          "seriesId": "ACS1-B25064_001E-PA"
+        },
+        "comparisonNote": "The same survey, table and year as the New Jersey estimate."
+      }
+    ],
+    "source": {
+      "publisher": "U.S. Census Bureau",
+      "title": "2025 American Community Survey one-year estimates, Table B25064, Median Gross Rent",
+      "url": "https://data.census.gov/table/ACSDT1Y2025.B25064",
+      "seriesId": "ACS1-B25064_001E-NJ"
+    },
+    "releasedOn": "2026-10-29",
+    "verifiedOn": "2026-12-23",
+    "changeKind": "new_release",
+    "changeNote": "",
+    "reuse": {
+      "display": "allowed",
+      "exports": "allowed",
+      "evidence": "Census Bureau publications are works of the U.S. government, which have no copyright in the United States (17 U.S.C. 105).",
+      "note": "Source: U.S. Census Bureau, American Community Survey.",
+      "license": "Public domain (U.S. government work)"
+    }
+  }
+}

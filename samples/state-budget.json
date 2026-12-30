@@ -1,0 +1,167 @@
+{
+  "feedVersion": 1,
+  "plugin": "data-hub",
+  "dataset": "state-budget",
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "data": {
+    "label": "New Jersey state budget, state-funded appropriations",
+    "unit": "usd",
+    "value": 60743569000,
+    "period": {
+      "start": "2026-07-01",
+      "end": "2027-06-30",
+      "label": "Fiscal year 2027"
+    },
+    "geography": {
+      "level": "state",
+      "code": "NJ",
+      "label": "New Jersey"
+    },
+    "adjustment": "not_applicable",
+    "points": [
+      {
+        "period": "2027-06-30",
+        "value": 60743569000
+      }
+    ],
+    "breakdowns": [
+      {
+        "title": "Spending types",
+        "rows": [
+          {
+            "label": "State aid",
+            "value": 24859309000
+          },
+          {
+            "label": "Grants-in-aid",
+            "value": 20911242000
+          },
+          {
+            "label": "Direct state services",
+            "value": 12523929000
+          },
+          {
+            "label": "Capital construction",
+            "value": 1919899000
+          },
+          {
+            "label": "Debt service",
+            "value": 529190000
+          }
+        ]
+      },
+      {
+        "title": "Departments and accounts",
+        "rows": [
+          {
+            "label": "Legislature",
+            "value": 124093000
+          },
+          {
+            "label": "Chief Executive",
+            "value": 14745000
+          },
+          {
+            "label": "Agriculture",
+            "value": 136787000
+          },
+          {
+            "label": "Banking and Insurance",
+            "value": 79417000
+          },
+          {
+            "label": "Children and Families",
+            "value": 1550088000
+          },
+          {
+            "label": "Community Affairs",
+            "value": 1228167000
+          },
+          {
+            "label": "Corrections",
+            "value": 1330075000
+          },
+          {
+            "label": "Education",
+            "value": 21800104000
+          },
+          {
+            "label": "Environmental Protection",
+            "value": 506382000
+          },
+          {
+            "label": "Health",
+            "value": 1459033000
+          },
+          {
+            "label": "Human Services",
+            "value": 11166718000
+          },
+          {
+            "label": "Labor and Workforce Development",
+            "value": 213732000
+          },
+          {
+            "label": "Law and Public Safety",
+            "value": 1010407000
+          },
+          {
+            "label": "Military Affairs",
+            "value": 11666000
+          },
+          {
+            "label": "State",
+            "value": 2002095000
+          },
+          {
+            "label": "Transportation",
+            "value": 2872436000
+          },
+          {
+            "label": "Treasury",
+            "value": 5682362000
+          },
+          {
+            "label": "Veterans Affairs",
+            "value": 144306000
+          },
+          {
+            "label": "Miscellaneous Executive Commissions",
+            "value": 994000
+          },
+          {
+            "label": "Interdepartmental Accounts",
+            "value": 7919631000
+          },
+          {
+            "label": "Judiciary",
+            "value": 961141000
+          },
+          {
+            "label": "Debt Service",
+            "value": 529190000
+          }
+        ]
+      }
+    ],
+    "chartText": "The enacted New Jersey budget for fiscal year 2027 has $60.74 billion in state-funded appropriations. State aid is the largest type, at $24.86 billion. Education is the largest department, at $21.80 billion.",
+    "methodNote": "Appropriations Act Scoresheet, P.L.2026, c.27, column 3 of Sections D and E, after the line item veto. The source gives thousands of dollars. The amounts do not include federal funds. Each of the two lists adds up to the total.",
+    "comparators": [],
+    "source": {
+      "publisher": "New Jersey Office of Legislative Services",
+      "title": "FY 2027 Appropriations Act Scoresheet",
+      "url": "https://pub.njleg.state.nj.us/publications/budget/FY%202027%20Appropriations%20Act%20Scoresheet.pdf",
+      "seriesId": "NJOLS-APPROPRIATIONS-ACT-STATE-FUNDS"
+    },
+    "releasedOn": "2026-07-01",
+    "verifiedOn": "2026-12-23",
+    "changeKind": "new_release",
+    "changeNote": "",
+    "reuse": {
+      "display": "allowed",
+      "exports": "allowed",
+      "evidence": "Budget document that the Office of Legislative Services, a state agency, publishes for the public. It names no license.",
+      "note": "Source: New Jersey Office of Legislative Services."
+    }
+  }
+}

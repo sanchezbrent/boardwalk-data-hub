@@ -1,0 +1,75 @@
+{
+  "feedVersion": 1,
+  "plugin": "data-hub",
+  "dataset": "minimum-wage",
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "data": {
+    "label": "New Jersey minimum hourly wage for most workers",
+    "unit": "usd_hour",
+    "value": 16.48,
+    "period": {
+      "start": "2027-01-01",
+      "end": "2027-12-31",
+      "label": "2027"
+    },
+    "geography": {
+      "level": "state",
+      "code": "NJ",
+      "label": "New Jersey"
+    },
+    "adjustment": "not_applicable",
+    "points": [
+      {
+        "period": "2020-01-01",
+        "value": 11.0
+      },
+      {
+        "period": "2021-01-01",
+        "value": 12.0
+      },
+      {
+        "period": "2022-01-01",
+        "value": 13.0
+      },
+      {
+        "period": "2023-01-01",
+        "value": 14.13
+      },
+      {
+        "period": "2024-01-01",
+        "value": 15.13
+      },
+      {
+        "period": "2025-01-01",
+        "value": 15.49
+      },
+      {
+        "period": "2026-01-01",
+        "value": 15.92
+      },
+      {
+        "period": "2027-01-01",
+        "value": 16.48
+      }
+    ],
+    "chartText": "The minimum wage for most New Jersey workers was $11.00 in 2020 and $15.92 in 2026. It rises to $16.48 on January 1, 2027.",
+    "methodNote": "The rate for \"Most Employers\" in the state minimum wage table (MW-570, September 2026), in effect on January 1 of each year. Rates are not adjusted for inflation. Seasonal and small employers, farms, tipped workers and direct care staff in long-term care have other rates.",
+    "comparators": [],
+    "source": {
+      "publisher": "New Jersey Department of Labor and Workforce Development",
+      "title": "New Jersey's minimum wage (MW-570)",
+      "url": "https://www.nj.gov/labor/wageandhour/assets/PDFs/minimumwage_postcard.pdf",
+      "seriesId": "NJDOL-MINIMUM-WAGE-MOST-WORKERS"
+    },
+    "releasedOn": "2026-09-29",
+    "verifiedOn": "2026-12-23",
+    "changeKind": "new_release",
+    "changeNote": "",
+    "reuse": {
+      "display": "allowed",
+      "exports": "allowed",
+      "evidence": "State of New Jersey legal statement, section F, https://www.nj.gov/nj/legal.shtml: \"anyone may view, copy or distribute State information found here without obligation to the State\". It names no license.",
+      "note": "Source: New Jersey Department of Labor and Workforce Development."
+    }
+  }
+}

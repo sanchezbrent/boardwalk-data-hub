@@ -1,0 +1,251 @@
+{
+  "feedVersion": 1,
+  "plugin": "data-hub",
+  "dataset": "jobs-by-industry",
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "data": {
+    "label": "Monthly change in New Jersey nonfarm jobs",
+    "unit": "jobs",
+    "value": -2700,
+    "period": {
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "label": "November 2026"
+    },
+    "geography": {
+      "level": "state",
+      "code": "NJ",
+      "label": "New Jersey"
+    },
+    "adjustment": "seasonally_adjusted",
+    "points": [
+      {
+        "period": "2024-02-01",
+        "value": 5500
+      },
+      {
+        "period": "2024-03-01",
+        "value": 5200
+      },
+      {
+        "period": "2024-04-01",
+        "value": -1500
+      },
+      {
+        "period": "2024-05-01",
+        "value": 1800
+      },
+      {
+        "period": "2024-06-01",
+        "value": 8500
+      },
+      {
+        "period": "2024-07-01",
+        "value": -11200
+      },
+      {
+        "period": "2024-08-01",
+        "value": 2400
+      },
+      {
+        "period": "2024-09-01",
+        "value": 14900
+      },
+      {
+        "period": "2024-10-01",
+        "value": 3400
+      },
+      {
+        "period": "2024-11-01",
+        "value": 1700
+      },
+      {
+        "period": "2024-12-01",
+        "value": 4600
+      },
+      {
+        "period": "2025-01-01",
+        "value": -1300
+      },
+      {
+        "period": "2025-02-01",
+        "value": 3200
+      },
+      {
+        "period": "2025-03-01",
+        "value": 300
+      },
+      {
+        "period": "2025-04-01",
+        "value": 3200
+      },
+      {
+        "period": "2025-05-01",
+        "value": 10500
+      },
+      {
+        "period": "2025-06-01",
+        "value": -12200
+      },
+      {
+        "period": "2025-07-01",
+        "value": -1900
+      },
+      {
+        "period": "2025-08-01",
+        "value": -7700
+      },
+      {
+        "period": "2025-09-01",
+        "value": 4300
+      },
+      {
+        "period": "2025-10-01",
+        "value": -400
+      },
+      {
+        "period": "2025-11-01",
+        "value": 1700
+      },
+      {
+        "period": "2025-12-01",
+        "value": 5400
+      },
+      {
+        "period": "2026-01-01",
+        "value": 3500
+      },
+      {
+        "period": "2026-02-01",
+        "value": -8200
+      },
+      {
+        "period": "2026-03-01",
+        "value": 3100
+      },
+      {
+        "period": "2026-04-01",
+        "value": 7100
+      },
+      {
+        "period": "2026-05-01",
+        "value": 1400
+      },
+      {
+        "period": "2026-06-01",
+        "value": -4200
+      },
+      {
+        "period": "2026-07-01",
+        "value": -21900
+      },
+      {
+        "period": "2026-08-01",
+        "value": 1200
+      },
+      {
+        "period": "2026-09-01",
+        "value": 17400
+      },
+      {
+        "period": "2026-10-01",
+        "value": -2700
+      },
+      {
+        "period": "2026-11-01",
+        "value": -2700
+      }
+    ],
+    "breakdowns": [
+      {
+        "title": "Jobs gained or lost by industry",
+        "rows": [
+          {
+            "label": "Information",
+            "value": 1100
+          },
+          {
+            "label": "Trade, transportation and utilities",
+            "value": 800
+          },
+          {
+            "label": "Manufacturing",
+            "value": 600
+          },
+          {
+            "label": "Construction",
+            "value": 0
+          },
+          {
+            "label": "Other services",
+            "value": 0
+          },
+          {
+            "label": "Public sector",
+            "value": -200
+          },
+          {
+            "label": "Private education and health services",
+            "value": -600
+          },
+          {
+            "label": "Leisure and hospitality",
+            "value": -700
+          },
+          {
+            "label": "Professional and business services",
+            "value": -1400
+          },
+          {
+            "label": "Financial activities",
+            "value": -2300
+          }
+        ]
+      }
+    ],
+    "chartText": "New Jersey lost 2,700 nonfarm jobs in November 2026. Financial activities lost 2,300 and professional and business services lost 1,400. Information gained 1,100.",
+    "methodNote": "Current Employment Statistics, seasonally adjusted. The November 2026 numbers are preliminary and the state published them on December 17, 2026. Each change is the difference between two months in the U.S. Bureau of Labor Statistics series SMS34000000000000001, with its revisions. The industry changes come from the state release and add up to the total.",
+    "comparators": [
+      {
+        "label": "New Jersey nonfarm jobs, November 2026",
+        "unit": "jobs",
+        "value": 4374500,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-11-30",
+          "label": "November 2026"
+        },
+        "geography": {
+          "level": "state",
+          "code": "NJ",
+          "label": "New Jersey"
+        },
+        "adjustment": "seasonally_adjusted",
+        "source": {
+          "publisher": "New Jersey Department of Labor and Workforce Development",
+          "title": "New Jersey employment and unemployment, November 2026",
+          "url": "https://www.nj.gov/labor/lwdhome/press/2026/20261217_jobs.shtml",
+          "seriesId": "SMS34000000000000001"
+        },
+        "comparisonNote": "The number of nonfarm jobs in the same month. The main value is the change in that number."
+      }
+    ],
+    "source": {
+      "publisher": "New Jersey Department of Labor and Workforce Development",
+      "title": "New Jersey employment and unemployment, November 2026",
+      "url": "https://www.nj.gov/labor/lwdhome/press/2026/20261217_jobs.shtml",
+      "seriesId": "NJDOL-NONFARM-JOBS-MONTHLY-CHANGE"
+    },
+    "releasedOn": "2026-12-17",
+    "verifiedOn": "2026-12-23",
+    "nextReleaseOn": "2027-01-21",
+    "changeKind": "new_release",
+    "changeNote": "",
+    "reuse": {
+      "display": "allowed",
+      "exports": "allowed",
+      "evidence": "State of New Jersey legal statement, section F, https://www.nj.gov/nj/legal.shtml: \"anyone may view, copy or distribute State information found here without obligation to the State\". It names no license. BLS publications are in the public domain: https://www.bls.gov/opub/copyright-information.htm",
+      "note": "Sources: New Jersey Department of Labor and Workforce Development; U.S. Bureau of Labor Statistics."
+    }
+  }
+}
