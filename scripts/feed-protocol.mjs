@@ -1,10 +1,10 @@
-import { PLUGIN_ID, DATASET_KEY } from "./plugin-data.mjs";
+import { PLUGIN_ID } from "./plugin-data.mjs";
 
 export const HOST_NUDGE_URL = "https://cms-api.njpbs.org/cmsPluginNudge";
 export const HOST_NUDGE_AUDIENCE = "boardwalk-plugin-nudge";
 
 /** Only historical identity and ordering are read; new data still pass today's full validators. */
-export function readPreviousFeed(bytes) {
+export function readPreviousFeed(bytes, key = "electricity-price") {
   if (bytes.length > 200 * 1024)
     throw new Error("The previous feed exceeds 200 KiB.");
   let value;
@@ -19,15 +19,15 @@ export function readPreviousFeed(bytes) {
       value.generatedAt,
     );
   const date = time ? new Date(`${time[1]}Z`) : null;
-  const period = value?.data?.period?.start;
+  const period = value?.data?.period?.end;
   const periodDate =
-    typeof period === "string" && /^\d{4}-\d{2}-01$/.test(period)
+    typeof period === "string" && /^\d{4}-\d{2}-\d{2}$/.test(period)
       ? new Date(`${period}T00:00:00Z`)
       : null;
   if (
     value?.feedVersion !== 1 ||
     value.plugin !== PLUGIN_ID ||
-    value.dataset !== DATASET_KEY ||
+    value.dataset !== key ||
     !date ||
     !Number.isFinite(date.getTime()) ||
     date.toISOString().slice(0, 19) !== time[1] ||
@@ -36,7 +36,7 @@ export function readPreviousFeed(bytes) {
     periodDate.toISOString().slice(0, 10) !== period
   ) {
     throw new Error(
-      "The previous feed needs the expected identity, UTC time and reporting month.",
+      "The previous feed needs the expected identity, UTC time and reporting period.",
     );
   }
   return value;

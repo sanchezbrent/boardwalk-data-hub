@@ -1,11 +1,12 @@
 import { readFile } from "node:fs/promises";
-import { loadContract, validateFeed, ROOT } from "./plugin-data.mjs";
+import { loadContracts, validateFeed, ROOT } from "./plugin-data.mjs";
 
-const contract = await loadContract();
-validateFeed(
-  await readFile(new URL("samples/electricity-price.json", ROOT)),
-  contract,
-);
+const contracts = await loadContracts();
+for (const contract of contracts)
+  validateFeed(
+    await readFile(new URL(`samples/${contract.dataset.key}.json`, ROOT)),
+    contract,
+  );
 process.stdout.write(
-  "Plugin manifest, schema, feed and Boardwalk electricity checks passed.\n",
+  `Plugin manifest, schemas, samples and Boardwalk Data Hub checks passed for ${contracts.length} dataset(s).\n`,
 );

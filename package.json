@@ -1,6 +1,6 @@
 {
   "name": "boardwalk-data-hub",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Reviewed Data Hub editor plugin and the first Boardwalk plugin contract pilot.",
   "license": "MIT",
   "type": "module",
@@ -47,6 +47,7 @@
     "check": "npm run typecheck && npm test && npm run check:examples && npm run check:plugin && npm run build:plugin && npm run check:policy && npm run format:check",
     "check:plugin": "node scripts/check-plugin.mjs",
     "check:release": "node scripts/check-release.mjs",
+    "new-release": "node scripts/new-release.mjs",
     "demo": "npm run build && node scripts/demo-server.mjs",
     "inventory": "npm run build && node scripts/inventory.mjs",
     "test:browser": "playwright test",

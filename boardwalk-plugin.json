@@ -2,9 +2,9 @@
   "manifestVersion": 1,
   "id": "data-hub",
   "name": "Data Hub",
-  "description": "Public New Jersey electricity figures with sources, checked and rendered by Boardwalk.",
+  "description": "Public New Jersey figures with sources, checked and rendered by Boardwalk.",
   "maintainers": ["sanchezbrent", "jamditis"],
-  "version": "0.1.0",
+  "version": "0.3.0",
   "hostApi": "2026-12",
   "permissions": ["datasets:connect"],
   "datasets": [
@@ -15,6 +15,142 @@
       "visibility": "public",
       "schema": "schemas/electricity-price.schema.json",
       "feed": "data/electricity-price.json"
+    },
+    {
+      "key": "minimum-wage",
+      "title": "Minimum hourly wage",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/minimum-wage.schema.json",
+      "feed": "data/minimum-wage.json"
+    },
+    {
+      "key": "unemployment-rate",
+      "title": "Unemployment rate",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/unemployment-rate.schema.json",
+      "feed": "data/unemployment-rate.json"
+    },
+    {
+      "key": "jobs-by-industry",
+      "title": "Jobs gained and lost by industry",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/jobs-by-industry.schema.json",
+      "feed": "data/jobs-by-industry.json"
+    },
+    {
+      "key": "metro-inflation",
+      "title": "Inflation in the New York–Newark metro area",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/metro-inflation.schema.json",
+      "feed": "data/metro-inflation.json"
+    },
+    {
+      "key": "snap-participation",
+      "title": "People receiving SNAP",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/snap-participation.schema.json",
+      "feed": "data/snap-participation.json"
+    },
+    {
+      "key": "familycare-enrollment",
+      "title": "NJ FamilyCare enrollment",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/familycare-enrollment.schema.json",
+      "feed": "data/familycare-enrollment.json"
+    },
+    {
+      "key": "housing-permits",
+      "title": "New housing units permitted",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/housing-permits.schema.json",
+      "feed": "data/housing-permits.json"
+    },
+    {
+      "key": "precipitation",
+      "title": "Precipitation",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/precipitation.schema.json",
+      "feed": "data/precipitation.json"
+    },
+    {
+      "key": "temperature",
+      "title": "Average temperature",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/temperature.schema.json",
+      "feed": "data/temperature.json"
+    },
+    {
+      "key": "property-tax-bill",
+      "title": "Average property tax bill",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/property-tax-bill.schema.json",
+      "feed": "data/property-tax-bill.json"
+    },
+    {
+      "key": "graduation-rate",
+      "title": "High school graduation rate",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/graduation-rate.schema.json",
+      "feed": "data/graduation-rate.json"
+    },
+    {
+      "key": "chronic-absence",
+      "title": "Students chronically absent",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/chronic-absence.schema.json",
+      "feed": "data/chronic-absence.json"
+    },
+    {
+      "key": "state-budget",
+      "title": "State budget",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/state-budget.schema.json",
+      "feed": "data/state-budget.json"
+    },
+    {
+      "key": "voter-registration",
+      "title": "Registered voters",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/voter-registration.schema.json",
+      "feed": "data/voter-registration.json"
+    },
+    {
+      "key": "household-income",
+      "title": "Median household income",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/household-income.schema.json",
+      "feed": "data/household-income.json"
+    },
+    {
+      "key": "median-rent",
+      "title": "Median rent",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/median-rent.schema.json",
+      "feed": "data/median-rent.json"
+    },
+    {
+      "key": "uninsured-rate",
+      "title": "Residents without health insurance",
+      "kind": "dataset-release",
+      "visibility": "public",
+      "schema": "schemas/uninsured-rate.schema.json",
+      "feed": "data/uninsured-rate.json"
     }
   ],
   "screens": [],

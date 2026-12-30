@@ -1,0 +1,127 @@
+{
+  "feedVersion": 1,
+  "plugin": "data-hub",
+  "dataset": "snap-participation",
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "data": {
+    "label": "People who received SNAP benefits in New Jersey",
+    "unit": "people",
+    "value": 720867,
+    "period": {
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "label": "September 2026"
+    },
+    "geography": {
+      "level": "state",
+      "code": "NJ",
+      "label": "New Jersey"
+    },
+    "adjustment": "not_seasonally_adjusted",
+    "points": [
+      {
+        "period": "2025-01-01",
+        "value": 819216
+      },
+      {
+        "period": "2025-02-01",
+        "value": 817023
+      },
+      {
+        "period": "2025-03-01",
+        "value": 817040
+      },
+      {
+        "period": "2025-04-01",
+        "value": 806240
+      },
+      {
+        "period": "2025-05-01",
+        "value": 824020
+      },
+      {
+        "period": "2025-06-01",
+        "value": 810939
+      },
+      {
+        "period": "2025-07-01",
+        "value": 793116
+      },
+      {
+        "period": "2025-08-01",
+        "value": 812966
+      },
+      {
+        "period": "2025-09-01",
+        "value": 802701
+      },
+      {
+        "period": "2025-10-01",
+        "value": 805802
+      },
+      {
+        "period": "2025-11-01",
+        "value": 799352
+      },
+      {
+        "period": "2025-12-01",
+        "value": 797463
+      },
+      {
+        "period": "2026-01-01",
+        "value": 785810
+      },
+      {
+        "period": "2026-02-01",
+        "value": 776576
+      },
+      {
+        "period": "2026-03-01",
+        "value": 766278
+      },
+      {
+        "period": "2026-04-01",
+        "value": 757528
+      },
+      {
+        "period": "2026-05-01",
+        "value": 748124
+      },
+      {
+        "period": "2026-06-01",
+        "value": 739593
+      },
+      {
+        "period": "2026-07-01",
+        "value": 737447
+      },
+      {
+        "period": "2026-08-01",
+        "value": 733309
+      },
+      {
+        "period": "2026-09-01",
+        "value": 720867
+      }
+    ],
+    "chartText": "720,867 people in New Jersey received SNAP benefits in September 2026, down 10.2% from 802,701 in September 2025.",
+    "methodNote": "Current Program Statistics, Table 5, statewide total of persons in the households that received SNAP benefits in the month. The report prints no publication date. The release date here is the date of the file on the state website.",
+    "comparators": [],
+    "source": {
+      "publisher": "New Jersey Department of Human Services, Division of Family Development",
+      "title": "Current Program Statistics, September 2026, Table 5",
+      "url": "https://www.nj.gov/humanservices/dfd/news/reports/pdf/cps/2026/CPS_September2026.pdf",
+      "seriesId": "NJDFD-SNAP-PERSONS"
+    },
+    "releasedOn": "2026-12-14",
+    "verifiedOn": "2026-12-23",
+    "changeKind": "new_release",
+    "changeNote": "",
+    "reuse": {
+      "display": "allowed",
+      "exports": "allowed",
+      "evidence": "State of New Jersey legal statement, section F, https://www.nj.gov/nj/legal.shtml: \"anyone may view, copy or distribute State information found here without obligation to the State\". It names no license.",
+      "note": "Source: New Jersey Department of Human Services, Division of Family Development."
+    }
+  }
+}
